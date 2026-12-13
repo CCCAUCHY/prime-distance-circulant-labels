@@ -1,0 +1,12 @@
+name = "primeDistanceLSW18"
+version = "1.0.0"
+defaultTargets = ["JointPD"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "JointPD"
+roots = ["CTGrid", "EPSystem", "OHInput", "DVCore", "CTNormalize", "CTTransfer", "DVPositive", "OHStrip", "OHFinite", "OHBlocks", "OHRoute", "OHSimple", "OHSlots", "OHGreedy", "OHSmall", "EHFloor", "OHFloor", "OHColors", "OHSystem", "OHChart", "OHInverse", "OHSeedsA", "OHSeedsB", "OHSeedsC3", "OHSeedsC5", "OHSeedsR", "OHFamilies", "OHTwist", "OHSeedsE6", "OHSeedsE8", "OHSeedsE14", "OHSeedsE28", "OHSeedsE38", "OHBranches", "OHGeometry", "OHWidth", "ReducedArithmetic", "TCPrime", "TCFiber", "TCStair", "ETHeight", "TCFree", "EHCore", "EHForms", "EHPairs", "EHResult", "DVNoSix", "OOClass", "OOProject", "OOSupport", "OOGreedy", "OOForms", "OOWitness", "OOMain", "OOSeeds", "OOReduce", "OOResult", "DVMain", "CTPair", "CTTriple", "CTMain", "SLIndex", "SLGrow", "SLSeeds", "SLPull", "SLMain", "OSGrow", "OSFast", "OF0", "OF1", "OF2", "OF3", "OF4", "OF5", "OF6", "OF7", "OF8", "OSAll", "OSHeight", "OSChart", "OSEntry", "OSGap", "OSSmall", "OSCombine", "OSBounded", "OSParam", "OSMain", "OSPublished", "ESIndex", "ESGrow", "ESFast", "EF0", "EF1", "EF2", "EF3", "EF4", "EF5", "EF6", "EF7", "EF8", "ESAll", "ESHeight", "ESMaps", "ESChart", "ESEntry", "ESGap", "ESSmall", "ESCombine", "ESBounded", "ESParam", "ESMain", "ESPublished", "ESInitial", "ReducedResidues", "TNCore", "TNSeeds", "DRCore", "DRSeeds", "DRMain", "TNMain", "Proof.Statement", "Proof.Extension", "Proof.Seeds", "Proof.Circulant", "SixCore", "SixSeeds", "Six", "OddCore", "OddSeeds", "OddUpper", "DEProfile", "DEContact", "DETail", "DEStair", "DEHeight", "DEData", "DEPlane", "DEColor", "DESeats", "DEContactsGraph", "DEMember", "DERed", "DETiles", "DELocal", "DEBig", "DELink", "DECount", "DEWide", "DEResult", "W3Arithmetic", "W3Lift", "W3Result", "LSWTransport", "LSWCoprime", "LSWReduced", "LSWForward", "LSWOddTwo", "LSWClassification"]

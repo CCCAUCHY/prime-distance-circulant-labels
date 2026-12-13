@@ -1,0 +1,259 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance circulants when the longer step divides the order},
+  pdfsubject={Circulant graphs; prime distances; divisibility}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{The divisibility case}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance circulants when the\\[3pt]
+longer step divides the order\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+Let $2\le k\le n/2$ and $k\mid n$. The circulant on $n$ vertices
+with steps $1$ and $k$ admits an injective integer labeling with prime
+absolute differences on its edges if and only if $(n,k)\ne(6,2)$.
+We obtain the positive cases from five explicit words by two operations:
+adding two rows at fixed width, then adding an even number of columns
+at fixed height. A parity argument followed by reduction modulo three
+excludes all integer labelings of the six-vertex exception.
+Both directions have been formalized in Lean.
+\par\endgroup
+
+\hd{Statement and reduction to small widths}
+Write $\PD(n,k)$ if there exists an injection $a:\Z/n\Z\to\Z$ such
+that $|a(x+s)-a(x)|$ is prime for every $x\in\Z/n\Z$ and $s\in\{1,k\}$.
+This is a prime distance labeling of $\Circ(n,k)$. Nonedges impose
+no conditions.
+
+\begin{theorem}\label{main}
+For all integers $h,k\ge2$,
+\[
+               \PD(hk,k)\quad\Longleftrightarrow\quad(h,k)\ne(3,2).
+\]
+Equivalently, if $2\le k$, $2k\le n$ and $k\mid n$, then
+$\PD(n,k)$ holds if and only if $(n,k)\ne(6,2)$.
+\end{theorem}
+The two forms agree on taking $h=n/k$.
+Laison, Starr and Walker~\cite{LSW} give the case of even $n$ and odd
+$k$ in Proposition~26, the case $k=3$, $n>7$ in Theorem~27, and
+the case of an even half-step $k=n/2$ in Theorem~28. Thus, in
+particular, their results cover $h=2$. They list $(6,2)$ among the
+exceptions in Conjecture~18 and report verification through $n=14$.
+Here we give a self-contained proof for the full divisibility case,
+not a classification for unrestricted $n,k$.
+
+\lead{Adding columns}
+Suppose $\PD(hc,c)$ holds for $h,c\ge2$. Subtract the least label
+and take a prime $p$ greater than the resulting maximum. Read the
+labels in vertex order in $h$ rows of width $c$. For $k=c+2u$,
+$u\ge0$, replace the first two entries $X,Y$ of each row by
+\[
+               (X+dp)_{d=0,\ldots,u}\cat(Y+dp)_{d=u,\ldots,0},
+\]
+where $\cat$ is concatenation. Keep all remaining entries. Assign
+row $j$ to vertices $kj,\ldots,kj+k-1$, starting with $j=0$.
+
+The remainder modulo $p$ identifies the original vertex and the
+quotient identifies its copy. This proves injectivity. Adjacent
+differences within either run are $p$. At their meeting point the
+difference is $|X-Y|$. All other step-one edges retain their old
+differences, including joins between rows and the closing edge.
+Step $k$ takes a column to itself in the next row, cyclically. The
+two offsets cancel, leaving an old step-$c$ difference. Thus
+$\PD(hk,k)$ holds.
+
+\lead{Example}
+For $h=3$ the exceptional width $2$ cannot be used to reach larger
+even widths. Instead take the width-four word on the next page and
+use $p=23$, $u=1$. Its three rows become
+\[
+ (0,23,25,2,7,14),\quad (11,34,27,4,9,16),\quad (13,36,38,15,12,19).
+\]
+This gives $\PD(18,6)$ directly.
+
+\newpage
+\hd{Five words and the extension in height}
+Let $N=hc$. For a word $W$ of length $N$, put
+$D_s(i)=|W_{(i+s)\bmod N}-W_i|$. Indices start at zero.
+The following table gives five words, each with distinct nonnegative
+entries, and all their cyclic differences at steps $1,c$.
+For the first four words we also give the pair of differences
+\[
+ I=\bigl(|W_{c-1}-(19+W_0)|,\ |19+W_{N-1}-W_{N-c}|\bigr).
+\]
+\begin{center}
+\small
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}rcl@{}}
+\toprule
+$(h,c)$ & Row & Entries in order\\
+\midrule
+$(2,2)$ & $W$ & $0,2,7,5$\\
+ & $D_1$ & $2,5,2,5$\\
+ & $D_2$ & $7,3,7,3$\\
+ & $I$ & $17,17$\\
+\midrule
+$(5,2)$ & $W$ & $0,2,19,21,16,14,9,12,7,5$\\
+ & $D_1$ & $2,17,2,5,2,5,3,5,2,5$\\
+ & $D_2$ & $19,19,3,7,7,2,2,7,7,3$\\
+ & $I$ & $17,17$\\
+\midrule
+$(2,3)$ & $W$ & $0,3,6,13,8,11$\\
+ & $D_1$ & $3,3,7,5,3,11$\\
+ & $D_3$ & $13,5,5,13,5,5$\\
+ & $I$ & $13,17$\\
+\midrule
+$(3,3)$ & $W$ & $0,5,16,19,12,14,17,10,3$\\
+ & $D_1$ & $5,11,3,7,2,3,7,7,3$\\
+ & $D_3$ & $19,7,2,2,2,11,17,5,13$\\
+ & $I$ & $3,5$\\
+\midrule
+$(3,4)$ & $W$ & $0,2,7,14,11,4,9,16,13,15,12,19$\\
+ & $D_1$ & $2,5,7,3,7,5,7,3,2,3,7,19$\\
+ & $D_4$ & $11,2,2,2,2,11,3,3,13,13,5,5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Adding two rows}
+In each of the first four words, all entries of the first and last
+rows $A,D$ are below $19$. The same restriction is not needed for
+the interior. Replace the word by
+\[
+                  \boxed{W'=A\cat(W+19)\cat D.}
+\]
+Here the shift is entrywise. The outer rows come from disjoint old
+indices, even at $N=2c$. The middle entries are distinct and at least
+$19$. The new word is therefore injective. Its end rows and $I$
+are unchanged.
+
+All within-block differences are inherited. At the two new joins,
+the step-one differences are precisely $I$. At step $c$, for
+$0\le j<c$, the first join takes $W_j$ to $W_j+19$, and the second
+takes $W_{N-c+j}+19$ to $W_{N-c+j}$. Both differences are the prime
+$19$. The closing edges from $W_{N-1}$ to $W_0$ and from
+$W_{N-c+j}$ to $W_j$ are inherited. No edge crosses two joins,
+since each block has length at least $c$.
+
+\lead{Choosing the width}
+For odd $k$ use $c=3$: starting at heights $2$ and $3$ covers every
+$h\ge2$. For even $k$ and $h\ne3$ use $c=2$: heights $2$ and $5$
+cover even $h\ge2$ and odd $h\ge5$. For $h=3$ and even $k\ge4$ use
+the last word, at width $4$, without changing its height.
+In each case Section~1 applies with $u=(k-c)/2$.
+
+\newpage
+\hd{Why six vertices are exceptional}
+For $(n,k)=(6,2)$ the three pairs of opposite vertices are
+\[
+                 \{0,3\},\qquad\{1,4\},\qquad\{2,5\}.
+\]
+Vertices from different pairs are adjacent, and vertices in the same
+pair are not. Suppose a labeling exists. Color each vertex by the
+parity of its label. An edge with equal colors at the ends must have
+absolute difference two.
+
+\lead{Forcing the pairs}
+A monochromatic triangle is impossible: three distinct integers
+cannot be pairwise at distance two. Nor can the four vertices of two
+pairs all have the same color. Indeed, for two distinct labels $v,w$,
+the sets $\{v-2,v+2\}$ and $\{w-2,w+2\}$ have at most one common
+element, not the two required by the opposite pair.
+
+At least one pair must therefore be mixed, since otherwise two of
+the three pairs would have the same color. Call its labels $x,y$.
+Any vertex in one remaining pair must have the opposite color to
+every vertex in the other: if two such vertices had the same color,
+one of $x,y$ would complete a monochromatic triangle.
+Hence the remaining pairs are monochromatic, of opposite colors.
+Their edges to $x$ or $y$ force their labels to be
+\[
+                   \{x-2,x+2\},\qquad \{y-2,y+2\}.
+\]
+
+\lead{Five prime differences}
+Put $d=x-y$, which is odd. The following edges force all five
+absolute differences in the second row to be prime.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Endpoints & $(x-2,y+2)$ & $(x-2,y)$ & $(x+2,y+2)$ & $(x+2,y)$ & $(x+2,y-2)$\\
+Difference & $|d-4|$ & $|d-2|$ & $|d|$ & $|d+2|$ & $|d+4|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the middle entry comes from a shifted pair of
+endpoints, not from the nonedge between $x$ and $y$.
+If $|d|\le3$, the list contains $1$. Otherwise it includes
+$|d|,|d|+2,|d|+4$, one of which is a multiple of three greater than
+three. Both cases are impossible. This argument allows arbitrary
+integer labels, including negative ones, and completes the proof
+of Theorem~\ref{main}.\hfill$\square$
+
+\lead{Verification}
+The Lean proof checks the initial words by kernel reduction and
+proves both extensions and the obstruction. A separate module
+checks the original cyclic statements, including the divisibility
+form and both edge orientations. Numerical tests are not premises
+of the proof. The prime used to widen rows may depend on the labels;
+we assert no uniform bound on edge differences.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, formalization,
+verification and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

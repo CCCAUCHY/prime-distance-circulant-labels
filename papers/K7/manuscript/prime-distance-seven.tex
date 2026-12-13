@@ -1,0 +1,243 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={A sharp prime distance bound for odd-order circulants with steps one and seven},
+  pdfsubject={Circulant graphs; bounded prime differences; sharpness}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Circulants with steps one and seven}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A sharp prime distance bound for odd-order\\[3pt]
+circulants with steps one and seven\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+For every odd $n\ge17$, we label the circulant with steps one and
+seven by distinct integers so that each edge difference is a prime at
+most $17$. Seven initial words and an extension by fourteen vertices
+suffice apart from a single direct example. The bound is best possible
+at order $483$ and at every odd order at least $627$: with smaller
+prime differences, the graph diameter forces the labels into an
+interval containing fewer than $n$ integers. Both the construction and
+the lower bound have been formalized in Lean.
+\par\endgroup
+
+\hd{The result}
+Let $G_n=\Circ(n,7)$ have vertex set $\Z/n\Z$ and edges $\{i,i+s\}$
+for $s\in\{1,7\}$. A \emph{prime distance labeling} is an injection
+$a:\Z/n\Z\to\Z$ such that $|a(i)-a(j)|$ is prime on each edge.
+Nonedges impose no conditions. Let $b(n)$ be the smallest possible
+maximum edge difference, with $b(n)=\infty$ if no such labeling exists.
+
+\begin{theorem}\label{main}
+For every odd $n\ge17$, we have $b(n)\le17$. Moreover,
+\[
+ b(483)=17,\qquad b(n)=17\quad\text{for every odd }n\ge627.
+\]
+Thus $17$ is the least bound valid simultaneously for all odd $n\ge17$.
+\end{theorem}
+The threshold $627$ is sufficient; we do not assert it is the first
+such threshold. With the convention $k\le n/2$, Theorem~17 of Laison,
+Starr and Walker~\cite{LSW} gives existence for $k=7$ at even orders
+and nonexistence at $n=15$. Theorem~\ref{main} treats the remaining
+odd orders for this step in their Conjecture~18.
+
+\hd{Why smaller primes cannot suffice}
+Suppose every edge difference is a prime below $17$, hence at most
+$13$. Between any two vertices choose the shorter cyclic direction
+and let $d\le\lfloor n/2\rfloor$ be the displacement. Take
+$q=\lfloor(d+3)/7\rfloor$ steps of length seven in this direction.
+Since $|d-7q|\le3$, at most three unit steps in either direction
+finish the walk. Thus the diameter is at most
+\[
+ L(n)=\left\lfloor\frac{\lfloor n/2\rfloor+3}{7}\right\rfloor+3.
+\]
+The triangle inequality bounds the difference of the largest and
+smallest labels by $13L(n)$. Even allowing negative labels and gaps,
+an interval of this length contains at most $13L(n)+1$ integers. Hence
+\begin{equation}\label{capacity}
+ n\le13L(n)+1.
+\end{equation}
+At $n=483$, $L(n)=37$, so \eqref{capacity} gives $483\le482$.
+For odd $n$ put $h=\lfloor(n+6)/14\rfloor$. Then $L(n)=h+3$ and
+$14h-5\le n$ by oddness. Thus $14h-5\le n\le13h+40$, so $h\le45$
+and $n\le625$. This proves both lower bounds.
+
+\newpage
+\hd{An extension by fourteen vertices}
+Write labels in cyclic order as $W=(w_0,\ldots,w_{m-1})$. Call $W$
+\emph{ready} if $m\ge14$, the entries are distinct and nonnegative,
+and all cyclic step-one and step-seven differences are in
+$\mathcal P=\{2,3,5,7,11,13,17\}$, subject also to these end conditions:
+the first and last blocks of seven, $A$ and $D$, must satisfy
+\[
+ A_i,D_i\in[0,16]\quad(0\le i<7),\qquad
+ L=17+A_0-A_6\in\mathcal P,\quad R=17+D_6-D_0\in\mathcal P.
+\]
+Write $\cat$ for concatenation and $W+17$ for entrywise translation.
+\begin{lemma}\label{grow}
+If $W$ is ready, then so is the word
+\[
+ T(W)=A\cat(W+17)\cat D,
+\]
+and its first and last seven entries are again $A$ and $D$.
+\end{lemma}
+\begin{proof}
+The two outer blocks come from disjoint parts of the old word, giving
+fourteen distinct labels less than $17$. The middle block contains
+distinct labels at least $17$. Translation preserves the differences
+inside that block.
+
+For step one, all edges within an outer block or across the cyclic
+join from $D$ to $A$ are old edges. The absolute differences at the
+two new joins are precisely $L$ and $R$.
+
+For step seven, crossing a new join compares $A_i$ with $A_i+17$
+or $D_i+17$ with $D_i$, in both cases giving $17$. The cyclic join
+compares $D_i$ with $A_i$ as before. Since each block has length at
+least seven, no step can cross two joins. The ends are unchanged.
+\end{proof}
+
+\lead{Initial words}
+The columns $L,R$ give the new step-one differences. The row for
+$m=21$ is used only at its own order.
+\begin{center}
+\begingroup\fontsize{8.7}{10.6}\selectfont
+\setlength{\tabcolsep}{4.4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}rrr@{\hspace{10pt}}p{\dimexpr\linewidth-65pt\relax}@{}}
+\toprule
+$m$&$L$&$R$&\textbf{Labels in cyclic order, starting at vertex zero}\\
+\midrule
+\textbf{\color{teal}17}&13&11&\raggedright 2 0 5 10 8 11 6 4 7 12 15 13 16 3 1 14 9\tabularnewline
+\textbf{\color{teal}19}&5&11&\raggedright 0 2 4 1 3 14 12 17 19 21 18 16 11 9 6 8 10 7 5\tabularnewline
+\textbf{\color{teal}21}&--&--&\raggedright 0 2 7 10 8 1 18 11 4 9 12 19 14 16 13 15 20 17 6 3 5\tabularnewline
+\textbf{\color{teal}23}&3&11&\raggedright 0 5 3 6 4 1 14 17 22 20 23 21 18 16 19 24 13 10 8 11 9 12 7\tabularnewline
+\textbf{\color{teal}25}&11&7&\raggedright 0 5 12 10 15 8 6 17 22 25 23 26 21 19 24 11 18 20 13 16 14 7 4 1 3\tabularnewline
+\textbf{\color{teal}27}&7&11&\raggedright 1 4 7 0 5 8 11 18 21 24 17 22 25 14 16 19 26 15 20 23 12 9 2 13 10 3 6\tabularnewline
+\textbf{\color{teal}29}&5&11&\raggedright 0 11 14 1 4 15 12 5 18 25 8 21 28 17 22 20 27 10 23 26 19 24 13 16 3 6 9 2 7\tabularnewline
+\textbf{\color{teal}35}&11&7&\raggedright 10 3 0 2 7 14 16 13 6 17 19 24 31 33 20 23 30 32 37 42 35 22 25 28 21 26 29 18 15 8 11 4 9 12 5\tabularnewline
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Each row $W_m$ has $m$ distinct nonnegative entries. Direct subtraction
+gives $|w_{(i+s)\bmod m}-w_i|\in\mathcal P$ for $0\le i<m$ and
+$s=1,7$. In every row except $m=21$ the first and last seven entries
+are at most $16$ and the indicated join values are in $\mathcal P$,
+so the word is ready.
+
+For $n=21$ use the direct row. Otherwise put
+$m=17+((n-17)\bmod14)$, replacing $21$ by $35$ if it occurs.
+The replacement is valid since then $n\equiv21\bmod14$ and $n>21$.
+The seven ready rows cover all odd residue classes modulo $14$.
+As $m\le n$ and $t=(n-m)/14$ is integral, Lemma~\ref{grow} gives
+a word $T^t(W_m)$ of length $n$ with the required properties.
+\end{proof}
+
+\newpage
+\hd{Computing a single label}
+The construction gives direct access to any label without storing a
+word of length $n$. Take $m,t$ as above, using $m=21,t=0$ in the
+direct case, and write $W_m=(w_0,\ldots,w_{m-1})$. For the
+representative $0\le i<n$, put $r=n-1-i$. Then
+\[
+ a(i)=
+ \begin{cases}
+   17\lfloor i/7\rfloor+w_{i\bmod7}, & 0\le i<7t,\\
+   17t+w_{i-7t}, & 7t\le i<7t+m,\\
+   17\lfloor r/7\rfloor+w_{m-1-(r\bmod7)}, & 7t+m\le i<n.
+ \end{cases}
+\]
+Indeed, the left blocks are $A,A+17,\ldots,A+17(t-1)$, followed
+by $W_m+17t$. The right blocks are $D+17(t-1),\ldots,D+17,D$.
+Reading from the right reverses the order of the entries of $D$,
+which accounts for the last subscript. For $t=0$ only the middle
+case occurs. The formula takes a constant number of integer operations.
+
+\lead{Example at the obstructing order}
+For $n=483$ we take $m=35$ and $t=32$. The central word starts at
+index $224$ and is translated by $544$. The two consecutive blocks
+meeting at its left end give
+\[
+ a(217)=17\cdot31+10=537,\quad
+ a(223)=17\cdot31+16=543,\quad
+ a(224)=17\cdot32+10=554.
+\]
+The two edges entering vertex $224$ from $217$ and $223$ thus have
+differences $17$ and $11$, respectively. The first attains the bound
+that the packing argument forces at this order.
+
+\hd{Reproducibility}
+The accompanying Lean proof uses the iterated construction.
+\texttt{SevenCore} proves the extension lemma,
+\texttt{SevenSeeds} checks all eight rows by kernel computation, and
+\texttt{Seven} proves the existence theorem on $\Z/n\Z$ by strong
+induction. \texttt{SevenSharp} proves \eqref{capacity} and both
+optimality assertions. An extra module, \texttt{SevenAudit}, checks
+the statements with the domains, edge steps and numerical bounds
+written out. This includes both orientations of each edge.
+
+The Python implementation evaluates the displayed formula. Its tests
+compare it with repeated extension for the first nine expansions
+of each ready word and check the labels and edges at all odd orders
+from $17$ to $999$. A breadth-first traversal from vertex zero at order
+$483$ gives eccentricity $37$, also the diameter by translation
+symmetry. Neither the tests nor that exact diameter calculation is
+needed in the proof.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, verification,
+formalization and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

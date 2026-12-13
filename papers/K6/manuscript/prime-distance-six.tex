@@ -1,0 +1,299 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={A sharp prime distance bound for circulants with steps one and six},
+  pdfsubject={Circulant graphs; bounded prime differences; sharpness}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Circulants with steps one and six}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A sharp prime distance bound for circulants\\[3pt]
+with steps one and six\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+For every $n\ge14$, the circulant graph on $\Z/n\Z$ with steps one and
+six has an injective integer labeling for which every edge difference is
+a prime at most $17$. A single extension rule increases the order by
+twelve while preserving the bound. We prove sharpness at order fourteen,
+even when the labels are arbitrary integers: seven pairs of vertices
+form a cycle of complete bipartite links, and parity forces exactly one
+pair to have labels of opposite parity. This reduces the obstruction
+to a table of six possibilities. An independent formal proof in Lean
+establishes both bounds, using a finite search for the lower bound.
+\par\endgroup
+
+\hd{The sharp uniform bound}
+Let $G_n=\Circ(n,6)$ be the graph with vertex set $\Z/n\Z$ and edges
+$\{i,i+s\}$ for $s\in\{1,6\}$. A \emph{prime distance labeling} is an
+injection $a:\Z/n\Z\to\Z$ for which $|a(i)-a(j)|$ is prime on each
+edge. No condition is placed on nonedges.
+\begin{theorem}\label{main}
+Every $G_n$ with $n\ge14$ admits a prime distance labeling with all
+edge differences in
+\[
+ \mathcal P=\{2,3,5,7,11,13,17\}.
+\]
+For $G_{14}$ every prime distance labeling has some edge difference
+at least $17$. Consequently $17$ is the least uniform upper bound.
+\end{theorem}
+This is a bound on edge differences, not on the span of all labels.
+In particular, fourteen consecutive integers cannot label $G_{14}$,
+since their span is only $13$.
+
+Laison, Starr and Walker~\cite{LSW} normalize the step $k$ by $k\le n/2$.
+For $k=6$, their Theorem~17 gives existence at $n=12$ and nonexistence
+at $n=13$. They also report checking their conjecture through $n=14$.
+Theorem~\ref{main} covers all remaining orders for this fixed step in
+their Conjecture~18, with a sharp uniform bound.
+
+\hd{An extension by twelve vertices}
+Write labels in vertex order as a word $W=(w_0,\ldots,w_{m-1})$.
+Call $W$ \emph{ready} if $m\ge12$, its entries are distinct and nonnegative,
+all cyclic step-one and step-six differences lie in $\mathcal P$, and its
+first and last blocks of six, $A$ and $D$, satisfy
+\[
+ A_i,D_i\in[0,16]\quad(0\le i<6),\qquad
+ 17+A_0-A_5,\ 17+D_5-D_0\in\mathcal P.
+\]
+Write $\cat$ for concatenation and $W+17$ for entrywise translation.
+The extension is
+\[
+ F(W)=A\cat (W+17)\cat D .
+\]
+\newpage
+\begin{lemma}\label{grow}
+If $W$ is ready, then $F(W)$ is ready with the same end blocks.
+\end{lemma}
+\begin{proof}
+The two outer blocks consist of twelve distinct old labels below $17$.
+The middle block has distinct labels at least $17$. Translation preserves
+all differences inside it. The step-one differences inside the outer
+blocks and across the cyclic join from $D$ to $A$ are old ones; the
+other two are precisely $17+A_0-A_5$ and $17+D_5-D_0$.
+
+A step-six edge crossing an inner join compares $A_i$ with $A_i+17$
+or $D_i+17$ with $D_i$. Across the cyclic join it compares $D_i$
+with $A_i$, as before. Each block has length at least six, so no step
+can cross two joins. The conditions on the ends are unchanged.
+\end{proof}
+
+\lead{Initial words}
+The columns $L,R$ give the two new step-one differences. A dash means
+that the word is used only at its own order.
+\begin{center}
+\begingroup\fontsize{9.1}{11.3}\selectfont
+\setlength{\tabcolsep}{4.4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}rrr@{\hspace{11pt}}p{\dimexpr\linewidth-65pt\relax}@{}}
+\toprule
+$m$&$L$&$R$&\textbf{Labels in cyclic order, starting at vertex zero}\\
+\midrule
+\textbf{\color{teal}14}&--&--&\raggedright 0 2 9 6 3 10 7 4 11 13 16 23 20 17\tabularnewline
+\textbf{\color{teal}15}&7&7&\raggedright 0 2 9 11 8 10 7 4 6 13 15 12 14 1 3\tabularnewline
+\textbf{\color{teal}16}&7&7&\raggedright 0 2 9 11 8 10 5 7 4 6 13 15 12 14 1 3\tabularnewline
+\textbf{\color{teal}17}&7&11&\raggedright 1 12 15 13 16 11 6 19 17 10 3 14 9 2 0 5 8\tabularnewline
+\textbf{\color{teal}18}&--&--&\raggedright 0 11 14 16 13 15 2 9 12 5 8 10 7 4 1 3 6 17\tabularnewline
+\textbf{\color{teal}19}&7&13&\raggedright 4 9 2 15 12 14 17 6 13 18 1 3 0 11 16 5 8 10 7\tabularnewline
+\textbf{\color{teal}20}&7&7&\raggedright 0 2 9 11 8 10 17 19 16 18 5 7 4 6 13 15 12 14 1 3\tabularnewline
+\textbf{\color{teal}21}&7&13&\raggedright 0 2 4 1 3 10 17 19 21 18 16 13 15 12 14 11 9 6 8 5 7\tabularnewline
+\textbf{\color{teal}22}&11&7&\raggedright 0 2 5 7 4 6 17 19 16 9 11 8 10 21 18 20 13 15 12 14 1 3\tabularnewline
+\textbf{\color{teal}23}&3&11&\raggedright 1 4 2 5 12 15 18 11 9 16 19 17 20 13 6 23 21 14 7 0 3 10 8\tabularnewline
+\textbf{\color{teal}24}&11&7&\raggedright 0 5 12 15 8 6 11 22 17 10 21 23 16 19 14 7 18 20 13 2 9 4 1 3\tabularnewline
+\textbf{\color{teal}25}&7&11&\raggedright 0 3 6 9 12 10 13 20 23 16 19 17 15 18 25 14 21 24 22 11 8 1 4 7 5\tabularnewline
+\textbf{\color{teal}26}&13&13&\raggedright 0 2 5 16 9 4 17 19 22 29 12 15 28 21 24 26 23 20 25 18 11 13 10 3 14 7\tabularnewline
+\textbf{\color{teal}30}&13&11&\raggedright 1 3 0 2 7 5 18 20 17 4 9 22 25 27 24 11 6 19 12 29 26 28 23 21 14 16 13 15 10 8\tabularnewline
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\begin{proof}[Proof of the upper bound]
+For each row, the $m$ entries are distinct and nonnegative. Direct
+subtraction gives $|w_{(i+s)\bmod m}-w_i|\in\mathcal P$
+for $0\le i<m$ and $s=1,6$. In each row with both join values,
+the first and last six entries are at most $16$, so the word is ready.
+
+Use the two direct rows for $n=14,18$. Otherwise put
+$m=15+((n-15)\bmod12)$, replacing $18$ by $30$ if it occurs.
+That replacement is legitimate since $n\ne18$ and $n\equiv18\bmod12$
+in this case. Thus $m\le n$, and $t=(n-m)/12$ is a nonnegative integer.
+Lemma~\ref{grow} gives $F^t(W_m)$ of length $n$.
+\end{proof}
+
+\hd{The obstruction at order fourteen}
+Suppose every edge difference of a prime distance labeling of $G_{14}$
+is less than $17$. The allowed differences are $2$ and the elements of
+$S=\{3,5,7,11,13\}$. Group vertices into seven cells $\{i,i+7\}$
+indexed modulo seven. Consecutive cells are joined by all four edges:
+$\pm1,\pm6$ are exactly the lifts of $\pm1$ modulo seven. We identify
+each cell with its unordered pair of labels.
+\newpage
+\lead{Exactly one mixed cell}
+Color each integer by parity. A cell is \emph{pure} if its two labels
+have the same color, and \emph{mixed} otherwise. Of the four external
+neighbors of a pure cell, at most one has its color: that label must be at
+distance two from both labels, so only their midpoint is possible.
+Adjacent pure cells therefore have opposite colors, and an odd cycle
+cannot consist entirely of pure cells.
+
+For a mixed cell $\{u,v\}$ the four external labels must exhaust
+$u\pm2,v\pm2$, since each has the parity of one of $u,v$. If two mixed
+cells were adjacent, the other neighbor of each would also be mixed,
+forcing all seven to be mixed. Their even labels would then return to
+the starting value after seven changes of $\pm2$, which is impossible.
+Two mixed cells cannot be two steps apart either: the intervening pure
+cell would have at least two external labels of its own color.
+Hence the number $r$ of mixed cells is at most two. The two pure cells
+beside a mixed one have opposite colors. Suppressing the mixed cells thus
+leaves an alternating cycle of length $7-r$, which is even. So $r=1$.
+
+\lead{Six possibilities}
+Translate the unique mixed cell to $X=\{0,d\}$ with $d>0$ odd.
+We impose no bound on the integers and allow negative labels.
+Its four neighbors force $d+2,|d-2|\in S$, hence $d=5$ or $9$.
+Choose the orientation so that the cyclic order is
+\[
+ X,\quad Y=\{-2,2\},\quad B,\quad C,\quad D,\quad E,\quad
+ Z=\{d-2,d+2\}.
+\]
+The two odd labels in $B$ belong to $\{-9,-5,5,9\}\setminus\{d\}$:
+they must be at a distance in $S$ from both $-2$ and $2$.
+Write $T=S\cup(-S)$. For $B=\{b,b'\}$ the candidates for $C$ are
+$((b+T)\cap(b'+T))\setminus(X\cup Y\cup Z)$. The two columns for
+each $d$ below list all choices; a singleton cannot fill $C$.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{\quad\quad}cll@{}}
+\toprule
+&\multicolumn{2}{c}{$d=5$}&&\multicolumn{2}{c}{$d=9$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+& $B$ & Candidates for $C$ && $B$ & Candidates for $C$\\
+\midrule
+I & $\{-9,-5\}$ & $\{-16,-12\}$ & I & $\{-9,-5\}$ & $\{-16,-12\}$\\
+II& $\{-9,9\}$ & $\{-4,4\}$ & II & $\{-5,5\}$ & $\{-8,8\}$\\
+--& $\{-5,9\}$ & $\{6\}$ & -- & $\{-9,5\}$ & $\{-6\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reflecting labels by $x\mapsto d-x$ and reversing direction shows that
+$(E,D)=(d-B',d-C')$ for another surviving row $(B',C')$.
+The largest of the four differences from $C$ to $D$ is
+$\max_{c\in C,c'\in C'}|c+c'-d|$. With rows and columns I, II, its
+matrices are
+\[
+ d=5:\ \begin{pmatrix}37&25\\25&13\end{pmatrix},
+ \qquad
+ d=9:\ \begin{pmatrix}41&33\\33&25\end{pmatrix}.
+\]
+Only case II on both sides for $d=5$ avoids a difference above $13$.
+But then $B=\{-9,9\}$ and $D=\{9,1\}$ share the label $9$.
+This contradiction proves the lower bound.\hfill$\square$
+\newpage
+\hd{Independent verification}
+The proof above requires only the displayed tables. For a separate
+formal check, we used the same extension for the upper bound but a
+different proof of the lower bound. We give the reduction to a finite
+test to clarify why this second check allows arbitrary integer labels.
+
+\lead{Normalization}
+Rotate the labeling of $G_{14}$ so a vertex of minimum label occupies
+position zero, and subtract that minimum from every label. The transformed
+labels are distinct nonnegative integers, the first being zero. Let
+$b$ be the label at position seven. Under the proposed bound below $17$,
+every edge difference is at most $13$. The path $0\to1\to7$ gives
+$1\le b\le26$. This is not an assumption on the span of the labeling.
+
+\lead{A finite certificate}
+Write $P_0=\{2,3,5,7,11,13\}$ and write
+$N(x)=\{x\pm p:p\in P_0\}\cap\mathbb N$, where $\mathbb N$ contains zero.
+For a cell $\{x,y\}$, any adjacent cell must consist of two distinct
+previously unused labels in $N(x)\cap N(y)$. The final cell must
+also be a common neighbor of the two labels in the other end cell.
+Sorting a pair does not lose a possibility, because all four cross edges
+are required and no edge is required inside a pair.
+
+Starting from $\{0,b\}$, the Lean proof adds cells with indices
+$1,6,2,5,3,4$, extending alternate ends of a path on the seven-cycle.
+For any putative labeling, the corresponding pair is present at each
+stage. Kernel reduction verifies that every one of the $26$ initial
+values leads to failure. This proves nonexistence for the full integer
+domain.
+
+\lead{A second enumeration}
+The accompanying Python check takes the cells in cyclic order instead.
+At the first stage it discards an initial cell with fewer than four
+available common neighbors. At the last it tests closure before counting
+a path. Its numbers of partial paths, counted with unordered labels
+inside each cell, are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Cells chosen & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Paths & 26 & 24 & 79 & 218 & 620 & 2002 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts are a cross-check, not premises of the Lean proof.
+
+\lead{Formal statements}
+The six proof modules establish existence and optimality.
+A separate module, \texttt{SixAudit.lean}, checks the types with the
+graph and bounds written out. It includes the obstruction at order
+fourteen and the equivalence between a uniform bound $D$ and $D\ge17$.
+The parity argument in Section~3 is independent of that formalization.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, verification,
+formalization and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

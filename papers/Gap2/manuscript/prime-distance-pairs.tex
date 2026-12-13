@@ -1,0 +1,303 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings of cycles of pairs: a sharp bound of nineteen},
+  pdfsubject={Circulant graphs; bounded prime differences; sharpness}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Cycles of pairs}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings of cycles of pairs:\\[3pt]
+a sharp bound of nineteen\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+For every even $k\ge4$, the circulant on $2k+2$ vertices with steps
+one and $k$ admits an injective integer labeling with all edge
+differences prime and at most $19$. The ten-vertex graph alone forces
+this bound. For every even $k\ge6$ we give a single construction
+using only primes at most $17$. The vertices form a cycle of pairs,
+with all four edges between neighboring pairs. This description gives
+both the construction and a short finite certificate for the
+exception. A Lean formalization includes a separate exhaustive proof
+of the lower bound over arbitrary integer labels.
+\par\endgroup
+
+\hd{A family with one exception}
+Let $G_k=\Circ(2k+2,k)$ have vertex set $\Z/(2k+2)\Z$ and edges
+$\{i,i+s\}$ for $s\in\{1,k\}$. A \emph{prime distance labeling} is an
+injection $a:\Z/(2k+2)\Z\to\Z$ such that $|a(i)-a(j)|$ is prime on
+each edge. Nonedges impose no conditions. Write $b(k)$ for the least
+possible maximum edge difference, or $\infty$ if no such labeling exists.
+
+\begin{theorem}\label{main}
+For even $k\ge4$,
+\[
+ b(4)=19,\qquad b(k)\le17\quad\text{if }k\ge6 .
+\]
+In particular, a bound of $17$ is possible if and only if $k\ge6$,
+and the least uniform bound for this family is $19$.
+\end{theorem}
+The theorem does not assert that $b(k)=17$ for each larger even $k$.
+It concerns edge differences, not the largest vertex label or the
+span of all labels.
+
+Laison, Starr and Walker~\cite{LSW} ask in Conjecture~18 which
+circulants admit prime distance labelings. Their conjecture predicts
+existence throughout this family, and they report verification for
+orders through fourteen. The numerical bound and its optimality are
+additional questions.
+
+\hd{The cycle of pairs}
+Put $m=k+1$, so $2k+2=2m$. For $0\le i<m$ group the vertices $i$
+and $i+m$ together. Step one moves forward by one group modulo $m$;
+step $k=m-1$ moves backward by one group. Conversely, from a vertex
+$z$ the two vertices in the next group are exactly $z+1$ and $z-k$:
+they differ by $m$. Each pair of neighboring groups therefore spans
+a complete bipartite graph $K_{2,2}$, including the last and first
+groups. There are no other edges.
+
+Assign a pair $P_i=(u_i,v_i)$ to each group and set
+\[
+ a(i)=u_i,\qquad a(i+m)=v_i \quad (0\le i<m).
+\]
+The task is to use $2m$ distinct integers and control four differences
+at each join. For pairs $P=(p_1,p_2)$ and $Q=(q_1,q_2)$ list them in
+row order as
+\[
+ \Delta(P,Q)=(|p_1-q_1|,\,|p_1-q_2|,\,|p_2-q_1|,\,|p_2-q_2|).
+\]
+
+\newpage
+\hd{Constructions for odd cycles of at least five pairs}
+First let $m\ge7$ be odd and set $t=(m-7)/2$. Define
+\[
+\begin{aligned}
+ Y&=(2,17), & A_j&=(7j,\,7j+4),\\
+ B&=(7t+18,\,7t+24), & C&=(7t+21,\,7t+29),\\
+ F&=(7t+26,\,7t+32), & D_j&=(7j+15,\,7j+19).
+\end{aligned}
+\]
+Starting at group zero, read the following list cyclically:
+\[
+ \boxed{\quad Y,\ A_0,\ldots,A_{t+1},\ B,\ C,\ F,\ D_t,\ldots,D_0.\quad}
+\]
+There are $1+(t+2)+3+(t+1)=2t+7=m$ groups.
+
+\lead{Distinctness}
+Modulo seven, the $A$ pairs occupy residues $\{0,4\}$, the $D$ pairs
+occupy $\{1,5\}$, and $Y$ occupies $\{2,3\}$. The two columns of
+each indexed family are strictly increasing in $j$. The six entries
+of $B,C,F$ are distinct and all exceed both $7t+11$ and $17$, the
+maxima in the $A$ pairs and in $Y$. Only $7t+18$ is no larger than
+the maximum $7t+19$ in the $D$ pairs, and its residue is $4$.
+No two labels coincide.
+
+\lead{All joins}
+Substitution gives the following four differences at each join.
+At $t=0$ the descending part consists only of $D_0$, so the penultimate
+row has no instances.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Join & Range & $\Delta$ in row order\\
+\midrule
+$Y\to A_0$ && $(2,2,17,13)$\\
+$A_j\to A_{j+1}$ & $0\le j\le t$ & $(7,11,3,7)$\\
+$A_{t+1}\to B$ && $(11,17,7,13)$\\
+$B\to C$ && $(3,11,3,5)$\\
+$C\to F$ && $(5,11,3,3)$\\
+$F\to D_t$ && $(11,7,17,13)$\\
+$D_j\to D_{j-1}$ & $1\le j\le t$ & $(7,3,11,7)$\\
+$D_0\to Y$ && $(13,2,17,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus all differences belong to $S=\{2,3,5,7,11,13,17\}$, proving
+the claimed upper bound for every even $k\ge6$.
+
+\lead{Five pairs}
+When $m=5$, take
+\[
+ (0,24),\quad (5,11),\quad (18,22),\quad (15,20),\quad (13,17).
+\]
+The ten labels are distinct. The five lists of differences, including
+the closing join, are
+\[
+ (5,11,19,13),\quad(13,17,7,11),\quad(3,2,7,2),\quad
+ (2,2,7,3),\quad(13,11,17,7).
+\]
+Equivalently, in the original vertex order $0,\ldots,9$ the labels
+are $(0,5,18,15,13,24,11,22,20,17)$. This proves $b(4)\le19$.
+
+\newpage
+\hd{The ten-vertex obstruction}
+Suppose every edge difference is a prime below $19$, hence belongs
+to $S$. Subtract the least label from every label, rotate to place
+the pair containing zero first, and write the cycle as
+\[
+ (0,w),\quad U,\quad X,\quad Y,\quad V,\qquad w>0 .
+\]
+Here we use unordered pairs, since swapping the two vertices of any
+one group preserves adjacency. This normalization allows arbitrary
+integer labelings, including negative labels and arbitrary gaps.
+
+\lead{Reducing the possibilities}
+Both $U$ and $V$ are two-element subsets of $S$ because both groups
+are joined to the vertex labeled zero. They are disjoint. Reverse the
+cycle if necessary so that $\min U<\min V$. There are
+$3\binom{7}{4}=105$ choices, since four elements split into two
+unordered pairs in three ways.
+
+For each pair $R=\{r,r'\}$ let
+\[
+ N(R)=\{z\in\Z:z>0,\ |z-r|\in S,\ |z-r'|\in S\}.
+\]
+It suffices to try the fourteen values $r\pm p$ for $p\in S$, keeping
+the positive ones that pass the second test. A valid labeling requires
+\[
+ w\in W=N(U)\cap N(V),\qquad
+ X\subseteq N(U),\qquad Y\subseteq N(X)\cap N(V).
+\]
+In the following test we even allow a candidate to repeat a label
+from another group. This only enlarges the set of possibilities.
+Writing $\binom{R}{2}$ for all two-element subsets of $R$, the
+entire test is
+\begin{quote}\small
+For each of the $105$ choices of $U,V$, skip it if $W=\varnothing$.
+Otherwise, for each $X\in\binom{N(U)}{2}$, record
+$r_X=|N(X)\cap N(V)|$.
+\end{quote}
+
+\lead{One row by hand}
+Take $U=\{2,7\}$ and $V=\{11,17\}$. Then
+\[
+ N(U)=\{4,5,9\},\qquad N(V)=\{4,6,14,22,24,28\},\qquad W=\{4\}.
+\]
+For $X=\{4,5\},\{4,9\},\{5,9\}$, respectively, the final candidate
+sets are $\varnothing,\{6\},\{22\}$. None has room for two labels.
+
+\lead{All rows}
+The table on the next page gives all $33$ rows for which $W$ is
+nonempty. The remaining $72$ fail before $X$ is chosen. Of the $219$
+choices of $X$ in the table, $185$ give $r_X=0$ and $34$ give
+$r_X=1$. None gives $r_X\ge2$, so the final pair $Y$ cannot be placed.
+This proves $b(4)\ge19$ and completes Theorem~\ref{main}.\hfill$\square$
+
+\lead{Independent verification}
+In five groups any two vertices are at distance at most two, even
+within one group, so normalized labels lie in $[0,34]$. A second
+enumeration uses each $w=1,\ldots,34$ and extends one end at a time
+with fresh pairs. It counts $34,81,405,1660$ paths of one to four
+groups and no closed five-group path. The Lean proof instead adds
+groups in the order $1,4,2,3$ after group zero. It proves completeness
+of that search and checks the obstruction in the kernel.
+
+\newpage
+\hd{Finite certificate}
+Each set is written as a comma-separated list. The last three columns
+give the number of choices of $X$, the number with $r_X=1$, and the
+maximum of $r_X$, respectively. The accompanying verifier recomputes
+the rows from $S$ and checks the original cyclic steps.
+\begin{center}
+\begingroup\small
+\setlength{\tabcolsep}{11pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+$U$ & $V$ & $W$ & $\#X$ & $\#\{X:r_X=1\}$ & $\max r_X$\\
+\midrule
+2,7 & 11,17 & 4 & 3 & 2 & 1\\
+2,11 & 7,17 & 4 & 3 & 1 & 1\\
+2,17 & 7,11 & 4 & 3 & 0 & 0\\
+3,5 & 7,13 & 10 & 3 & 0 & 0\\
+3,5 & 7,17 & 10 & 3 & 0 & 0\\
+3,5 & 11,13 & 8,16 & 3 & 0 & 0\\
+3,5 & 13,17 & 10 & 3 & 1 & 1\\
+3,7 & 5,13 & 10 & 6 & 3 & 1\\
+3,7 & 5,17 & 10 & 6 & 4 & 1\\
+3,7 & 11,17 & 14 & 6 & 1 & 1\\
+3,7 & 13,17 & 10,20 & 6 & 1 & 1\\
+3,11 & 5,13 & 8,16 & 6 & 0 & 0\\
+3,11 & 7,17 & 14 & 6 & 0 & 0\\
+3,11 & 13,17 & 6 & 6 & 0 & 0\\
+3,13 & 5,7 & 10 & 10 & 1 & 1\\
+3,13 & 5,11 & 8,16 & 10 & 2 & 1\\
+3,13 & 5,17 & 10 & 10 & 0 & 0\\
+3,13 & 7,17 & 10,20 & 10 & 0 & 0\\
+3,13 & 11,17 & 6 & 10 & 0 & 0\\
+3,17 & 5,7 & 10 & 6 & 1 & 1\\
+3,17 & 5,13 & 10 & 6 & 1 & 1\\
+3,17 & 7,11 & 14 & 6 & 3 & 1\\
+3,17 & 7,13 & 10,20 & 6 & 0 & 0\\
+3,17 & 11,13 & 6 & 6 & 1 & 1\\
+5,7 & 11,13 & 18 & 6 & 0 & 0\\
+5,7 & 13,17 & 10 & 6 & 6 & 1\\
+5,11 & 7,13 & 18 & 6 & 1 & 1\\
+5,13 & 7,11 & 18 & 10 & 1 & 1\\
+5,13 & 7,17 & 10 & 10 & 0 & 0\\
+5,17 & 7,13 & 10 & 3 & 0 & 0\\
+7,11 & 13,17 & 24 & 10 & 3 & 1\\
+7,13 & 11,17 & 24 & 10 & 1 & 1\\
+7,17 & 11,13 & 24 & 15 & 0 & 0\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{All splits with $W\ne\varnothing$}} & \textbf{219} & \textbf{34} & \textbf{1}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, verification,
+formalization and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

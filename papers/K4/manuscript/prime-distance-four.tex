@@ -1,0 +1,271 @@
+% Prime distance labelings of circulants with steps one and four
+% Standalone file. Run pdflatex twice. No BibTeX or external figures are needed.
+\documentclass[11pt,a4paper]{article}
+
+% ============= EDIT THESE TWO LINES FOR THE BYLINE =============
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+% ==============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=29mm,right=29mm,top=26mm,bottom=25mm,
+            headheight=23pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364A}
+\definecolor{blue}{HTML}{1D5877}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfauthor={\AuthorName},
+  pdftitle={Prime distance labelings of circulants with steps one and four},
+  pdfsubject={Graph labelings; circulant graphs; prime differences}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Circulants with steps one and four}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.4pt}
+\setlength{\abovedisplayskip}{7.5pt}
+\setlength{\belowdisplayskip}{7.5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\subhd}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Prime distance labelings of circulants\\[3pt]
+    with steps one and four\par}
+  \byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+We construct an injective integer labeling of the circulant graph
+$\Circ(n,4)$ for every $n\ge 10$ such that the labels of adjacent vertices differ by a
+prime. The construction adds eight vertices at a time. It translates the
+old labels by $19$ and places four labels at each end, so every new
+step-four edge across a join has difference $19$. Two choices of end
+blocks and eight initial words cover all orders. Together with the known
+cases of orders $8$ and $9$, this proves the $k=4$ case of the circulant
+conjecture of Laison, Starr and Walker. The construction for $n\ge 10$
+has been formalized in Lean.
+\par\smallskip
+\noindent\textit{Keywords:} prime distance graph; circulant graph; graph labeling;
+formal verification.
+\par\endgroup
+
+\hd{The classification}
+A \emph{prime distance labeling} of a graph $G$ is an injection
+$f:V(G)\to\Z$ such that $|f(u)-f(v)|$ is prime whenever $uv$ is an edge.
+There is no condition on nonedges. Write $\Circ(n,k)$ for the simple
+graph on $\Z/n\Z$ in which $i$ and $j$ are adjacent when
+\[
+  j-i\in\{1,-1,k,-k\}\pmod n.
+\]
+We follow Laison, Starr and Walker~\cite[\S5.2]{LSW} in taking $k\le n/2$.
+They proved that $\Circ(n,3)$ is a prime distance graph for $n>7$ and
+asked more generally which pairs $(n,k)$ admit such a labeling.
+For the next step, $k=4$, their Conjecture~18 predicts just one
+exception in the normalized range $n\ge8$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge 10$, the graph $\Circ(n,4)$ admits a prime
+distance labeling by nonnegative integers.
+\end{theorem}
+
+The authors of~\cite{LSW} report checking their conjecture through
+$n=14$. To pass from finitely many examples to all $n\ge10$, we cut
+the cycle at one point and keep the four labels on either side of
+the cut fixed. These eight labels determine every difference across
+the cut. Sections~\ref{sec:extension} and~\ref{sec:seeds} show how to
+lengthen the cycle while restoring the same eight labels.
+
+\begin{corollary}\label{cor:class}
+For $n\ge 8$, the graph $\Circ(n,4)$ is a prime distance graph if and
+only if $n\ne 9$.
+\end{corollary}
+\begin{proof}
+For $n=8$, the chord step is $n/2=4$, which is even, so
+\cite[Theorem~28]{LSW} applies. For $n=9$, the step is $(n-1)/2=4$,
+an excluded case of \cite[Theorem~17]{LSW}. Theorem~\ref{thm:main}
+gives all larger orders.
+\end{proof}
+
+\begin{corollary}\label{cor:iso}
+If $k\ge 3$ and $n\in\{4k-1,4k+1\}$, then $\Circ(n,k)$ admits a
+prime distance labeling.
+\end{corollary}
+\begin{proof}
+Here $n\ge11$ and $4k\equiv\pm1\pmod n$. Multiplication by $k$ is a
+bijection of $\Z/n\Z$ since $\gcd(k,n)=1$. It sends the steps
+$\{\pm1,\pm4\}$ onto $\{\pm k,\pm1\}$, hence is an isomorphism from
+$\Circ(n,4)$ to $\Circ(n,k)$. Transport the labeling along this map.
+\end{proof}
+
+\clearpage
+\hd{An extension by eight vertices}\label{sec:extension}
+Represent a labeling in cyclic order by a word
+$W=(w_0,\ldots,w_{m-1})$ of length $m\ge8$. A pair of positions
+$i,i+s$ is \emph{internal} if $s\in\{1,4\}$ and $i+s<m$.
+For fixed four-tuples $A=(a_0,\ldots,a_3)$ and $D=(d_0,\ldots,d_3)$,
+say that $W$ \emph{fits} $(A,D)$ if its entries are distinct and
+nonnegative, its first and last four entries are $A$ and $D$ in that
+order, and each internal pair has prime absolute difference.
+The wrap-around edges will be checked separately.
+
+Write $\Vert$ for concatenation and $W+c$ for entrywise translation.
+The two block pairs are:
+\begin{equation}\label{eq:blocks}
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ b&A_b&D_b\\ \hline
+ 0&(0,7,14,16)&(11,9,12,5)\\
+ 1&(11,13,0,7)&(4,6,3,14)
+\end{array}
+\end{equation}
+Within each row the eight entries are distinct and lie in $[0,18]$.
+For either row write $A=A_b$ and $D=D_b$.
+
+\begin{lemma}\label{lem:extension}
+If $W$ fits $(A,D)$, then so does the word of length $m+8$
+\begin{equation}\label{eq:rec}
+                E_b(W)=A\cat(W+19)\cat D .
+\end{equation}
+Moreover, every word fitting $(A,D)$ gives a prime distance labeling
+when read cyclically.
+\end{lemma}
+
+\begin{proof}
+All new end entries are below $19$, whereas every entry in $W+19$ is
+at least $19$. Translation preserves distinctness within the middle
+block. Together with the distinct end entries, this proves injectivity.
+The end blocks and nonnegativity are preserved by construction.
+
+For the numerical checks let $\Delta X$ denote the consecutive absolute
+differences in a block $X$. Define the two step-one differences at the
+new joins by
+\[
+  L=|a_3-(a_0+19)|,\qquad R=|(d_3+19)-d_0|,
+\]
+and the differences at cyclic closure by
+$C=|d_3-a_0|$ and $B=(|d_i-a_i|)_{i=0}^3$.
+Substitution in~\eqref{eq:blocks} gives
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$b$ & $\Delta A$ & $\Delta D$ & $L$ & $R$ & $C$ & $B$\\
+\midrule
+0 & $(7,7,2)$ & $(2,3,7)$ & 3 & 13 & 5 & $(11,2,2,11)$\\
+1 & $(2,13,7)$ & $(2,3,11)$ & 23 & 29 & 3 & $(7,7,3,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these differences are prime. All internal pairs within
+$W+19$ retain their old differences. The step-one pairs left to check
+are precisely those within $A$ and $D$ and those at the two joins,
+accounted for by $\Delta A,\Delta D,L,R$.
+
+A step-four pair cannot lie entirely within a four-entry block.
+Since $m\ge8$, it cannot cross both joins either. The first and last
+four entries of $W$ are $A$ and $D$, so the pairs across the joins are
+exactly
+\[
+  (a_i,a_i+19),\qquad(d_i+19,d_i)\qquad(0\le i<4).
+\]
+All eight differences equal the prime $19$. This proves the extension.
+
+Finally, in any fitting word the step-one pair from $m-1$ to $0$ has
+difference $C$. Each step-four pair from $m-4+i$ to $i$, $0\le i<4$,
+has difference $B_i$. These exhaust the pairs that wrap around.
+Reversing direction does not change an absolute difference.
+\end{proof}
+
+\clearpage
+\hd{Eight initial words}\label{sec:seeds}
+Each row specifies $W_m=A_b\cat U_m\cat D_b$ using~\eqref{eq:blocks}.
+The last column lists the internal differences, with repetitions removed:
+\[
+ P(W_m)=\{\,|w_{i+s}-w_i|:s\in\{1,4\},\ 0\le i<m-s\,\}.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$m$ & $b$ & $U_m$ & $P(W_m)$\\
+\midrule
+10 & 0 & $(19,24)$ & $\{2,3,5,7,13,17,19\}$\\
+11 & 1 & $(9,20,17)$ & $\{2,3,7,11,13,17\}$\\
+12 & 0 & $(13,20,1,18)$ & $\{2,3,7,11,13,17,19\}$\\
+13 & 1 & $(18,15,17,10,21)$ & $\{2,3,7,11,13,17\}$\\
+14 & 1 & $(18,15,2,9,20,17)$ & $\{2,3,7,11,13,17\}$\\
+15 & 0 & $(3,10,21,18,20,15,8)$ & $\{2,3,5,7,11,13,17\}$\\
+16 & 0 & $(13,20,17,19,24,22,15,8)$ & $\{2,3,5,7,11,13\}$\\
+17 & 0 & $(3,10,21,18,20,13,2,15,22)$ & $\{2,3,7,11,13,17,19\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the entries of $U_m$ are distinct, nonnegative and disjoint
+from both end blocks. Every member of $P(W_m)$ is prime, so all eight
+words fit their indicated pairs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $n-10=8q+r$ with $q\ge0$ and $0\le r<8$, and put $m=10+r$.
+Choose the row for $m$. Starting with $W_m$, apply the same map $E_b$
+exactly $q$ times. By induction using Lemma~\ref{lem:extension}, the
+resulting word fits $(A_b,D_b)$ and has length $m+8q=n$. The closure
+part of the lemma gives the required labeling.
+\end{proof}
+
+\subhd{Example}
+For $n=18$, the first row gives
+$W_{10}=(0,7,14,16,19,24,11,9,12,5)$.
+One application of~\eqref{eq:rec} gives, in cyclic order,
+\[
+ (\underbrace{0,7,14,16}_{A_0},
+  \underbrace{19,26,33,35,38,43,30,28,31,24}_{W_{10}+19},
+  \underbrace{11,9,12,5}_{D_0}).
+\]
+
+\hd{Scope of the formal verification}
+\small
+The Lean~4.36.0 theorem \texttt{DistanceFour.prime\_distance\_four} gives an
+injective integer labeling of $\Z/n\Z$ for all $n\ge10$, with prime
+differences in all four directions. Nonnegativity is an invariant of the
+construction. The proof checks the two block pairs and eight initial
+words by kernel reduction, then uses the extension, induction and
+cyclic closure to cover all orders in this range.
+
+The recorded clean build and \texttt{leanchecker} replay cover all five
+project modules against their imports. The cited cases $n=8,9$,
+Corollary~\ref{cor:iso} and the example generator are not formalized.
+
+\subhd{AI assistance}
+OpenAI models assisted with finding the construction, developing the
+proof, writing the Lean formalization and preparing this manuscript.
+
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C. Starr and A. Walker,
+Finite prime distance graphs and 2-odd graphs,
+\emph{Discrete Mathematics} \textbf{313} (2013), no.~20, 2281--2291.
+Numbering follows the \href{https://arxiv.org/pdf/2106.02177}{arXiv version,
+2106.02177}, \S5.2.
+\end{thebibliography}
+\end{document}
+

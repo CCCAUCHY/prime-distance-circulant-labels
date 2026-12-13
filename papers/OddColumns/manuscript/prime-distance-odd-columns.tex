@@ -1,0 +1,241 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings for a two-parameter family of circulants},
+  pdfsubject={Circulant graphs; prime distances; column extension}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Odd columns}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings for a two-parameter\\[3pt]
+family of circulants\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+Let $r\ge3$ be odd and let $t\ge2$. The circulant on $(2t+1)r$
+vertices with steps $1$ and $tr$ admits an injective integer labeling
+in which every edge difference is prime. We arrange the vertices in
+rows of width $r$. A three-column labeling extends to every odd
+width by translating two columns in opposite orders while preserving
+both endpoints of each row. A single word of length fifteen supplies
+the three-column labelings for all $t$. The proof has been formalized
+in Lean in the original cyclic coordinates.
+\par\endgroup
+
+\hd{A two-parameter family}
+The circulant $\Circ(n,k)$ has vertex set $\Z/n\Z$ and edges
+$\{x,x+s\}$ for $s\in\{1,k\}$. A \emph{prime distance labeling} is an
+injection $a:\Z/n\Z\to\Z$ such that $|a(x)-a(y)|$ is prime on
+each edge. There is no condition on nonedges.
+
+\begin{theorem}\label{main}
+For all odd integers $r\ge3$ and all integers $t\ge2$, the graph
+\[
+ \Circ\bigl((2t+1)r,\,tr\bigr)
+\]
+admits a prime distance labeling.
+\end{theorem}
+This treats a subfamily of Conjecture~18 of Laison, Starr and
+Walker~\cite{LSW}. The two parameters vary independently. Here
+$n-2k=r$ divides $k$, and both the order and the longer step vary
+with the width. We prove existence, not an optimal numerical bound.
+
+\hd{Writing the vertices in rows}
+Put $h=2t+1$. Write the representative $0\le x<hr$ uniquely as
+\[
+ x=rj+i,\qquad 0\le j<h,\quad 0\le i<r .
+\]
+An increment by one moves right in the same row, except at the last
+column, which joins the first column of the next row. An increment by
+$tr$ changes only the row:
+\[
+ (rj+i)+tr\equiv r\bigl((j+t)\bmod h\bigr)+i\pmod{hr}.
+\]
+The last row joins back to row zero. Thus it is enough to check
+injectivity, adjacent entries within rows, the joins between rows,
+and the pairs of entries $t$ rows apart in each column.
+
+In the alternate row coordinate $y=-2j\bmod h$, the long step
+becomes $y\mapsto y+1$ since $-2t\equiv1\bmod h$. The join from the
+end of a row to the start of the next then shifts $y$ by $-2$.
+The construction below keeps this join unchanged.
+
+\newpage
+\hd{Widening three columns}
+For the next lemma we need not assume $h=2t+1$. Take $h>t\ge1$
+and suppose a three-column array satisfies all the conditions of
+Section~2 with width three. Subtracting its least entry if necessary,
+write row $j$ as $(X_j,Y_j,Z_j)$ with nonnegative labels.
+
+\begin{lemma}\label{wide}
+Let $p$ be a prime greater than every label of the three-column
+array. For any $u\ge0$, put $r=2u+3$. A prime distance labeling of
+$\Circ(hr,tr)$ is given by
+\[
+ a(rj+i)=
+ \begin{cases}
+ X_j+ip, & 0\le i\le u,\\
+ Y_j+(2u+1-i)p, &u+1\le i\le2u+1,\\
+ Z_j, &i=2u+2.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The first $u+1$ labels in a row are translates of $X_j$ in ascending
+order of the multiplier of $p$. The next $u+1$ are translates of
+$Y_j$ in descending order, followed by $Z_j$. At $u=0$ this is just
+the starting row.
+
+Division by $p$ recovers the original label as the remainder and
+the multiplier as the quotient. The remainder determines the row
+and original column by injectivity; the quotient then determines
+the new column. Thus all $hr$ labels are distinct.
+
+Within either run of translates the absolute difference is $p$.
+Where the runs meet, the common shift $up$ cancels, leaving
+$|X_j-Y_j|$. The last two entries are $Y_j,Z_j$. The join to the
+next row is still $Z_j,X_{j+1}$, with row indices taken modulo $h$.
+All these differences are prime.
+
+At a fixed column, the original column and the shift depend only on
+$i$. Hence moving from row $j$ to row $j+t$ cancels the shift and
+preserves the corresponding difference in the three-column array.
+This proves the long-step condition, including wraparound.
+\end{proof}
+
+\hd{The initial word}
+It remains to supply the three columns when $h=2t+1$. Let $N=3h$.
+We first seek a nonnegative word $W$ of length $N$ with distinct
+entries and prime absolute differences at cyclic steps two and three.
+Begin with the following word $W_0$ of length fifteen. For $s=2,3$
+the row $d_s$ gives all values $|W_0[(i+s)\bmod15]-W_0[i]|$ in order
+from $i=0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$W_0$ & $0,6,2,17,13,4,10,15,21,12,18,14,7,11,9$\\
+$d_2$ & $2,11,11,13,3,11,11,3,3,2,11,3,2,11,3$\\
+$d_3$ & $17,7,2,7,2,17,2,3,7,5,7,5,7,5,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Its first and last triples are $A=(0,6,2)$ and $D=(7,11,9)$.
+Starting with $W_0$, perform $t-2$ replacements
+\[
+ W\longmapsto A\cat(W+13)\cat D,
+\]
+where $\cat$ joins words and $W+13$ translates each entry by $13$.
+
+\newpage
+The end triples are unchanged. Their six entries are distinct and
+less than $13$, whereas the translated middle word has distinct
+entries at least $13$. Translation preserves all differences internal
+to the middle word. Within each end triple only a step-two edge occurs;
+its difference is $2$. Each remaining edge crosses a single join
+since every block has length at least three. The differences at the
+joins, in order of their starting positions, are
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Join & Step two & Step three\\
+\midrule
+$A$ to $A+13$ & $7,17$ & $13,13,13$\\
+$D+13$ to $D$ & $17,11$ & $13,13,13$\\
+$D$ to $A$ (cyclic) & $11,3$ & $7,5,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the cyclic differences remain prime. After $t-2$ replacements
+the length is $15+6(t-2)=6t+3=N$, and the labels lie in
+$[0,M]$, where $M=21+13(t-2)$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $b(z)=W[(2z)\bmod N]$. As $N$ is odd, doubling is a permutation.
+It takes step one to two and step $3t$ to $6t\equiv-3\bmod N$.
+Reversing an edge preserves its absolute difference. Thus the rows
+$(b(3j),b(3j+1),b(3j+2))$ give the required three columns. Choose a
+prime $p>M$, possible by the infinitude of primes, and apply
+Lemma~\ref{wide} with $u=(r-3)/2$.
+\end{proof}
+For a given $t$ the same prime works for all odd widths. It may
+depend on $t$; we claim no absolute bound on the edge differences
+across both parameters.
+
+\lead{Example}
+Take $r=5$, $t=2$, so $n=25$, $k=10$, and choose $p=23$. There is
+no initial word extension. Reading the array from left to right and
+top to bottom gives the labels in vertex order:
+\[
+\begin{pmatrix}
+ 0&23&25&2&13\\
+ 10&33&44&21&18\\
+ 7&30&32&9&6\\
+ 17&40&27&4&15\\
+ 12&35&37&14&11
+\end{pmatrix}.
+\]
+The closing edge has difference $11$. The long step from vertex
+$16$ to vertex $1$ wraps around and gives $|40-23|=17$.
+
+\lead{Verification}
+Four Lean modules prove the word extension, the three-column
+construction, the widening lemma and the original cyclic statement.
+A separate audit checks the stated types. The Python tests compare
+successive column insertions with the formula and check both original
+steps. These finite tests are not premises of the proof.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, verification,
+formalization and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

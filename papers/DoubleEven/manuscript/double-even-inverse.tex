@@ -1,0 +1,803 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[12pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=25pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings with an even step and an even inverse},
+  pdfsubject={Circulant graphs; prime distances; systems of linear forms}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Even step, even inverse}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\newcommand{\NT}{\mathbb{N}}
+\newcommand{\gapset}{\mathcal D}
+\newcommand{\At}{\mathcal A}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cp}[1]{\left(#1\right)}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\pp}[1]{\newpage\hd{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings with an even step\\[4pt]
+and an even inverse\par}
+\byline
+\end{center}
+
+\begin{abstract}
+Let $a$ be an even unit modulo an odd integer $n$. Suppose its inverse,
+normalized up to sign, is even as well. We construct a prime distance
+labeling when both representatives lie in $[8,(n-5)/2]$ and the smaller
+one is used as the step. A parity coloring locates the edges of difference
+two. We absorb repeated contacts in small rectangular blocks and solve the
+local obstruction at three by extending integer heights on a periodic
+staircase. The remaining conditions form a system of complexity at most
+one, covered by a theorem of Green and Tao. We give the full height
+estimates, two explicit examples and the exact boundary of a Lean verification.
+\end{abstract}
+
+\hd{Statement and scope}
+On $\Z/n\Z$ let $\Circ(n,a)$ join vertices whose difference is
+$\pm1$ or $\pm a$. A prime distance labeling is an injection into $\Z$
+making every edge difference prime in absolute value. Nonedges have no
+condition. Write $\PD(n,a)$ for the existence of such an injection.
+
+\begin{theorem}\label{target}
+Let $n$ be odd and $a,b$ even positive integers satisfying
+\[
+       8\le a\le b,\qquad 2b+5\le n,\qquad ab\equiv \pm1\pmod n .
+\]
+There is a single injection $f:\Z/n\Z\longrightarrow\Z$ such that
+$\abs{f(r+s)-f(r)}$ is prime for every $r$ and every
+$s\in\{1,-1,a,-a\}$.
+\end{theorem}
+
+The last congruence forces $\gcd(a,n)=1$. The normalized inverse $b$
+is the unique number in $(0,n/2)$ representing either sign of $a^{-1}$.
+The statement includes $a=b$, for instance $(n,a,b)=(21,8,8)$.
+The variable $b$ controls the geometry; it does not add a third edge length.
+
+This is a subfamily of the circulant problem in Laison, Starr and
+Walker~\cite{LSW}, Conjecture~18. Their 2-odd coloring provides the
+starting red edges, but odd differences need not be prime. We make one
+translation variable per block and force every repeated block pair to
+give exactly the same affine form. This avoids any fixed-gap prime-pair
+assumption. The argument gives existence, not a uniform bound on labels
+or edge differences, and makes no claim about the entire conjecture.
+
+\pp{Locating the two runs of red edges}
+Let $H$ be the greatest even integer with $Ha<n$ and put $C=H+1$.
+Write
+\[
+ n=Ca+e\ell,\quad e\in\{-1,1\},\quad 0<\ell<a,\qquad
+ L=\ell-1,\quad w=a-\ell,\quad E=C+e.
+\]
+Then $C\ge3$ is odd, $\ell,w$ are positive odd integers and
+$\gcd(a,\ell)=1$. The parameter $E$ is even, and $n=Ea-ew$.
+
+\lead{The excluded widths}
+If $\ell=1$, then $Ca\equiv\pm1$ and $0<C<n/2$, whence $C=b$,
+contradicting parity. If $w=3$, then $0<E\le(n+3)/8$ and
+$3b\equiv\pm E\pmod n$. Both $3b$ and $E$ are even and
+$3b+E<2n$. As $n$ is odd, the congruence gives $3b=E$. But
+$n=3ab\pm3>ab+1$, contrary to $ab\equiv\pm1$.
+If $w=1$, then $Ea\equiv\pm1$ with $0<E<n/2$, so $E=b$.
+Conversely $n=ab-1$ and $n=ab+1$ give $w=1$ with $e=1$ and
+$e=-1$, respectively, by the definition of $H$. These are the
+\emph{special} cases; otherwise $w\ge5$ and $\ell\ge3$.
+
+\lead{A parity coloring}
+Use the red edges of the 2-odd construction of~\cite{LSW},
+Theorem~16, Cases 2 and 6. With coordinates taken modulo $n$, the red
+short steps are
+\[
+                   ja-1\longrightarrow ja,\qquad 0\le j\le H.
+\]
+The red long steps, for $0\le i\le L$, are
+\[
+ \begin{array}{ll}
+ e=-1:& n-a+i\longrightarrow i,\\
+ e= 1:& Ha+i\longrightarrow Ca+i.
+ \end{array}
+\]
+Call every other edge blue. Starting at zero, keep the color across red
+short steps and flip it across all other short steps. This closes since
+$n-C$ is even. Across $a$ short steps the two endpoint colors agree
+exactly when the number of short red steps in that window is even.
+
+The successive spacings of short red steps are $a,\ldots,a,a+e\ell$.
+For $e=-1$ the windows with even count straddle the last and first red
+steps, with starting indices $n-a,\ldots,Ha-1$. For $e=1$ they are
+the windows with no red steps, starting at $Ha,\ldots,n-a-1$. These
+are precisely the displayed long red edges. Thus red means equal parity,
+blue means opposite parity. All red edges must now be realized by a
+difference of two in absolute value.
+
+\pp{Offsets inside the blocks}
+For a vertex $r$ in block $B$, the final label will be $X_B+o(r)$.
+Write $r:c$ for a vertex and its offset. Our directed increments are
+$2$ on short red edges and $2e$ on long red edges. Each unlisted
+vertex is its own block, initially of offset zero.
+
+\lead{Ordinary corners}
+Start with $U_j=((ja-1):0,\,ja:2)$ for $0\le j\le H$.
+Use the following additions to the two end blocks and the indicated
+two-point blocks $V_i$ for $1\le i<L$. Choose $p,q$ independently
+in $\{-3,7,11\}$.
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c l l l@{}}
+\toprule
+$e$ & Add to $U_0$ & Add to $U_H$ & $V_i$\\
+\midrule
+$-1$ & $(n-a):4,\ (n-a-1):p$ & $L:(-2),\ \ell:(2-q)$ & $(n-a+i):2,\ i:0$\\
+$1$ & $(n-a-1):(-2),\ (n-a):(2-q)$ & $Ca:4,\ (Ca-1):p$ & $(Ha+i):0,\ (Ca+i):2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The corners are unit squares, one with offsets $0,2,4,p$,
+the other obtained by reflecting offsets $z\mapsto 2-z$ using $q$.
+The fourth vertex has prime distances to $0$ and $4$ before reflection.
+The three choices represent every residue modulo three. The span in
+either block is at most eleven.
+
+For $e=-1$, the consecutive runs containing the $V$ vertices are
+$[0,\ell]$ and $[n-a-1,Ha-1]$; their inner extremes are $a-w$
+and $(H-1)a+w-1$. For $e=1$ the runs are $[Ha,n-a]$ and
+$[Ca-1,n-1]$, separated by a difference of $w-1$. Since $w\ge5$,
+the only contacts with the original pairs are the listed corner
+identifications.
+
+\lead{A single large corner}
+When $w=1$ replace both corners by a $3\times3$ square. For $n=ab+1$
+use the first array and keep only $U_j$ with $2\le j\le b-2$ and
+$V_i$ with $1\le i\le a-3$. Internal absolute differences of the
+square belong to $\{2,7,11\}$.
+{\small\[
+\begin{array}{c|rrrrrrrrr}
+r&a-2&n-2&n-1&0&n-a&a-1&a&n-a-1&n-a-2\\ \hline
+o&0&2&4&6&8&11&13&-3&-5
+\end{array}
+\]}
+For $n=ab-1$ keep $U_j$ with $1\le j\le b-3$ and the same range of
+$V_i$. In the second array take $u\in\{9,-7\},v\in\{7,5\}$.
+{\small\[
+\begin{array}{c|rrrrrrrrr}
+r&Ha-1&Ha&Ca&n-a-1&n-1&0&n-a&1&Ha-2\\ \hline
+o&0&2&4&-6&-4&-2&11&u&v
+\end{array}
+\]}
+The center $n-a$ sees differences $11,7,17,13$. The neighbors of
+$1$ have offsets $4,-2$ and those of $Ha-2$ have $0,-6$.
+All four choices work. The ranges and $a,b\ge8$ give disjoint blocks
+with distinct internal offsets. Only the large corner can have span
+above sixteen; it has span at most eighteen.
+
+\pp{Why repeated contacts give one form}
+View the graph as a quotient of the square lattice via
+$(x,y)\mapsto x+ay\bmod n$.
+We first control short relations in its kernel.
+
+\lead{No short identifications}
+In the ordinary case,
+\[
+      x+ay\equiv0\pmod n,\quad |x|+|y|\le5
+         \quad\Longrightarrow\quad (x,y)=(0,0).
+\]
+We may take $y\ge0$. The cases $y\le2$ follow from $a\ge8$ and
+$n\ge2a+5$. For $y=3$ or $4$ the only possibilities are
+$n=3a\pm1$ or $n=4a\pm1$, respectively, since $n$ is odd and
+$2n>4a+1$. Both contradict the normalized inverse bound.
+For $y=5$, $x=0$ contradicts $\gcd(a,n)=1$ and $n>5$.
+In either special case $n\ge8a-1$; the same conclusion holds
+through length seven because $7a<n$ and $a>7$.
+Thus there are no unexpected internal edges in the displayed rectangles.
+
+\lead{The ordinary corners are not adjacent}
+Lift the two unit squares with the same orientation. Corresponding
+vertices differ by $\pm\ell$ modulo $n$ along the horizontal direction.
+An overlap or edge between them would give
+$\pm\ell\equiv x+ay$ with $|x|,|y|\le2$, $|x|+|y|\le3$.
+The range $3\le\ell\le a-5$ rules out $|y|\le1$. If $|y|=2$,
+then $|x|\le1$; the range and oddness of $\ell,n$ force
+$\ell=n-2a$. Now $2a<n<3a$, hence $\ell=3a-n$ and $a=2\ell$,
+contrary to coprimality.
+
+\lead{Lifting two contacts}
+Suppose two different edges connect the same pair of blocks. Join
+their endpoints within each block by shortest lattice paths. The
+resulting closed walk has length at most $2+1+2=5$ in the ordinary
+case, and at most $4+1+2=7$ in the special case. Indeed at most one
+block can be a corner. By the short-relation bound the walk closes
+already in the lattice. There the two disjoint axis-parallel rectangles
+must face along parallel sides with at least two adjacent points each.
+One rectangle is necessarily a two-point block, so the contact has
+exactly two points.
+
+Its internal edge is red. The two cross edges are blue and the parity
+coloring therefore forces the opposite internal edge also to be red.
+Parallel red edges have the same directed offset change. Orient both
+cross edges by the same block order: they impose one and the same
+offset difference. This proves uniqueness for each unordered block pair.
+
+Finally, every noncorner pair has parallel red pairs on both sides in
+its run, including the ends inside the corners. Each such side merges
+two of the six outgoing edges into a single contact. It follows that
+a noncorner block, including a singleton, has at most four distinct
+neighboring blocks.
+
+\pp{A height prescription for the prime three}
+We seek a proper coloring modulo three that also respects every block
+offset up to a common translation in that block. Change coordinates to
+\[
+ r(x,y)=-ex+ay-(1+e)/2\pmod n,\qquad P=(a,e),\quad Q=(-\ell,C).
+\]
+Both $P,Q$ are periods, and they generate the full period lattice:
+the determinant is $n$ and $r$ is onto. Use the integer points of
+\[
+ U=[-1,0]\times[0,H],\qquad V=[0,L]\times[-1,0].
+\]
+Horizontal steps in $U$ and vertical steps in $V$, and all their
+period translates, are exactly the two runs of red edges.
+Set $h=-x+s(y)$ on $U$ and $h=t(x)+y$ on $V$, where $s,t$ are
+integer 1-Lipschitz functions on $[0,H]$ and $[0,L]$, respectively,
+with $s(0)=t(0)=0$. Write $S=s(H)$, $T=t(L)$. On a translate by
+$kP+pQ$ add $kA+pB$ to $h$, with
+\[
+ B=S+2-T,\qquad A=D-B,\qquad B\equiv0,\quad A\equiv3\pmod6.
+\]
+We use four profiles. The congruences follow from the following choices.
+
+\lead{I. Ordinary, with $E\ge4$ or $\ell<2w-1$}
+Use $s=0$, $D=3$, $t(i)=\min(2,\max(0,i-c))$, where $c=0$ if
+$E\ge4$ and $c=\max(0,\ell-w)$ otherwise.
+Then $(S,T,A,B)=(0,2,3,0)$.
+
+\lead{II. Ordinary, with $E=2$ and $\ell\ge2w-1$}
+Here $e=-1,C=3,n=2a+w$ and $L\ge2(w-1)$. We have $w\ge7$:
+if $w=5$, then $5\le n-2b\le w$ and $w(n-2b)\equiv\pm4\pmod n$,
+so $n\le29$; but $a=\ell+w\ge14$ gives $n\ge33$. Set
+\[
+ T=2\left\lceil\frac{L}{w-1}\right\rceil,\quad S=(T\bmod 6)-2,
+ \quad D=3,\quad t(i)=\lfloor Ti/L\rfloor,\quad s(j)=Sj/2 .
+\]
+Since $S\in\{-2,0,2\}$ this is integral. The slope estimates are given
+on the next page.
+
+\lead{III. $n=ab-1$}
+Here $H=b-2,L=a-2$, both at least six.
+Use $s(j)=\min(2,j), t(i)=\min(4,i)$ and $D=3$.
+Then $(S,T,A,B)=(2,4,3,0)$.
+
+\lead{IV. $n=ab+1$}
+Here $H=b\ge8,L=a-2\ge6$. Use $t(i)=\min(6,i)$,
+$s(0)=0$, $s(H)=-2$ and $s(j)=\max(-3,2-j)$ for $0<j<H$.
+Take $D=-3$, so $(S,T,A,B)=(-2,6,3,-6)$.
+
+\pp{Reduction to adjacent staircases}
+\lead{The slope estimates for II}
+Put $g=\ell-w=L-(w-1)$. We claim
+\[
+ 4\le T\le L/2\le g,\qquad 2L\le T(w-1),\qquad Tw\le3L.
+\]
+For the last inequality set $j=T/2-1$. If $j=1$ then $L=2(w-1)$
+and the assertion follows from $w\ge7$. Otherwise $j\ge2$ and evenness
+gives $L\ge j(w-1)+2$. Thus $3L-Tw\ge(j-2)(w-3)\ge0$.
+In particular $T\le3L/w\le L/2$, and the remaining inequalities
+follow immediately from the definitions. Hence $t$ is monotone and
+1-Lipschitz. Each increment of length $d$ lies between
+$\lfloor Td/L\rfloor$ and $\lceil Td/L\rceil$.
+Increments of length $w-1$ are at least two, those of length $w$ at
+most three. An increment of length $g$ is in $[T-3,T-2]$.
+
+\lead{The staircase barrier}
+Our aim is to prove that the prescribed height on all translates is
+1-Lipschitz for $\ell^1$ distance; this also proves consistency wherever
+prescriptions overlap. Set
+\[
+ \Rset_k=\bigcup_{p\in\Z}\big((U\cup V)+kP+pQ\big),\qquad
+ \Rset=\bigcup_{k\in\Z}\Rset_k .
+\]
+In row $qC+j$, $0\le j\le H$, the horizontal section of $\Rset_0$
+relative to $-q\ell$ is
+\[
+ [-1,L]\ (j=0),\qquad [-1,0]\ (0<j<H),\qquad [-\ell,0]\ (j=H).
+\]
+Consecutive row sections intersect in horizontal projection. A unit
+lattice path crossing from the left to the right of the staircase must
+therefore meet it.
+
+For $e=1$ the distance from the right endpoint of $\Rset_0$ to the
+left endpoint of $\Rset_1$ in rows $j=0,1$ is $w+1,a-1$ respectively;
+other rows give at least $a-1$. For $e=-1$, rows $0,H-1,H$ give
+$w,w,w-1$, and all other rows at least $a-1$.
+These differences are nonnegative, with equality allowed.
+Thus translates are ordered, and cutting a shortest path at the
+intervening staircases reduces the assertion to comparing points on
+the same or on adjacent staircases. Coincident points are covered by
+the zero-distance comparison.
+
+\lead{Notation}
+For a translate by $kP+pQ$ let $(X,Y)=kP+pQ$ and $Z=kA+pB$.
+It suffices to take $k=0,1$, all $p\in\Z$, and to check both
+directions of the height inequality.
+
+\pp{Four one-dimensional comparisons}
+For a 1-Lipschitz profile $f$ on $[0,N]\cap\Z$ define
+\begin{align*}
+ b_f(u)&=|u-i|+f(i),\qquad i=\min(N,\max(0,u)),\\
+ d_f(u)&=\min_{0\le i,j\le N}\{|u+j-i|+f(i)-f(j)\}.
+\end{align*}
+The first expression is the minimum over $i$, by the Lipschitz bound.
+For $u\ge0$ and $v=\min(u,N)$ we have
+\[
+ d_f(u)=u-v+\min_{0\le j\le N-v}\{f(j+v)-f(j)\},
+ \qquad d_f(-u)=d_{-f}(u).
+\]
+Indeed moving $i-j$ one unit toward $v$ changes the function difference
+by at most the distance saved.
+
+Subtract from the distance the increase in the unshifted heights, going
+from one strip to a translated strip. Minimizing over each ordered pair
+of strips gives the four entries of $K(X,Y)$:
+\[
+\begin{array}{c|l}
+ UU&|X-1|-1+d_s(Y)\\
+ VV&d_t(X)+|Y+1|-1\\
+ UV&b_{-t}(-X)+b_s(Y)\\
+ VU&b_t(X-1)+b_{-s}(-Y-1)-2 .
+\end{array}
+\]
+For $VU$ we may take initial ordinate $-1$ and final unshifted
+abscissa $-1$; for $UV$ take both corresponding coordinates zero.
+For $UU$ use horizontal difference $-1$, and for $VV$ vertical
+difference $1$. Each choice is optimal since changing a coordinate by
+one costs at most one in distance. The other two coordinates minimize
+independently as above.
+
+We must prove, componentwise,
+\[
+          K^+=K(X,Y)\ge Z,\qquad K^-=K(-X,-Y)\ge-Z .
+\]
+If $|X|\ge\ell$ and $|Y|\ge C$, an outward step $\pm Q$ increasing
+both absolute coordinates increases every entry by $\ell+C$. As
+$|B|\le\ell+C$, this proves all subsequent comparisons on that tail.
+
+\lead{Same staircase}
+At $k=p=0$ every entry is zero. At $k=0,p=1$ the two tuples are
+\begin{align*}
+ K^+&=(\ell+S+1,1-T+C,B,\ell+C),\\
+ K^-&=(\ell-1-S,T+C-1,\ell+C,-B).
+\end{align*}
+Use $B=S+2-T$, $|S|\le H$, $0\le T\le L$, then reverse the
+comparison and apply the tail rule. The remaining case is $k=1$:
+\[
+           X=a-p\ell,\quad Y=e+pC,\quad Z=D+(p-1)B .
+\]
+
+\pp{Adjacent staircases: ordinary profiles}
+\lead{Profile I}
+Here $Z=3$, and the unshifted heights lie in $[-1,2]$, so the
+reverse inequality holds. For $p\le-1$ the horizontal distance is
+at least $a$. For $p=0$ and $1$ respectively, substitution gives
+\begin{align*}
+ K^+&\ge(a-2,\ w+1+T+e,\ a,\ w+T-2),\\
+ K^+&=(w-1+e,\ d_t(w)+E,\ w+E-H,\ b_t(w-1)+E-1).
+\end{align*}
+These suffice for $E\ge4$. If $E=2$, then $\ell\le2w-3$, so
+$c\le w-3$ and $b_t(w-1)\ge2$. For $w\le L$ every interval of
+length $w$ includes both rises; otherwise $d_t(w)=w-L+2$.
+For $p\ge2$, $Y\ge5$ and
+\[
+             K^+\ge(Y-H-1,\ Y-2,\ Y-H-2,\ Y-1).
+\]
+If $p\ge3$ or $E\ge4$, then $Y-H\ge5$. Otherwise $p=2,E=2$
+and $Y-H=3$. Since $X=w-\ell$ is even the first entry is at least
+$Y-H$, and $b_{-t}(\ell-w)\ge0$ gives the same for the third.
+
+\lead{Profile II}
+Here $-2\le S\le2$, $4\le T\le g$ and $B=S+2-T\le0$.
+Only $-1\le p\le3$ need checking by the tail rule.
+
+\smallskip\noindent
+For $p=-1$, $X=a+\ell,Y=-4,Z=2T-1-2S$ and
+\[
+ K^+=(X-S,\ X-L+T+2,\ X+4,\ X-L+T-2-S).
+\]
+Each is at least $2T+3$ since $\ell\ge T+w$ and $w\ge7$.
+Reverse by the horizontal distance $\ge a$ and height range $[-2,T]$.
+
+For $p=0$, $Z=T+1-S$, and
+$K^+\ge(a-3,w+T,a,T+w-2)$, $K^-\ge w-T$.
+
+For $p=1$, $Z=3$ and
+\begin{align*}
+ K^+&=(w-2+S,d_t(w)+2,w+S,b_t(w-1)+1),\\
+ K^-&=(w-S,d_t(-w),2-t(w),w-1-s(1)).
+\end{align*}
+The bounds for lengths $w-1,w$ apply. For $p=2$, $X=-g$, $Y=5$,
+$Z=5+S-T$, and
+\begin{align*}
+ K^+&=(g+3+S,5+d_t(-g),3+S-t(g),g+5),\\
+ K^-&=(g+1-S,3+d_t(g),g+5,t(g-1)-S).
+\end{align*}
+Use the length-$g$ bounds and $t(g-1)\ge T-3$, since $g-1=L-w$.
+
+For $p=3$, put $R=2\ell-w$; $X=-R$, $Y=8$, $Z=3+2B\le3$.
+Then
+\begin{align*}
+ K^+&=(R+6+S,R-L-T+8,R-L-T+6+S,R+8),\\
+ K^-&=(R+4-S,R-L+T+6,R+8,g+T+3-S).
+\end{align*}
+Since $R-L=g+1\ge T+1$, the bounds are at least $3$ and
+$2T\ge-Z$, respectively.
+
+\pp{Adjacent staircases: the large corner}
+In profiles III and IV we have $X=1+(1-p)\ell$. For $p=-1,0,1,2,3$
+the five abscissas are $2L+3,L+2,1,-L,-2L-1$. The following
+bounds use only clipping and the endpoint values of the profiles.
+
+For $|X|\ge L$, $d_t(X)=|X|-L+\operatorname{sgn}(X)T$.
+Also $d_t(1)\ge0$, $d_t(-1)=-1$, $t(L-1)\ge\min(5,T)$ and
+$t(1)=1$. Similarly $d_s(Y)=|Y|-H+\operatorname{sgn}(Y)S$ if
+$|Y|\ge H$; in the remaining row $p=0$ use $d_s(\pm1)\ge-1$,
+and in III also $d_s(1)\ge0$. Finally $s(1)=1$ and $s(H-1)$
+is $2$ or $-3$ for III or IV, respectively.
+
+Substitute these values in the four entries of $K$ and clip the
+remaining arguments to their endpoints, using $L\ge6$, $H\ge6$
+in III and $H\ge8$ in IV. For example, in IV with $p=1$,
+$Y=H$: the first forward entry is $-1+S=-3$ and the fourth reverse
+entry is $2-s(H-1)-2=3$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}crrcc@{}}
+\toprule
+Profile & $p$ & $Z$ & Lower bounds on $K^+$ & Lower bounds on $K^-$\\
+\midrule
+III & $-1$ & $3$ & $(11,17,21,8)$ & $(17,11,7,21)$\\
+III & $0$ & $3$ & $(6,7,9,5)$ & $(7,-3,-1,7)$\\
+III & $1$ & $3$ & $(3,8,5,7)$ & $(1,5,7,-1)$\\
+III & $2$ & $3$ & $(17,11,7,21)$ & $(11,17,21,8)$\\
+III & $3$ & $3$ & $(31,25,21,35)$ & $(25,31,35,21)$\\
+\midrule
+IV & $-1$ & $9$ & $(17,23,25,15)$ & $(15,13,3,25)$\\
+IV & $0$ & $3$ & $(5,7,9,5)$ & $(7,-3,-3,9)$\\
+IV & $1$ & $-3$ & $(-3,8,-1,7)$ & $(3,5,7,3)$\\
+IV & $2$ & $-9$ & $(13,11,1,23)$ & $(15,21,23,13)$\\
+IV & $3$ & $-15$ & $(29,27,17,39)$ & $(31,37,39,29)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry meets the required bound for its direction.
+The tail rule applies at both ends except at $p=-1$ for profile III.
+There $|Y|=H$. One more outward step $-Q$ increases horizontal distance
+by $\ell$, and vertical distance by at least $C-2$; here $B=0$.
+All further steps obey the tail rule. This completes the two directed
+comparisons on the full infinite family of strips, without truncating
+the period lattice.
+
+\pp{Extending the height and coloring the corners}
+Define
+\[
+           h_*(v)=\min_{u\in\Rset}\big(h(u)+\|v-u\|_1\big).
+\]
+The minimum exists: with a fixed $u_0\in\Rset$, every term is an
+integer bounded below by $h(u_0)-\|v-u_0\|_1$, by the Lipschitz
+estimate and the triangle inequality. The extension agrees with $h$
+on $\Rset$, is 1-Lipschitz and has the same period increments.
+
+At $(x,y)$ round $h_*$ down to the largest integer $J$ of parity
+$x+y$. If adjacent original heights differ by one, both are decreased
+or both are unchanged. If they agree, exactly one decreases.
+All new differences have absolute value one, with the directed red
+increments unchanged. Translation by $P$ reverses parity and
+translation by $Q$ preserves it, in accordance with $A,B$. Both
+increments vanish modulo three. Thus the following is well-defined:
+\[
+ F(r(x,y))=\begin{cases}J(x,y)&e=-1,\\2-J(x,y)&e=1\end{cases}
+ \qquad\pmod3.
+\]
+A positive short step has horizontal displacement $-e$; its red color
+change is $-1\equiv2$. A positive long step raises $y$ by one; its red
+change is $-e\equiv2e$. Hence on each red chain $F-o$ is constant
+modulo three. In either ordinary corner the free fourth offset can
+take all three residues, as required. Singletons impose no constraint.
+
+\lead{Profile IV}
+In the order of the $n=ab+1$ array, use the lattice representatives
+\begin{align*}
+ &(L,0),\ (-1,H),\ (-1,0),\ (0,0),\ (0,-1),\\
+ &(-1,1),\ (0,1),\ (0,H-1),\ (-1,H-1).
+\end{align*}
+Their prescribed heights $6,-1,1,0,-1,2,1,-3,-2$ already have the
+correct parity. Their residues match the offsets in that array.
+
+\lead{Profile III}
+The first six entries of the $n=ab-1$ array have representatives
+\[
+ (0,H),\ (-1,H),\ (-1,C),\ (0,-1),\ (0,0),\ (-1,0).
+\]
+Their heights are $2,3,4,-1,0,1$, using $(L,0)+Q$ for the third.
+Thus $2-J$ matches the stated offsets modulo three. The center $n-a$
+at $(-1,-1)$ has neighbors of heights $-1,1$, forcing height zero
+and allowing offset eleven. Vertex $1$ at $(-2,0)$ has height zero
+or two because $(-1,0)$ has height one; use $u=-7,9$, respectively.
+Vertex $Ha-2$ at $(1,H)$ has height one or three; use $v=7,5$,
+respectively. We have obtained the required local translation modulo
+three in every block.
+
+\pp{One prime form per pair of blocks}
+Adding a constant to all offsets in a block merely changes its
+translation variable. In the ordinary case shift every minimum to
+zero. All offsets then lie in $[0,11]$. In the special cases put the
+unique large corner first, with minimum zero and maximum at most
+eighteen. Give every other pair offsets $8,10$ and every singleton
+offset nine. Cross-block differences of offsets still have absolute
+value at most eleven.
+
+Index the blocks $0,\ldots,M-1$ in this order. A cross-block edge
+oriented from $i$ to $j$ with $i<j$ requires the form
+\[
+              X_j-X_i+\delta,\qquad \delta=o_j-o_i.
+\]
+Here $o_i,o_j$ refer to the two incident vertices. By the contact
+argument the value of $\delta$ is unique for each pair. All cross-block
+edges are blue.
+
+\lead{Local nonvanishing}
+Modulo two use the parity coloring of Section~2. Its difference from
+the offsets is constant on each connected block, since internal edges
+have the prescribed parity. Modulo three use $F$ as just constructed.
+For any prime $\lambda\ge5$ assign residues to the corners first.
+In the ordinary case they do not touch. Every remaining block has at
+most four earlier neighbors, each excluding only one residue. A greedy
+assignment therefore suffices for every such prime.
+
+\lead{Application of the analytic input}
+The next two sections justify the precise prime-forms statement.
+Take the tuple for this edge to be
+\[
+              (j,i,\max(\delta,0),\max(-\delta,0),0).
+\]
+The auxiliary prime variable in that statement is unused by the edge
+forms, and can be assigned residue one in all local tests. Obtain
+natural translations $X_i$ with $X_i+16<X_j$ whenever $i<j$ and
+with every absolute form value prime.
+
+Define $f(r)=X_{B(r)}+o(r)$. The labels in any one block are distinct.
+The strict separation gives disjoint label ranges for ordinary blocks.
+Even in the special case, the first block ends by $X_0+18$ while
+every later block starts at least at $X_0+17+8$.
+Internal differences are prime by the arrays, and cross-block
+differences by the forms. Reversing any edge leaves its absolute
+difference unchanged. This proves Theorem~\ref{target} subject only to
+the prime-forms statement proved next.
+
+\newpage
+\hd{The exact prime-forms input}
+We justify the implication used as \texttt{OddHeight.WideForms}. Its
+formulation does not presuppose a circulant, a large prime pair or
+any labeling theorem. In this section $L$ denotes the number of block variables. Let $E$ be a set of integer tuples $e=(a,b,u,v,z)$ with
+\[
+ 0\le a,b<L,\quad a\ne b,\quad 0\le u,v\le16,\quad z\in\{0,1\}.
+\]
+Use each unordered pair $\{a,b\}$ at most once. Among tuples with $z=1$
+the pairs must be pairwise disjoint. In addition to $p$, take the forms
+\[
+                 D_e=zp+X_a-X_b+u-v \qquad(e\in E).
+\]
+Assume that for each prime $\ell$ some assignment makes $p$ and all
+$D_e$ nonzero modulo $\ell$. Then we claim there exist a prime $p$
+and natural numbers $X_i$ such that $X_i+16<X_j$ whenever $i<j<L$,
+$X_i+16<p$ for $i<L$, and every $|D_e|$ is prime. The values outside
+the range of indices may be set to zero. If $E$ is empty, choose
+$X_i=17i$ and a sufficiently large prime.
+
+\lead{A growing convex box}
+For each fixed nonempty system and each integer $R\ge16$, impose
+\begin{equation}\label{ourbox}
+  (4i+1)R\le X_i\le(4i+2)R,\qquad
+  (4L+1)R\le p\le(4L+2)R.
+\end{equation}
+This gives the strict separations just stated. Replace $D_e$ by $-D_e$
+when $z=0$ and $a<b$, leaving other forms alone. Differences between
+variables with unequal indices have absolute value at least $3R$.
+For $z=1$ even $p-X_b$ is at least $3R$. The constants cost at most
+sixteen. Thus all oriented forms and $p$ lie between $R$ and
+$N=(8L+6)R$. The box has volume $R^{L+1}$ and lies in $[-N,N]^{L+1}$.
+Orientation does not affect the local tests.
+
+\lead{Complexity at most one}
+Use Green and Tao's Definition~1.5 \cite{GT}. Fix one edge form with
+endpoints $a,b$. Every other form omits $X_a$ or omits $X_b$;
+this gives a cover by two classes. The affine-linear span of each class
+lacks one nonzero coefficient of the chosen form. For $p$ itself,
+use the $z=0$ and $z=1$ classes. The former misses $p$. A linear
+combination of the latter with zero $X$ coefficients must have every
+coefficient zero, by disjointness of their supports in the $X$ variables.
+Adding constants cannot change either conclusion.
+
+\newpage
+\hd{From local tests to primes}
+Fix $L$ and $E$ before taking $R$ to infinity. Write $d=L+1$ and
+$w=1+|E|$. The oriented affine-linear forms have fixed coefficients;
+their number is finite since the endpoints and offsets range over finite
+sets. For each prime $\ell$, let $\rho_\ell$ be the proportion of points
+modulo $\ell$ at which all forms are nonzero. The local factor is
+\[
+                  \beta_\ell=(1-1/\ell)^{-w}\rho_\ell .
+\]
+Local solvability gives $\beta_\ell>0$. Every form has a unit coefficient,
+and every two distinct homogeneous parts are independent modulo all
+sufficiently large primes: their $X$ supports differ or one is $p$.
+Each zero set therefore has density $1/\ell$, and each pairwise
+intersection has density $1/\ell^2$. The first two inclusion-exclusion
+bounds give $\rho_\ell=1-w/\ell+O_E(\ell^{-2})$. Consequently
+$\beta_\ell=1+O_E(\ell^{-2})$ and $\prod_\ell\beta_\ell$ converges to a
+strictly positive number.
+
+\lead{The published theorem}
+Corollary~1.7 of Green and Tao \cite{GT} is unconditional for systems
+of complexity at most two. Our complexity is at most one, not a bound
+on codimension. Equation (1.8) there, with the box \eqref{ourbox}, gives
+\[
+ \#\{\text{integer points with all oriented forms prime}\}
+       = \left(\prod_\ell\beta_\ell+o_{L,E}(1)\right)
+           \frac{R^{d}}{(\log N)^{w}}.
+\]
+Indeed the archimedean factor is the entire volume and $N/R$ is fixed.
+Equivalently, in the weighted statement each form has a coefficient
+$\pm1$, so the proper prime powers contribute at most
+$O_{L,E}(R^{d-1/2}(\log R)^{w+1})$ in total. The asymptotic is positive
+for all sufficiently large $R$, with no uniformity in the graph parameters needed.
+
+
+
+\lead{What is used}
+Only the case $z=0$ is needed here. The proof for the more general
+matching condition explains why the exact formal premise is a
+consequence of the same published theorem. No assumption about
+infinitely many prime pairs at a chosen separation, or any bounded-gap
+theorem, is needed. The analytic implication in these two sections is
+a paper argument and not a formal proof of Green and Tao's theorem.
+
+\pp{Formal contract and concrete witnesses}
+The formalization uses $\rho(x,y)=x-eay\bmod n$ instead of $r$.
+Indeed $\rho=-e(r+(1+e)/2)$, so this is a translation or reflection.
+Positive steps $1,a$ lift to $(1,0),(0,-e)$. Horizontal red
+increments are normalized to $2$ and vertical ones to $-2$.
+For $e=1$ reflect the offsets by $2-o$. The ordinary corners are
+shifted by three and nine, and the large corner by nine for $e=1$ and
+five for $e=-1$. The formal cross-block bound is fourteen rather than
+eleven, still within sixteen.
+
+In the parity proof set $g_y(k)=ka-\lfloor(y-ke)/C\rfloor\ell$.
+It is strictly increasing and unbounded in both directions. Choose
+$k$ by $g_y(k)\le x<g_y(k+1)$ and use $x+y-k\bmod2$. Translation by
+$P$ increases $k$ by one and $Q$ leaves it fixed. Horizontal equal-color
+steps are at thresholds and vertical ones at downward threshold jumps,
+giving the same two red strips. For the height comparison the formal
+proof uses linear bounds on the two coordinate distances in place of
+the minima $K$; the profiles and the infinite tails are the same.
+
+\lead{Two theorem types}
+The positive-step conclusion of \texttt{DoubleEven.double\_even}
+uses $ab\equiv1$ or $ab+1\equiv0$ in natural modular arithmetic.
+The signed version works directly in the residue ring. It is named
+\texttt{DoubleEven.double\_even\_signed}, uses
+$(a\bmod n)(b\bmod n)=\pm1$ in $\Z/n\Z$, and returns the single
+injection of Theorem~\ref{target} for all four directions.
+Both take the explicit hypothesis \texttt{OddHeight.WideForms}.
+A type-only audit checks these full statements independently of
+the shorthand for $\PD$.
+
+\lead{Examples without the analytic input}
+In vertex order $0,\ldots,n-1$, the following vectors certify
+$\PD(21,8)$ and $\PD(27,8)$ with $b=8,10$, respectively.
+\begin{align*}
+ &(2,69,28,21,94,113,144,41,43,170,201,244,11,\\
+ &\qquad4,71,30,32,273,304,383,0),\\[2pt]
+ &(32,91,110,129,148,167,210,43,45,242,261,278,297,316,\\
+ &\qquad347,0,2,69,28,21,368,387,460,11,4,71,30).
+\end{align*}
+The declarations \texttt{DoubleEven.Examples.pd21} and
+\texttt{pd27} use direct kernel computation followed by the map from
+vector positions to residues. They assume no prime-forms theorem.
+
+\pp{Reproduction and attribution}
+\lead{The executable construction}
+The accompanying Python program solves finite difference constraints
+on the quotient, including the period corrections, to implement the
+minimum extension. It chooses compatible offsets and fixes the residue
+$c_i\bmod6$ of each translation from the parity and height colorings.
+The substitution $X_i=6Y_i+c_i$ enforces the local tests at two and
+three. Modulo any larger prime the coefficient six is invertible.
+Complexity is unchanged and the growing-box argument still applies
+to the transformed edge forms.
+
+The program does complete depth-first search in increasing finite boxes
+and trial-divides each difference when both endpoints become known.
+Consequently every legal input has a terminating search by the same
+existence theorem; there is no asserted practical time bound. This
+program is supplementary, not a premise of either Lean theorem.
+
+\lead{Two different checks}
+A fresh build of the 23 project modules used Lean 4.36.0 with nine
+locked dependency revisions. Each compiled module passed a separate
+official \texttt{leanchecker} invocation. The 216 distinct public
+theorem reports used no axioms outside propositional extensionality,
+classical choice and quotient soundness. The explicit prime-forms
+hypothesis is a function argument, not an axiom declaration.
+The archived original log and the independent replay are separate.
+
+Through odd $n\le1001$, all 12,216 legal triples were checked for the
+structure of the construction. Counts for I--IV were 11,418, 272,
+263 and 263. Across 16,475,448 positive steps, repeated contacts and
+internal edges reduced the total to 14,815,840 forms. These are not
+12,216 complete integer labelings. Five complete vectors, covering all
+four profiles, were checked separately in all directions.
+
+\lead{Provenance}
+OpenAI Codex produced the mathematical construction, the original
+Chinese account, the Lean sources and the executable generator.
+OpenAI Dot prepared this English account, assembled the materials and
+performed the separate computational checks. These are AI-assisted
+research materials, not an independent human review. No priority
+claim is made. A responsible author must review and approve the work
+before any dissemination.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Preprint \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177}: Theorem~16 (p.~12), Cases 2 and 6 (pp.~13--14); Conjecture~18 (p.~15).
+\bibitem{GT}
+B. Green and T. Tao, \emph{Linear equations in primes}, Ann. of Math.
+\textbf{171} (2010), 1753--1850.
+\href{https://doi.org/10.4007/annals.2010.171.1753}{doi:10.4007/annals.2010.171.1753}.
+Equation (1.8), p.~1758; Definition 1.5, pp.~1759--1760;
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n3-p08-p.pdf\#page=13}{Corollary 1.7, p.~1763}.
+\end{thebibliography}
+\endgroup
+\end{document}

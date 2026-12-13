@@ -1,0 +1,305 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Four-layer prime distance labelings at even slopes and even widths},
+  pdfsubject={Circulant graphs; prime distances; admissible tuples}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Even slopes and even widths}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\newcommand{\NT}{\mathbb{N}}
+\newcommand{\gapset}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Four-layer prime distance labelings\\[3pt]
+for even slopes and even widths\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+We construct injective integer labelings of cyclic groups of order $(2qt\pm2)r$
+with prime absolute differences at the two steps $1$ and $tr$, for every
+$q\ge2$, odd $t\ge5$ and even $r\ge2$. A four-layer auxiliary graph admits
+repeated extension by a composite translation. Four marked vertices then allow
+a second extension in the original coordinates. We use an unconditional theorem
+of D.~H.~J. Polymath, with finite witnesses for all resulting prime gaps.
+The Lean proof takes this theorem as an explicit input; no such input is needed
+when $q=2$ or $t\le3\,400\,000$.
+\par\endgroup
+
+\hd{The family and a height extension}
+Write $\PD(n,k)$ if there is an injection $A:\Z/n\Z\to\Z$ for which both
+$|A(x+1)-A(x)|$ and $|A(x+k)-A(x)|$ are prime at every $x$.
+These are the edge conditions of the undirected circulant $\Circ(n,k)$;
+there is no restriction on nonedges.
+
+\begin{theorem}\label{main}
+Let $q\ge2$, $t\ge5$ and $r\ge2$ be integers with $t$ odd and $r$ even.
+For each $\varepsilon\in\{-1,1\}$ put $h=2qt+2\varepsilon$.
+Then $\PD(hr,tr)$ holds.
+\end{theorem}
+Since $h>2t$ and $\gcd(h,t)=\gcd(2,t)=1$, this is a family in
+Conjecture~18 of Laison, Starr and Walker~\cite{LSW} with
+$\gcd(hr,tr)=r$. The reduced residues $\pm2$ are distinct from each other
+and from $\pm1$ modulo $t$. Theorem~17 of~\cite{LSW} handles odd $r$
+for this formula because the order is even and the long step odd.
+Our proof concerns even $r$ only.
+
+First take width two. Write
+\[
+ U=2t+\varepsilon,\qquad H=2U,\qquad m=2t,\qquad N=4U=2H.
+\]
+A word lists labels in vertex order starting at zero. The symbol $\cat$
+denotes concatenation. The following extension keeps the long step fixed.
+\begin{lemma}\label{height}
+Let a word $W$ of length $n\ge2m$ witness $\PD(n,m)$, where $m\ge2$.
+Suppose its entries are nonnegative, its first and last $m$ entries are less than a
+prime $p$, and both numbers
+\[
+ L=\left|p+W_0-W_{m-1}\right|,\qquad R=\left|p+W_{n-1}-W_{n-m}\right|
+ \tag{1}\label{seam}
+\]
+are prime. Write $B$ and $J$ for those first and last blocks. Then
+$B\cat(p+W)\cat J$ satisfies the same conditions with $n$ replaced by $n+2m$.
+\end{lemma}
+
+\begin{proof}
+The two retained blocks are disjoint in the old order. Their entries lie below $p$,
+whereas the middle entries are distinct and at least $p$. Within a block every difference
+is inherited. The new unit edges at the joins give~\eqref{seam}. A step $m$ across either
+join pairs an old entry with its translate, giving $p$. The closing unit edge is unchanged,
+as are the $m$ closing edges from old positions $n-m+j$ to $j$, $0\le j<m$.
+This exhausts all edges. Both end blocks, hence both tests in~\eqref{seam}, persist.
+\end{proof}
+
+\newpage
+\hd{Choosing two primes and a composite translation}
+We shall make a word $W$ of length $N$ for steps $1,m$ with labels in
+$[0,p)$ such that the two \emph{signed} differences satisfy
+\[
+           W_0-W_{m-1}=W_{N-1}-W_{N-m}=d. \tag{2}\label{target}
+\]
+Both joins in~\eqref{seam} then require the same prime $p+d$. Crucially,
+the word can be chosen after $d$ is known.
+
+\begin{lemma}\label{pair}
+Let $\gapset=\{6v:1\le v\le85,\ v\in\Z\}$. For every natural number $B_0$ there
+are primes $p,p+d$ with $p>B_0$ and $d\in\gapset$.
+\end{lemma}
+
+\begin{proof}
+An increasing tuple is admissible if its elements miss at least one residue class
+modulo each prime. Consider the following fifty offsets, read row by row:
+\[
+\begin{array}{rrrrrrrrrr}
+0&6&18&30&36&48&66&72&78&90\\
+102&120&126&132&150&156&162&168&186&192\\
+198&210&228&252&258&270&276&282&288&300\\
+312&318&330&342&360&366&378&396&402&408\\
+420&426&456&462&468&480&486&492&498&510 .
+\end{array}
+\]
+For primes $\ell\le50$ the following residues $b$ are missing:
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|rrrrrrrrrrrrrrr}
+\ell&2&3&5&7&11&13&17&19&23&29&31&37&41&43&47\\
+b&1&1&4&5&9&8&8&13&16&13&29&3&15&1&5
+\end{array}
+\]
+Larger primes have more residue classes than the tuple has entries. Thus the
+unconditional result $\mathrm{DHL}[50,2]$ of Polymath~\cite{Poly} applies to this
+particular tuple. Infinitely many translates contain at least two primes. Since shifts below $-510$ give none, we may take a translation $b_0>B_0$. For two successful offsets $i<j$, let $p=b_0+i$ and
+$d=j-i$. All offsets are multiples of six between zero and $510$. Hence $d\in\gapset$.
+\end{proof}
+
+
+Fix $B_0=581t$. It is enough to have one such pair for $t$; the same pair can
+serve both signs and all $q,r$. The primes need not be consecutive. We do not
+assume that a particular gap occurs infinitely often.
+
+\lead{The auxiliary graph}
+Divide a word of length $4u$ into groups of four. Group indices are cyclic modulo
+$u$ and layer indices modulo four. From each $(j,v)$ the two edges to test go to
+$(j+1,v+e)$ with $e=1,2$. Fix
+\[
+ F=(0,6,12,18),\qquad T=(35,29,23,17),\qquad P=581=7\cdot83 .
+\]
+Given a nonnegative injective word $V$ with first group $F$, last group $T$ and
+prime differences on the auxiliary edges, set $G(V)=F\cat(P+V)\cat T$.
+
+\lead{Why the composite shift works}
+The outer groups are pairwise disjoint and lie below $P$; middle entries are
+distinct and at least $P$. Put $w=(v+e)\bmod4$. The two new joins have distances
+\[
+ P+F_w-F_v=P+T_v-T_w=581+6(w-v)\in\{563,569,587,593\}.
+\]
+The closing distances are $T_v-F_w=35-6(v+w)\in\{5,11,17,23,29\}$.
+All these numbers are prime. Each edge advances just one group. The other
+differences are inherited, so the operation may be repeated.
+
+\newpage
+\hd{From marked words to the original circulant}
+For every $d\in\gapset$ and each sign, take the corresponding row of
+\texttt{proof/seeds.dat}. The row contains $d,\varepsilon$ and a seed
+$V_0,\ldots,V_{35}$. Each seed has nine groups, first $F$ and last $T$.
+Its entries are distinct in $[0,581)$ and satisfy all auxiliary edges.
+We also have $V_I-V_J=V_K-V_R=d$ with
+\[
+ \begin{array}{c|rrrr}
+ \varepsilon&I&J&K&R\\\hline
+ -1&16&17&15&14\\
+ +1&16&9&15&22
+ \end{array}
+\]
+These statements are finite checks on $85\cdot2=170$ explicit witnesses;
+the verification procedure is given in \S4.
+
+\lead{Increasing the group count}
+Here $U$ is odd and at least nine. Put $a=(U-9)/2$ and $Z=4+a=(U-1)/2$.
+Then $V^*=G^a(V)$ has $U$ groups. Every mark advances $4a$ positions and
+its value increases by $581a$, preserving both differences. Thus the new
+marked indices, in the same order, are
+\[
+ 4Z,\quad 4Z-3-4\varepsilon,\quad 4Z-1,\quad 4Z+4\varepsilon+2 .
+ \tag{3}\label{marked}
+\]
+Every label is below $581(a+1)$, where $a+1=(2t+\varepsilon-7)/2\le t-3$.
+
+\lead{Four layers}
+Return to the original order on $N=4U$ vertices by setting
+\[
+ f(x)=4\big((x+Z)\bmod U\big)+(x\bmod4),\qquad W_x=V^*_{f(x)}.
+\]
+The two residues determine $x$ since $\gcd(U,4)=1$. A unit step advances
+the group and layer by one. The long step $m=2t=U-\varepsilon$ moves the
+group by $-\varepsilon$ and the layer by two, since $t$ is odd. If
+$\varepsilon=-1$ this is an auxiliary edge. For $\varepsilon=1$ it is the
+reverse of one, since $-2\equiv2\pmod4$. All these statements include cyclic
+wraparound. At $0,m-1,N-1,N-m$ the groups are
+$Z,Z-\varepsilon-1,Z-1,Z+\varepsilon$ and the layers are $0,1,3,2$.
+The groups are in range since $4\le Z$ and $Z+1<U$. The images are
+exactly~\eqref{marked}, so~\eqref{target} holds.
+
+\lead{Increasing the height}
+Now $N\ge2m$ and every entry is below $581t<p$. Both numbers
+in~\eqref{seam} equal the prime $p+d$. Apply Lemma~\ref{height} exactly
+$q-2$ times. This gives a word of length
+$4U+2m(q-2)=2(2qt+2\varepsilon)=2h$ with steps $1$ and $2t$.
+
+\lead{Increasing the width}
+Write $r=2+2v$ and arrange this word into $h$ rows of two.
+Take a prime $M$ above all labels. Replace each row $X,Y$ by
+\[
+ (X+iM)_{i=0,\ldots,v}\cat(Y+iM)_{i=v,\ldots,0}.
+\]
+Remainder modulo $M$ identifies the old vertex and quotient its copy.
+Unit differences are $M$ or old differences, including the turn and the
+transitions between rows. Step $tr$ advances $t$ rows cyclically in one
+column. The translations cancel, giving the old step-$2t$ difference.
+This proves Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\hd{Example, finite verification and formal scope}
+Take $(q,t,r,\varepsilon)=(4,5,6,-1)$. Then $U=9$, $m=10$, $N=36$ and
+$h=38$. We may take $p=2909>581\cdot 5$ and $p+d=2927$, so $d=18$.
+The seed is
+\[
+\begin{aligned}
+V=(&0,6,12,18,\quad55,5,13,59,\quad126,57,144,16,\\
+   &257,19,128,146,\quad277,259,30,21,\quad28,8,110,32,\\
+   &1,9,11,3,\quad34,20,4,22,\quad35,29,23,17).
+\end{aligned}
+\]
+No auxiliary extension is needed. With $Z=4$, the four original positions
+$0,9,35,26$ have images $16,17,15,14$. The two differences are
+$277-259=146-128=18$. Two height increases give 76 entries.
+With $M=6101$, the first expanded row is
+\[
+ (277,6378,12479,12210,6109,8).
+\]
+The full 228 labels appear in \texttt{proof/example.json}. Of the 456
+directed tests at steps $1$ and $30$, exactly 120 give distance $2909$,
+four give $2927$, and 152 give $6101$.
+
+\lead{Verifying the finite supplement}
+Start with the set of all pairs $(d,\varepsilon)$ from \S3.
+Remove each row's key, rejecting duplicates and unknown keys. Require the
+set to be empty at the end. For each row check the length, label bounds,
+distinctness, end groups, and both marked equalities. For $0\le j<9$,
+$0\le v<4$ and $e=1,2$, check the absolute difference at the two indices
+\[
+ 4j+v,\qquad 4((j+1)\bmod9)+((v+e)\bmod4).
+\]
+An integer $b$ is prime if $b\ge2$ and none of $2,\ldots,\lfloor\sqrt b\rfloor$
+divides it. All 170 rows pass. No search oracle is needed. The supplementary
+program \texttt{checks/certificate.py} also decodes the 170 base-1024
+integers in the Lean source and recovers the decimal table byte for byte.
+
+\lead{Formal scope}
+The proof uses the unconditional theorem in~\cite{Poly}.
+The Lean 4.36.0 result \texttt{TwoStepEvenAudit.unrestricted} takes its
+nonnegative-offset case as a premise. We do not formalize the sieve proof.
+\texttt{TwoStepEvenAudit.pair} needs only the stated pair for $t$.
+The result \texttt{TwoStepEvenAudit.no\_sieve} needs neither input if
+$q=2$ or $t\le3\,400\,000$. For $q=2$ take $d=6$ and skip the height step.
+For bounded $t$ the kernel verifies both primes $2\,000\,002\,171$ and
+$2\,000\,002\,177$, the first exceeding $581\cdot3\,400\,000$.
+This cutoff is sufficient, not claimed optimal. We assert no uniform edge bound.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI Codex was used to develop the construction, certificates and formal proof.
+OpenAI Dot was used for the additional checks and manuscript preparation.}\par
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=15}{arXiv:2106.02177, \S5.2}.
+\bibitem{Poly}
+D.~H.~J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing
+many primes}, Res. Math. Sci. \textbf{1} (2014), article 12.
+\href{https://doi.org/10.1186/s40687-014-0012-7}{doi:10.1186/s40687-014-0012-7}.
+Claim~15 and Theorem~16(i) in the journal; Claim~3.1 and Theorem~3.2(i) in
+\href{https://arxiv.org/pdf/1407.4897\#page=8}{arXiv:1407.4897v4, p.~8}.
+\end{thebibliography}
+\endgroup
+\end{document}

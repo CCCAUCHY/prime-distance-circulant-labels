@@ -1,0 +1,317 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings for circulants of order (2t+3)r with steps 1 and tr},
+  pdfsubject={Circulant graphs; prime distances; two and three columns}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Two initial widths}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings for circulants\\[3pt]
+of order \boldmath$(2t+3)r$ with steps $1$ and $tr$\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+For every pair of integers $r,t\ge2$, we construct an injective
+integer labeling of the cyclic group of order $(2t+3)r$ with prime
+absolute differences at steps $1$ and $tr$. It suffices to treat two
+initial widths. At width three, doubling the vertex coordinate gives
+the fixed steps $2$ and $-9$. At width two, we use two layers with a
+fixed step of length three. Each construction starts from three
+examples. To lengthen a word we insert a translated copy between
+its two original end blocks. We include all initial data and a Lean formalization.
+\par\endgroup
+
+\hd{The result and the reduction to two widths}
+Write $\PD(n,k)$ if there exists an injection $a:\Z/n\Z\to\Z$ such
+that $|a(x+s)-a(x)|$ is prime for every $x\in\Z/n\Z$ and $s\in\{1,k\}$.
+This is a prime distance labeling of $\Circ(n,k)$, with no conditions
+on nonedges. The following family is motivated by Conjecture~18 of
+Laison, Starr and Walker~\cite{LSW}.
+
+\begin{theorem}\label{main}
+For all integers $r,t\ge2$,
+\[
+                \PD((2t+3)r,tr).
+\]
+At $r=3$ one can take all absolute edge differences at most $103$;
+at $r=2$ one can take them at most $23$.
+\end{theorem}
+These are sufficient bounds for the stated widths only. We claim
+neither optimality nor an absolute bound for the whole family.
+
+\lead{Column transfer}
+Fix $h=2t+3$. Given $r$, take $c=3$ for odd $r$ and $c=2$ for
+even $r$, so $r=c+2u$ for an integer $u\ge0$. Suppose $\PD(hc,tc)$
+holds. Subtract the smallest label, choose a prime $P$ larger than
+the resulting maximum, and group the labels in vertex order into $h$
+rows of width $c$. In each row replace its first two entries $X,Y$ by
+\[
+    (X+dP)_{d=0,\ldots,u}\ \cat\ (Y+dP)_{d=u,\ldots,0}.
+\]
+Here $\cat$ denotes concatenation. Keep the third entry if present.
+Assign row $j$ to vertices $rj,\ldots,rj+r-1$, starting with $j=0$.
+
+The remainder modulo $P$ identifies the old vertex, and the quotient
+fixes its copy. This proves injectivity. Inside either run adjacent
+differences are $P$; where the runs meet the difference is $|X-Y|$.
+All remaining step-one differences are inherited, including the joins
+between rows and the last-to-first edge. Step $tr$ takes row $j$ to
+$(j+t)\bmod h$ without changing columns, so the offsets cancel,
+leaving a step-$tc$ difference. Thus it remains to supply the two
+initial labelings.
+
+\newpage
+\hd{Three columns: a word with steps two and nine}
+Let $N=3h=6t+9$. Given a word $W$ of $N$ distinct nonnegative
+integers, put
+\[
+  D_s(i)=|W_i-W_{(i+s)\bmod N}|,\qquad a(x)=W_{2x\bmod N}.
+\]
+Since $N$ is odd, multiplication by $2$ is a permutation. It takes
+step $1$ to $2$ and step $3t$ to $6t\equiv-9\pmod N$. Therefore it
+suffices that $D_2,D_9$ consist of primes at most $103$; we do not
+need $3$ or $9$ to be invertible.
+
+\lead{Initial data}
+Require the first and last nine entries to be below $67$. For $j=0,1$
+also require the following four differences to be primes at most $103$:
+\[
+ L_j=|W_{7+j}-(67+W_j)|,\qquad
+ R_j=|67+W_{N-2+j}-W_{N-9+j}|.
+\]
+Write $J=(L_0,L_1,R_0,R_1)$. The third column below gives the first
+index of each displayed segment of $W$. The full cyclic differences
+appear in Section~4.
+\begin{center}
+\small
+\begin{tabular}{@{}rcrl@{}}
+\toprule
+$N$ & Row & Start & Entries in order\\
+\midrule
+$21$ & $W$ & $0$ & $3,32,5,19,2,48,45,17,38,10,27,12,50,15$\\
+ & $W$ & $14$ & $7,8,0,1,47,14,49$\\
+ & $J$ &  & $53,61,31,101$\\
+\midrule
+$27$ & $W$ & $0$ & $38,45,33,56,40,63,27,22,29,41,52,28,54,21$\\
+ & $W$ & $14$ & $61,14,24,31,43,50,30,37,23,32,25,19,42$\\
+ & $J$ &  & $83,83,43,59$\\
+\midrule
+$33$ & $W$ & $0$ & $58,49,41,20,12,3,15,46,13,65,26,48,33,31$\\
+ & $W$ & $14$ & $56,34,59,11,6,28,25,35,2,37,45,42,22,1$\\
+ & $W$ & $28$ & $5,8,52,39,54$\\
+ & $J$ &  & $79,103,61,79$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Lengthening the word}
+Let $A,D$ be the first and last nine entries. Increase the length
+by $18$ using
+\[
+                      \boxed{W'=A\cat(W+67)\cat D,}
+\]
+where the shift is entrywise. The outer blocks have $18$ distinct
+entries below $67$, and the translated middle has distinct entries
+at least $67$. The ends, and hence $J$, are unchanged.
+
+All within-block differences are inherited. At step two, the first
+join gives $L_0,L_1$ and the second $R_0,R_1$. At step nine, for
+$0\le j<9$, the first join takes $W_j$ to $W_j+67$ and the second
+takes $W_{N-9+j}+67$ to $W_{N-9+j}$. The difference is the prime $67$.
+For either step $s$ the closing join is from $W_{N-s+j}$ to $W_j$,
+$0\le j<s$, as in the old word. No edge crosses two joins since each
+block has length at least nine.
+
+Write $t-2=3q+d$ with $0\le d<3$. Then $N=21+6d+18q$.
+Starting at $21+6d$ and applying the extension $q$ times gives
+$\PD(3h,3t)$ with the asserted bound.
+
+\newpage
+\hd{Two columns: a pair of layers}
+Since $h=2t+3$ is odd, $x\mapsto (x\bmod h,x\bmod 2)$ is a
+bijection from $\Z/(2h)\Z$ to $\Z/h\Z\times\Z/2\Z$. Use two words
+$X,Y$ of length $h$, with distinct nonnegative entries across both words.
+Set $a(x)=X_{x\bmod h}$ for even $x$ and $a(x)=Y_{x\bmod h}$ for odd $x$.
+Step one switches layers and moves forward by one position.
+Step $2t=h-3$ stays in the same layer and moves back by three.
+Thus it suffices to check these rows, taking indices modulo $h$:
+\[
+ \begin{array}{ll}
+ \mathrm{XY}_i=|X_i-Y_{i+1}|,&\mathrm{YX}_i=|Y_i-X_{i+1}|,\\
+ \mathrm{XX}_i=|X_i-X_{i+3}|,&\mathrm{YY}_i=|Y_i-Y_{i+3}|.
+ \end{array}
+\]
+\lead{Initial data}
+Require the first and last three entries of each word to be below
+$17$, and the four rows above and the following tuple $K$ to have
+only prime entries at most $23$:
+\[
+\begin{split}
+ K=\big(&|X_2-(Y_0+17)|,\ |Y_2-(X_0+17)|,\\
+        &|X_{h-1}+17-Y_{h-3}|,\ |Y_{h-1}+17-X_{h-3}|\big).
+\end{split}
+\]
+\begin{center}
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}rcl@{}}
+\toprule
+$h$ & Row & Entries in order\\
+\midrule
+$7$ & $X$ & $0,9,5,17,11,16,10$\\
+ & $Y$ & $7,3,6,18,14,8,13$\\
+ & $K$ & $19,11,13,19$\\
+\midrule
+$9$ & $X$ & $0,12,16,2,5,21,7,10,14$\\
+ & $Y$ & $1,11,15,3,4,18,8,9,13$\\
+ & $K$ & $2,2,23,23$\\
+\midrule
+$11$ & $X$ & $0,1,14,2,20,16,19,18,13,12,11$\\
+ & $Y$ & $8,3,4,25,5,17,23,24,15,6,7$\\
+ & $K$ & $11,13,13,11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $W=X$ and $W=Y$ simultaneously, replace $W$ by
+\[
+ \boxed{(W_0,W_1,W_2)\cat(W+17)\cat(W_{h-3},W_{h-2},W_{h-1}).}
+\]
+The twelve outer entries are distinct and below $17$; the translated
+middle entries are distinct and at least $17$. The ends and $K$ are
+unchanged.
+
+\lead{Checking the joins}
+Across layers, the first two joins give exactly $K$, and the closing
+join preserves the old last-to-first edges. Within either layer, for
+$j=0,1,2$, the first join takes $W_j$ to $W_j+17$ and the second
+takes $W_{h-3+j}+17$ to $W_{h-3+j}$. The closing edge from
+$W_{h-3+j}$ to $W_j$ is inherited. Internal edges retain their
+differences and no edge crosses two joins.
+
+Every odd $h\ge7$ equals $s+6q$ with $s\in\{7,9,11\}$ and $q\ge0$.
+Extending the pair at $s$ exactly $q$ times proves the two-column
+assertion. Apply Section~1 to consecutive pairs in the original
+vertex order, not to $(X_j,Y_j)$. This completes Theorem~\ref{main}.
+\hfill$\square$
+
+\newpage
+\hd{Cyclic difference tables and verification}
+The following tables list all cyclic differences of the initial words
+in Sections~2 and~3, including the closing edges. Rows are indexed
+from zero. For a split row the indicated start is the index of its first
+displayed entry.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{0.93}
+\begin{tabular}{@{}rcrl@{}}
+\toprule
+$N$ & Row & Start & Three-column differences\\
+\midrule
+$21$ & $D_{2}$ & $0$ & $2,13,3,29,43,31,7,7,11,2,23,3,43,7$\\
+ & $D_{2}$ & $14$ & $7,7,47,13,2,11,17$\\
+ & $D_{9}$ & $0$ & $7,5,7,31,13,41,37,17,37,37,13,37,47,17$\\
+ & $D_{9}$ & $14$ & $2,11,2,47,2,3,11$\\
+\midrule
+$27$ & $D_{2}$ & $0$ & $5,11,7,7,13,41,2,19,23,13,2,7,7,7$\\
+ & $D_{2}$ & $14$ & $37,17,19,19,13,13,7,5,2,13,17,19,3$\\
+ & $D_{9}$ & $0$ & $3,7,5,2,19,2,13,2,2,2,2,2,17,2$\\
+ & $D_{9}$ & $14$ & $29,11,5,11,5,5,3,19,17,31,2,3,13$\\
+\midrule
+$33$ & $D_{2}$ & $0$ & $17,29,29,17,3,43,2,19,13,17,7,17,23,3$\\
+ & $D_{2}$ & $14$ & $3,23,53,17,19,7,23,2,43,5,23,41,17,7$\\
+ & $D_{2}$ & $28$ & $47,31,2,19,5$\\
+ & $D_{9}$ & $0$ & $7,23,7,13,19,53,19,13,2,59,2,23,2,29$\\
+ & $D_{9}$ & $14$ & $19,11,17,11,5,23,17,17,37,17,13,7,19,19$\\
+ & $D_{9}$ & $28$ & $7,5,37,7,41$\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\setlength{\tabcolsep}{11pt}
+\begin{tabular}{@{}rcl@{}}
+\toprule
+$h$ & Row & Two-column differences\\
+\midrule
+$7$ & $\mathrm{XY}$ & $3,3,13,3,3,3,3$\\
+ & $\mathrm{YX}$ & $2,2,11,7,2,2,13$\\
+ & $\mathrm{XX}$ & $17,2,11,7,11,7,5$\\
+ & $\mathrm{YY}$ & $11,11,2,5,7,5,7$\\
+\midrule
+$9$ & $\mathrm{XY}$ & $11,3,13,2,13,13,2,3,13$\\
+ & $\mathrm{YX}$ & $11,5,13,2,17,11,2,5,13$\\
+ & $\mathrm{XX}$ & $2,7,5,5,5,7,7,2,2$\\
+ & $\mathrm{YY}$ & $2,7,3,5,5,5,7,2,2$\\
+\midrule
+$11$ & $\mathrm{XY}$ & $3,3,11,3,3,7,5,3,7,5,3$\\
+ & $\mathrm{YX}$ & $7,11,2,5,11,2,5,11,3,5,7$\\
+ & $\mathrm{XX}$ & $2,19,2,17,2,3,7,7,13,11,3$\\
+ & $\mathrm{YY}$ & $17,2,13,2,19,2,17,17,7,3,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Example}
+For $t=2$, the first three entries after doubling the index in $W$
+are $3,5,2$. At $r=5$ and $P=53$ the first row becomes $(3,56,58,5,2)$.
+Step $10$ from vertex $1$ to vertex $11$ gives $|56-103|=47$, the
+old difference $|3-50|$.
+
+\lead{Formal verification}
+Lean checks the six initial cases by kernel reduction, both extensions,
+the original cyclic steps and the column transfer. A separate module
+checks the quantifiers and the two initial bounds. Numerical tests of
+the generator are not premises of the proof.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, formalization,
+verification and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

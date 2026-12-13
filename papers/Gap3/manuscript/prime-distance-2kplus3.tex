@@ -1,0 +1,258 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={A sharp prime distance bound for circulants of order 2k+3 with steps 1 and k},
+  pdfsubject={Circulant graphs; bounded prime differences; sharpness}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Circulants of order $2k+3$}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A sharp prime distance bound for circulants\\[3pt]
+of order $2k+3$ with steps $1$ and $k$\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+For every integer $k\ge4$, the circulant on $2k+3$ vertices with
+steps $1$ and $k$ admits an injective integer labeling in which every
+edge difference is a prime at most $17$. Multiplication by two changes
+the steps to $2$ and $-3$. In these coordinates, three initial words
+and a single extension by six vertices suffice. At $k=5$, an exhaustive
+argument on thirteen vertices rules out every smaller bound, even
+for arbitrary integer labels. The construction and the obstruction
+have been formalized in Lean.
+\par\endgroup
+
+\hd{A sharp uniform bound}
+Let $n=2k+3$ and let $G_k=\Circ(n,k)$ have vertex set $\Z/n\Z$ and
+edges $\{i,i+s\}$ for $s\in\{1,k\}$. A \emph{prime distance labeling}
+is an injection $a:\Z/n\Z\to\Z$ for which $|a(i)-a(j)|$ is prime
+on every edge. Nonedges impose no conditions.
+
+\begin{theorem}\label{main}
+For every $k\ge4$ there is a prime distance labeling of $G_k$ with
+all edge differences in $\mathcal P=\{2,3,5,7,11,13,17\}$. For $G_5$
+every prime distance labeling has an edge difference at least $17$.
+Thus $17$ is the least uniform upper bound.
+\end{theorem}
+There is no parity restriction on $k$. We do not assert that every
+individual graph needs $17$. The existence statement treats the
+subfamily $n=2k+3$ of Conjecture~18 of Laison, Starr and
+Walker~\cite{LSW}, who report checking the conjecture through order
+fourteen. The sharp numerical bound is an additional question.
+
+\hd{Three initial words}
+Since $2(k+2)=n+1$, multiplication by two is a permutation of
+$\Z/n\Z$. It takes step $1$ to $2$ and step $k$ to $-3$.
+Absolute differences are symmetric, so it suffices to give, for
+every odd $n\ge11$, a word $W$ of distinct integers with all cyclic
+step-two and step-three differences in $\mathcal P$. The required
+labeling in the original coordinates is
+\begin{equation}\label{pull}
+ a(i)=W[(2i)\bmod n],
+\end{equation}
+using indices from zero. In the following table each word is followed
+by $d_s(i)=|W[(i+s)\bmod n]-W[i]|$ for $s=2,3$. The final entries
+include the cyclic joins.
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$W_{11}$ & $0,\,6,\,2,\,3,\,19,\,5,\,14,\,16,\,7,\,11,\,9$\\
+$d_2$ & $2,\,3,\,17,\,2,\,5,\,11,\,7,\,5,\,2,\,11,\,3$\\
+$d_3$ & $3,\,13,\,3,\,11,\,3,\,2,\,3,\,7,\,7,\,5,\,7$\\
+\midrule
+$W_{13}$ & $0,\,6,\,2,\,3,\,19,\,5,\,16,\,12,\,18,\,14,\,7,\,11,\,9$\\
+$d_2$ & $2,\,3,\,17,\,2,\,3,\,7,\,2,\,2,\,11,\,3,\,2,\,11,\,3$\\
+$d_3$ & $3,\,13,\,3,\,13,\,7,\,13,\,2,\,5,\,7,\,5,\,7,\,5,\,7$\\
+\midrule
+$W_{15}$ & $0,\,6,\,2,\,17,\,13,\,4,\,10,\,15,\,21,\,12,\,18,\,14,\,7,\,11,\,9$\\
+$d_2$ & $2,\,11,\,11,\,13,\,3,\,11,\,11,\,3,\,3,\,2,\,11,\,3,\,2,\,11,\,3$\\
+$d_3$ & $17,\,7,\,2,\,7,\,2,\,17,\,2,\,3,\,7,\,5,\,7,\,5,\,7,\,5,\,7$\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\newpage
+\hd{Adding six vertices}
+The three words have the same first and last triples,
+\[
+ A=(0,6,2),\qquad D=(7,11,9).
+\]
+Call a word \emph{ready} if it has length at least $11$, begins with
+$A$, ends with $D$, has distinct nonnegative entries, and passes both
+cyclic difference tests of Section~2. The table shows that each
+initial word is ready.
+
+\begin{lemma}\label{extend}
+If $W$ is ready, so is
+\[
+ T(W)=A\cat (W+13)\cat D,
+\]
+where $\cat$ denotes concatenation and $W+13$ adds $13$ to each entry.
+\end{lemma}
+\begin{proof}
+The six entries of the outer triples are distinct and less than $13$.
+The middle word consists of distinct integers at least $13$. The
+required first and last triples are unchanged.
+
+Translation preserves every edge difference internal to the middle
+word. Within each outer triple there is just one edge, of step two,
+and its difference is $2$. Each remaining edge crosses exactly one
+join because every block has length at least three. A step of length
+$s$ crossing a join starts in the last $s$ positions of the left
+block. In order of these positions the differences are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Last three on left & First three on right & Step two & Step three\\
+\midrule
+$(0,6,2)$ & $(13,19,15)$ & $7,17$ & $13,13,13$\\
+$(20,24,22)$ & $(7,11,9)$ & $17,11$ & $13,13,13$\\
+$(7,11,9)$ & $(0,6,2)$ & $11,3$ & $7,5,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row includes all edges wrapping around the end. All the
+differences belong to $\mathcal P$.
+\end{proof}
+
+\lead{Coverage}
+Write $n=11+6t+r$, where $0\le r<6$. As $n$ is odd, $r=0,2$ or $4$.
+Set $m=11+r$ and take $W=T^t(W_m)$. Lemma~\ref{extend} gives a
+ready word of length $n$. Equation~\eqref{pull} proves the upper
+bound in Theorem~\ref{main}.
+
+\lead{Direct evaluation}
+To compute one label, put $j=(2i)\bmod n$ and $h=n-1-j$. Expanding
+the concatenations from the ends gives
+\[
+ a(i)=\begin{cases}
+  13\lfloor j/3\rfloor+A[j\bmod3], &j<3t,\\
+  13t+W_m[j-3t], &3t\le j<3t+m,\\
+  13\lfloor h/3\rfloor+D[2-(h\bmod3)], &3t+m\le j<n .
+ \end{cases}
+\]
+Each layer toward the middle contributes one translation by $13$.
+Counting from the right reverses the order within $D$. For example,
+at $k=5$ the original vertex order gives
+\[
+ (0,2,19,16,18,7,9,6,3,5,12,14,11).
+\]
+The labels $2$ and $19$ are consecutive in this order, so the
+constructed labeling has maximum edge difference $17$.
+
+\newpage
+\hd{Why thirteen vertices force seventeen}
+Work in the original coordinates $k=5$, $n=13$. Suppose every
+edge difference is a prime below $17$, hence lies in
+$S=\{2,3,5,7,11,13\}$. Rotate the vertices to put a minimum label
+at vertex zero and subtract that minimum from every label. The new
+labeling $f$ is injective, $f(0)=0$, and all other labels are positive.
+This covers arbitrary integers, including negative labels and gaps.
+
+For a label $y$ put $N(y)=\{y\pm p:p\in S\}\cap\Z_{>0}$. Start with
+the single assignment $f(0)=0$. At each later vertex $v$ in the table,
+let $E$ consist of its previously placed neighbors. For each surviving
+partial assignment, append in turn every label in
+\[
+ \left(\bigcap_{u\in E} N(f(u))\right)
+ \setminus\{f(u):u\text{ already placed}\}.
+\]
+This is an exact recursion: every extension must use one of these
+labels, and each choice preserves injectivity and all edges tested
+so far. Each $E$ is nonempty after the first row, so at most twelve
+choices need testing per partial assignment. No bound on the label
+range is required.
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+Vertex $v$ & Earlier neighbors $E$ & Surviving assignments\\
+\midrule
+0 & $\varnothing$ & 1\\
+1 & $0$ & 6\\
+5 & $0$ & 30\\
+12 & $0$ & 120\\
+8 & $0$ & 360\\
+6 & $1,5$ & 1056\\
+7 & $12,8,6$ & 816\\
+4 & $5,12$ & 1976\\
+9 & $1,8,4$ & 1248\\
+2 & $1,7$ & 1657\\
+10 & $5,9,2$ & 608\\
+3 & $8,4,2$ & 193\\
+11 & $12,6,10,3$ & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+Each edge is tested when its second endpoint is placed. The last row
+is zero, so no such labeling exists. With the construction, this
+proves Theorem~\ref{main}.\hfill$\square$
+
+\lead{Verification}
+The accompanying Lean proof shows that every integer counterexample
+would survive the recursion. It splits the ordered labels at vertices
+$1,5$ into $6\cdot5=30$ cases, all excluded by kernel computation.
+The Python checks recover the table and separately use steps $2,3$
+with a dynamic vertex order and no label cap. A further check matches
+the Lean search plan to all $26$ edges. The formal statement returns
+to steps $1,k$ and includes both bounds.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, verification,
+formalization and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

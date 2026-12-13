@@ -1,0 +1,224 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings on two families of circulants},
+  pdfsubject={Circulant graphs; prime distances; variable gaps}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Two families of circulants}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings on two\\[3pt]
+families of circulants\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+For all integers $t,r\ge 2$, we construct prime distance labelings of the circulants with
+steps $1,tr$ and orders $(3t-1)r$ and $(3t+1)r$. It suffices to solve the cases $r=2$ and
+$r=3$. They have different coordinate systems, but the same operation on words extends
+the labelings in both cases. We give four initial words and a finite certificate for the
+extension. A row construction then increases $r$ by any even number.
+\par\endgroup
+
+\hd{Two changes of coordinates}
+Write $\PD(n,k)$ if a labeling $a:\Z/n\Z\to\Z$ is possible such that all labels are distinct
+and $|a(x+s)-a(x)|$ is prime for every $x$ and both $s=1,k$. These are precisely the edge
+conditions for $\Circ(n,k)$; nonedges impose no conditions. We treat two families in the
+range of Conjecture~18 of Laison, Starr and Walker~\cite{LSW}.
+
+\begin{theorem}\label{main}
+For every pair of integers $t,r\ge 2$ and either $\varepsilon\in\{-1,1\}$, one has
+\[
+                  \PD\big((3t+\varepsilon)r,\,tr\big).
+\]
+\end{theorem}
+
+Set $h=3t+\varepsilon$. In particular $h\ge 5$, $2t\le h$ and $3\nmid h$.
+Section~\ref{wider} shows that a labeling of order $hc$ with steps $1,tc$ suffices for
+every $r=c+2u$, $u\ge0$. We first construct these starting labelings for $c=2,3$.
+
+\lead{Two columns: a cyclic word}
+On a word $W$ of length $N=2h$, indexed from zero, require prime absolute differences
+at cyclic steps $2$ and $3$. Call these the type A conditions. Put
+\[
+                     a(x)=W[(3x)\bmod 2h].
+\]
+As $\gcd(3,2h)=1$, this reorders the labels without repetition. Step $1$ becomes $3$;
+step $2t$ becomes $6t\equiv-2\varepsilon\pmod{2h}$. Reversing any edge preserves its
+absolute difference.
+
+\lead{Three columns: a cycle of triples}
+For a word of length $N=3h$ write $T_z[b]=W[3z+b]$, with group index $z$ modulo $h$
+and layer index $b$ modulo $3$. The type B conditions require prime absolute differences
+from $T_z[b]$ to \emph{both} $T_{z+1}[b]$ and $T_{z+1}[b+1]$. Put
+\[
+                     a(x)=T_{x\bmod h}[x\bmod3].
+\]
+The two residues determine $x$ modulo $3h$ by coprimality. Step $1$ advances both
+indices; step $3t=h-\varepsilon$ changes the group index by $-\varepsilon$ and leaves the
+layer fixed. Thus the type B conditions suffice, including simultaneous wraparound.
+
+\newpage
+\hd{Four initial words and a common extension}
+Let $F,H$ be the first and last triples of a word $W$ of length $N\ge6$. Assume that the
+entries of $W$ are distinct nonnegative integers and those of $F,H$ are less than $29$.
+For either type use concatenation to form
+\[
+                      \boxed{G(W)=F\cat(29+W)\cat H.}
+\]
+The six retained entries are distinct and the translated ones are at least $29$. Thus
+$G(W)$ has $N+6$ distinct entries and the same two end triples. The following table
+gives each initial word $W$ with its cyclic absolute differences $D,E$ in order of starting position.
+For A these lists refer to steps $2,3$; for B they refer to the same and the next layer,
+respectively. The lists $L,R$ give the differences at the left and right joins, omitting
+pairs of corresponding entries, whose difference is always $29$.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Type and length & & Entries & $L$ and $R$\\
+\midrule
+A, $10$ & $W$ & $8,0,10,19,17,12,24,15,5,13$ & \\
+ & $D$ & $2,19,7,7,7,3,19,2,3,13$ & $L:\ 37,19$\\
+ & $E$ & $11,17,2,5,2,7,11,7,5,3$ & $R:\ 19,37$\\
+\addlinespace[3pt]
+A, $14$ & $W$ & $8,0,6,11,13,4,24,15,21,22,10,19,3,17$ & \\
+ & $D$ & $2,11,7,7,11,11,3,7,11,3,7,2,5,17$ & $L:\ 37,23$\\
+ & $E$ & $3,13,2,13,2,17,2,5,2,19,7,11,3,11$ & $R:\ 13,43$\\
+\addlinespace[3pt]
+B, $15$ & $W$ & $0,2,26,23,19,7,10,21,14,12,8,16,5,15,13$ & \\
+ & $D$ & $23,17,19,13,2,7,2,13,2,7,7,3,5,13,13$ & $L:\ 31,53,3$\\
+ & $E$ & $19,5,3,2,5,3,2,5,2,3,5,11,3,11,13$ & $R:\ 19,31,37$\\
+\addlinespace[3pt]
+B, $18$ & $W$ & $0,2,10,3,13,21,8,6,16,11,1,23,18,4,12,5,15,7$ & \\
+ & $D$ & $3,11,11,5,7,5,3,5,7,7,3,11,13,11,5,5,13,3$ & $L:\ 31,37,19$\\
+ & $E$ & $13,19,7,3,3,13,7,17,5,7,11,5,3,3,7,3,5,7$ & $R:\ 19,37,31$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All entries in $D,E,L,R$ are prime. It remains to see why no other tests are needed.
+
+\lead{Type A}
+Edges inside blocks retain their old differences. Step $3$ across either join pairs
+corresponding entries, giving difference $29$. The two step-$2$ joins have endpoints
+\[
+ F[i]\ \longrightarrow\ 29+F[i-1],\qquad
+ 29+H[i]\ \longrightarrow\ H[i-1] \qquad (i=1,2).
+\]
+These give $L,R$. For $s=2,3$, each wraparound edge retains the labels at the old
+positions $N-s+j$ and $j$, $0\le j<s$. No step crosses two joins.
+
+\lead{Type B}
+A triple is a complete group. Inside the translated block all adjacent-group
+differences persist. The only new transitions are from $F$ to $29+F$ and from
+$29+H$ to $H$. The same-layer differences are $29$. With $i+1$ read modulo $3$,
+the other differences $L,R$ come from
+\[
+ F[i]\ \longrightarrow\ 29+F[i+1],\qquad
+ 29+H[i]\ \longrightarrow\ H[i+1]\qquad (i=0,1,2).
+\]
+The final group $H$ still connects to $F$ by the same six closing edges.
+
+\newpage
+\hd{Coverage and widening}\label{wider}
+As $G$ preserves $F,H$, every join calculation remains valid under iteration.
+In type A the required lengths are
+\[
+           6t-2=10+6(t-2),\qquad 6t+2=14+6(t-2).
+\]
+In type B every iteration adds two groups, so the initial five and six groups cover
+all $h\ge5$. At intermediate stages $h$ may be divisible by $3$: the type B
+conditions make sense without coprimality. Only the final return to the original
+coordinates requires $3\nmid h$. This proves both starting cases for both signs.
+
+\lead{Widening by two columns at a time}
+For an arbitrary $r\ge2$ take $c=2$ if $r$ is even and $c=3$ otherwise. Write
+$r=c+2u$. Use the corresponding labeling from Section~1 in \emph{original} vertex
+order. Subtract its least value and choose a prime $p$ larger than the largest
+remaining value. Group consecutive labels into $h$ rows of width $c$; row $j$
+begins at $cj$. In each row write $X_j,Y_j$ for the first two entries and $U_j$
+for the remaining list, either empty or a singleton. Replace the row by
+\[
+    (X_j+dp)_{d=0,\ldots,u}\ \cat\
+    (Y_j+dp)_{d=u,\ldots,0}\ \cat\ U_j .
+\]
+Read this row starting at vertex $rj$. Reduction modulo $p$ identifies the old
+vertex uniquely, and the quotient determines its copy. Hence all labels are distinct.
+
+Along either run of translated labels, adjacent entries differ by $p$. At the turn,
+the difference is $|X_j-Y_j|$. Any remaining old adjacency is unchanged, as are
+the first and last entries of each row. This includes the edge from the very last
+vertex to vertex zero. Step $tr$ changes row $j$ to $j+t$ modulo $h$ in the same
+column. Both endpoints have the same translation and come from a common old
+column. Their difference is therefore an old step-$tc$ difference. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\lead{Example}
+For $t=2$, $\varepsilon=-1$ and $r=2$, the first type A word gives the labels
+$8,19,24,13,10,12,5,0,17,15$ in cyclic order. They have steps $1,4$ on ten
+vertices. Increasing to four columns uses $p=29$ after normalization; the first
+row becomes $(8,37,48,19)$. The widening prime may depend on the starting word.
+We make no claim of optimality or of a common bound for all parameters.
+
+\lead{Formal verification}
+The accompanying Lean proof checks the four initial words in the kernel, proves
+the shared extension and both changes of coordinates, and applies the column
+construction. The declaration \texttt{SLAudit.signed} states the result with integer
+parameters and steps, and \texttt{SLAudit.undirected} checks both orientations.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, formalization,
+verification and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}

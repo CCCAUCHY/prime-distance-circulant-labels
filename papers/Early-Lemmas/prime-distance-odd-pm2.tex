@@ -1,0 +1,381 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings of circulants with reduced residues plus or minus two},
+  pdfsubject={Circulant graphs; prime distances; admissible tuples}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Odd slopes and residue two}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\newcommand{\NT}{\mathbb{N}}
+\newcommand{\gapset}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings of circulants\\[3pt]
+at odd slopes with reduced residues $\boldsymbol{\pm2}$\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+We give injective integer labelings of circulants of order $((2q+1)t\pm2)r$ with
+prime differences at steps $1$ and $tr$, for all $q\ge1$, $r\ge2$ and odd $t\ge5$.
+A change of coordinates first treats the two widths $2$ and $3$. Four marked
+positions control the edges created by subsequent increases in height. A theorem
+of D.~H.~J. Polymath supplies a pair of large primes; finite certificates handle
+every possible gap obtained from one admissible tuple. We formalize this reduction
+in Lean with the analytic theorem as an explicit input. No such input is needed
+when $q=1$ or $t\le3\,000\,000$.
+\par\endgroup
+
+\hd{The result and the role of four marked entries}
+Write $\PD(n,k)$ if there is an injection $A:\Z/n\Z\to\Z$ such that
+$|A(x+s)-A(x)|$ is prime for every vertex $x$ and $s\in\{1,k\}$. These are the
+edge conditions for the undirected circulant $\Circ(n,k)$; nonedges are
+unrestricted. We consider a family in Conjecture~18 of Laison, Starr and
+Walker~\cite{LSW}.
+
+\begin{theorem}\label{main}
+Let $q\ge1$, $r\ge2$ and $t\ge5$ be integers with $t$ odd. For each
+$\varepsilon\in\{-1,1\}$, set $h=(2q+1)t+2\varepsilon$. Then $\PD(hr,tr)$ holds.
+\end{theorem}
+
+Indeed $h\ge2t$ and $\gcd(h,t)=\gcd(2,t)=1$, so $\gcd(hr,tr)=r$.
+The reduced height $h$ is congruent to $\pm2$ modulo $t$, distinct from both
+$\pm1$ classes. The two signs are also distinct. Since $h$ and $t$ are odd, the
+order and long step have the same parity. Thus the even-order, odd-step result
+in Theorem~17 of~\cite{LSW} does not apply.
+
+Fix an initial width $c=2$ or $3$ and write
+\[
+   H=3t+2\varepsilon,\qquad m=ct,\qquad N=cH.
+\]
+A word lists labels in vertex order starting at zero. The symbol $\cat$ denotes
+concatenation. The following extension keeps the long step fixed.
+
+\begin{lemma}\label{height}
+Let a word $W$ of length $n\ge2m$ witness $\PD(n,m)$, where $m\ge2$.
+Suppose its entries are nonnegative, its first and last $m$ entries are less than a
+prime $p$, and both numbers
+\[
+ L=\left|p+W_0-W_{m-1}\right|,\qquad R=\left|p+W_{n-1}-W_{n-m}\right|
+ \tag{1}\label{seam}
+\]
+are prime. Write $F$ and $J$ for those first and last blocks. Then
+$F\cat(p+W)\cat J$ satisfies the same conditions with $n$ replaced by $n+2m$.
+\end{lemma}
+
+\begin{proof}
+The two retained blocks are disjoint in the old order. Their entries lie below $p$,
+whereas the middle entries are distinct and at least $p$. Within a block every difference
+is inherited. The new unit edges at the joins give~\eqref{seam}. A step $m$ across either
+join pairs an old entry with its translate, giving $p$. The closing unit edge is unchanged,
+as are the $m$ closing edges from old positions $n-m+j$ to $j$, $0\le j<m$.
+This exhausts all edges. Both end blocks, hence both tests in~\eqref{seam}, persist.
+\end{proof}
+
+\newpage
+\hd{Choosing two primes and an auxiliary graph}
+We shall make a word $W$ of length $N$ for steps $1,m$ with labels in
+$[0,p)$ such that the two \emph{signed} differences satisfy
+\[
+           W_0-W_{m-1}=W_{N-1}-W_{N-m}=d. \tag{2}\label{target}
+\]
+Both joins in~\eqref{seam} then require the same prime $p+d$. Crucially,
+the word can be chosen after $d$ is known.
+
+\begin{lemma}\label{pair}
+Let $\gapset=\{6v:1\le v\le85,\ v\in\Z\}$. For every natural number $B_0$ there
+are primes $p,p+d$ with $p>B_0$ and $d\in\gapset$.
+\end{lemma}
+
+\begin{proof}
+An increasing tuple is admissible if its elements miss at least one residue class
+modulo each prime. Consider the following fifty offsets, read row by row:
+\[
+\begin{array}{rrrrrrrrrr}
+0&6&18&30&36&48&66&72&78&90\\
+102&120&126&132&150&156&162&168&186&192\\
+198&210&228&252&258&270&276&282&288&300\\
+312&318&330&342&360&366&378&396&402&408\\
+420&426&456&462&468&480&486&492&498&510 .
+\end{array}
+\]
+For primes $\ell\le50$ the following residues $b$ are missing:
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|rrrrrrrrrrrrrrr}
+\ell&2&3&5&7&11&13&17&19&23&29&31&37&41&43&47\\
+b&1&1&4&5&9&8&8&13&16&13&29&3&15&1&5
+\end{array}
+\]
+Larger primes have more residue classes than the tuple has entries. Thus the
+unconditional result $\mathrm{DHL}[50,2]$ of Polymath~\cite{Poly} applies to this
+particular tuple. Infinitely many translates contain at least two primes. Since shifts below $-510$ give none, we may take a translation $b_0>B_0$. For two successful offsets $i<j$, let $p=b_0+i$ and
+$d=j-i$. All offsets are multiples of six between zero and $510$. Hence $d\in\gapset$.
+\end{proof}
+
+
+Fix $B_0=666t$. It is enough to have one such pair for $t$; the same pair can
+serve both signs and all $q,r$. The primes need not be consecutive. We do not
+assume that a particular gap occurs infinitely often.
+
+\lead{The two-column graph}
+We first construct a cyclic word $U$ in an auxiliary order, with prime absolute
+differences on all edges at steps three and four. Later we permute its entries
+to turn these into the required steps $1,2t$.
+
+\lead{The three-column graph}
+Here $U$ is grouped into successive triples $T_j[v]=U_{3j+v}$. Group indices
+are cyclic and $v$ is taken modulo three. The required edges from $(j,v)$ go to
+\[
+                         (j+2,v),\qquad (j+1,v+1).
+\]
+Equivalently, in flat indices each $i$ has an edge to $i+6$ and a second edge
+to $i+4$ when $i\equiv0,1\pmod3$, or to $i+1$ when $i\equiv2\pmod3$.
+
+\lead{Why these graphs}
+For $c=2$, multiplying a vertex by three sends $2t$ to $6t\equiv-4\varepsilon$
+modulo $2H$. For $c=3$, the step $3t=H-2\varepsilon$ moves two groups, up
+to sign, and stays in the same layer. The exact rotations in \S4 will also
+place the four entries in~\eqref{target} where we need them.
+
+\newpage
+\hd{A finite set of marked words}
+Put $b=2c$ and $u=t\bmod4\in\{1,3\}$. Each row in the electronic supplement
+\texttt{proof/seeds.dat} lists
+\[
+                d,\ c,\ \varepsilon,\ B,\ I,\ P,\ U_0,\ldots,U_{B-1}.
+\]
+Here $B$ is the actual length of the seed, and $P$ is the translation prime for
+the auxiliary word, different in role from $p$. For each $d\in\gapset$ there
+is one row for each pattern below. We mark four indices $I,J,K,R$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$c$ & $\varepsilon$ & $u$ & $B$ & $I$ & $J$ & $K$ & $R$\\
+\midrule
+2&$-1$&1&26&15&16&12&11\\
+2&$-1$&3&30&17&18&14&13\\
+2&$+1$&1&26&15&8&12&19\\
+2&$+1$&3&30&17&10&14&21\\
+\midrule
+3&$-1$&1&27&15&20&14&9\\
+3&$-1$&3&33&18&23&17&12\\
+3&$+1$&1&27&15&8&14&21\\
+3&$+1$&3&33&18&11&17&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $A,D$ be the first and last $b$ entries of $U$. Define
+\[
+                         G(U)=A\cat(P+U)\cat D.
+\]
+The $85\cdot8=680$ rows satisfy the following finite checks:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $P$ is a prime at most $857$, and $U$ has distinct entries in $[0,P)$.
+\item Both $U$ and $G(U)$ satisfy the auxiliary edge conditions of \S2 for $c$.
+\item $U_I-U_J=U_K-U_R=d$.
+\end{enumerate}
+The table and the decimal data specify the witnesses completely. Section~5
+gives a verification procedure that does not require a search for words.
+
+\lead{Why a single extension check suffices}
+The two end blocks are disjoint. Every translated middle entry is at least $P$;
+the end blocks remain below $P$. Thus no collision is possible. Every auxiliary
+step is at most $b$. For triples both $B$ and $b$ are multiples of three, so the
+layer index is preserved in the middle. At each cut we use local indices $i,j$
+in the preceding and following blocks of size $b$. In both graphs all pairs $(i,i)$,
+$0\le i<b$, cross the cut. The remaining pairs are exactly
+\[
+\begin{array}{c|ccc}
+ c=2 &(1,0)&(2,1)&(3,2)\\
+ c=3 &(3,1)&(4,2)&(5,0).
+\end{array}
+\]
+For each such pair, including the diagonal ones, the distances at the two new
+joins and the cyclic closure are, respectively,
+\[
+          |A_i-P-A_j|,\qquad |P+D_i-D_j|,\qquad |D_i-A_j|.
+\]
+These depend only on the invariant end blocks and $P$. Internal edges retain
+their old differences. Consequently $G$ can be repeated; at each iteration the
+four marked entries move right by $b$ and increase by $P$. Their signed differences
+are unchanged.
+
+\newpage
+\hd{Returning to the original vertices}
+Write $H_0=B/c$. For $u=1$ we have $H\equiv1\pmod4$ and $H\ge13$;
+the two choices of $H_0$ are $13,9$. For $u=3$ we have $H\equiv3\pmod4$
+and $H\ge19$, with choices $15,11$. Thus
+\[
+       a=\frac{H-H_0}4=\frac{cH-B}{4c}
+\]
+is a nonnegative integer. The word $V=G^a(U)$ has length $B+2ba=cH=N$.
+The four marks in the table have all increased by $ba$. Since $H_0\ge9$,
+\[
+ 4(a+1)=H-H_0+4\le3t-3,\qquad
+ \max V < (a+1)P\le 888(a+1)\le666t<p.
+\]
+Here $888$ is a convenient relaxation of the verified bound $857$.
+
+\lead{Two columns}
+Set $Z=I+4a=H+2$ and use the permutation
+\[
+                          W_x=V_{(3x+Z)\bmod 2H}.
+\]
+Since $3\nmid H$, multiplication by three is invertible. A unit step maps to
+three, and step $m=2t$ maps to $-4\varepsilon$ modulo $2H$. In the order
+$0,m-1,N-1,N-m$ the four images are
+\[
+             Z,\qquad Z-3-4\varepsilon,\qquad Z-3,\qquad Z+4\varepsilon.
+\]
+These equal $I,J,K,R$ increased by $4a$, so~\eqref{target} follows.
+
+\lead{Three columns}
+Now $Z=I/3+2a=(H+1)/2$. Use
+\[
+                   W_x=V_{3((x+Z)\bmod H)+(x\bmod3)}.
+\]
+The two residues determine $x$ modulo $3H$, again since $3\nmid H$. A unit
+step advances the group and layer by one, and $m=3t$ moves $-2\varepsilon$
+groups in the same layer. The four images, in the same order, are
+\[
+           3Z,\qquad 3Z-1-6\varepsilon,\qquad 3Z-1,\qquad 3Z+6\varepsilon.
+\]
+They are $I,J,K,R$ increased by $6a$, giving~\eqref{target} in this case as well.
+In both changes of coordinates the marks lie in range and cyclic edges are
+included. An edge used in reverse has the same absolute difference.
+
+\lead{Increasing the height}
+Now $N\ge2m$ and both differences in~\eqref{seam} equal $p+d$. Lemma~\ref{height}
+applied $q-1$ times in the original order gives length
+\[
+                 cH+2m(q-1)=c((2q+1)t+2\varepsilon)=ch .
+\]
+There is no restriction on divisibility by three for the final height $h$.
+The coprimality requirement applied only to the initial $H$.
+
+\lead{Increasing the width}
+Choose $c=2$ for even $r$ and $c=3$ otherwise, so $r=c+2v$ with $v\ge0$.
+Group the resulting labels into $h$ rows of width $c$ in original order and choose
+a prime $M$ larger than every label. Replace each row $(X,Y,\text{tail})$ by
+\[
+      (X+jM)_{j=0,\ldots,v}\ \cat\ (Y+jM)_{j=v,\ldots,0}\ \cat\ \text{tail}.
+\]
+The tail is empty or a single entry. The remainder modulo $M$ identifies the old
+vertex, and the quotient identifies its copy. Unit edges have difference $M$ or an
+old difference, including the turn and the last-to-first transition. Step $tr$ moves
+$t$ rows cyclically in the same column. The translations cancel, leaving the old
+step-$tc$ difference. This proves Theorem~\ref{main}.\hfill$\square$
+
+
+\newpage
+\hd{An example and independent checks}
+Take $(q,t,r,\varepsilon)=(3,5,3,1)$. Then $H=17$, $h=37$, $m=15$ and
+$N=51$. Take $p=3331$ and $p+d=3361$, so $d=30$. For $B=27$, $I=15$
+and $P=97$ the seed is
+\[
+\begin{aligned}
+  U=(&6,27,23,21,11,14,1,58,42,19,18,51,8,56,\\
+    &89,72,5,54,13,69,0,59,10,52,50,16,3).
+\end{aligned}
+\]
+At indices $15,8,14,21$ the two signed differences are $72-42=89-59=30$.
+Two iterations of $G$ give a word of length $51$ with marked indices
+$27,20,26,33$. The three-column change of coordinates with $Z=9$ gives
+\[
+           W_0=266,\qquad W_{14}=236,\qquad W_{50}=283,\qquad W_{36}=253.
+\]
+Two height extensions give the $111$ labels in \texttt{proof/example.json}.
+The $222$ directed tests include $60$ differences of $3331$ and four of $3361$.
+
+\lead{A final height divisible by three}
+For $(q,t,r,\varepsilon)=(2,7,9,-1)$ the initial height is $19$ but $h=33$.
+One may use $p=4663$, $d=66$ and the three-column row with $B=33$.
+One height extension and a width change from three to nine give $297$ labels
+at steps $1,63$; see \texttt{examples/2-7-9-minus.json}.
+
+\lead{Reproducing the finite proof}
+Form all keys $(d,c,\varepsilon,B)$ from the eight patterns of \S3 and
+$d=6,12,\ldots,510$. For each decimal row remove its key from the set, rejecting
+any missing or duplicate key. Require that no key remains. For each word check
+the pattern, length, bounds, distinctness, primality of $P$ and both marked
+differences. Test $U$ and $G(U)$ at every cyclic starting index using the flat
+steps in \S2. Primality of $v$ requires $v\ge2$ and no divisor from two through
+$\lfloor\sqrt v\rfloor$. These tests pass for all $680$ words, comprising
+$19\,720$ labels. The independent script \texttt{checks/certificate.py} performs
+the tests directly. A separate decoder recovers the decimal data byte for byte
+from the Lean witnesses, packed as base-$1024$ integers.
+
+\lead{Formal scope}
+In Lean 4.36.0, \texttt{TwoStepAudit.unrestricted} takes the full $\mathrm{DHL}[50,2]$
+statement for nonnegative offsets. The paper is unconditional by~\cite{Poly};
+the sieve proof itself is not formalized here. For fixed $t$,
+\texttt{TwoStepAudit.pair} needs only one suitable pair. The theorem
+\texttt{TwoStepAudit.no\_sieve} has no analytic premise when $q=1$ or
+$t\le3\,000\,000$. At $q=1$ choose $d=6$ and omit the height extension.
+In the bounded range use $2\,000\,002\,171$ and $2\,000\,002\,177$, both
+kernel-checked primes, the first exceeding $666\cdot3\,000\,000$.
+The cutoff is sufficient, not claimed optimal. No uniform bound on the edge
+distances is asserted.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI Codex was used to develop the construction, certificates and formal proof.
+OpenAI Dot was used for the additional checks and manuscript preparation.}\par
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=15}{arXiv:2106.02177, \S5.2}.
+\bibitem{Poly}
+D.~H.~J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing
+many primes}, Res. Math. Sci. \textbf{1} (2014), article 12.
+\href{https://doi.org/10.1186/s40687-014-0012-7}{doi:10.1186/s40687-014-0012-7}.
+Claim~15 and Theorem~16(i) in the journal; Claim~3.1 and Theorem~3.2(i) in
+\href{https://arxiv.org/pdf/1407.4897\#page=8}{arXiv:1407.4897v4, p.~8}.
+\end{thebibliography}
+\endgroup
+\end{document}

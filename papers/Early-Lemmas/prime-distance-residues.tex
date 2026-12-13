@@ -1,0 +1,574 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings of circulants in two reduced residue classes},
+  pdfsubject={Circulant graphs; prime distances; admissible tuples}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Reduced residues}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\newcommand{\NT}{\mathbb{N}}
+\newcommand{\gapset}{\mathcal D}
+\newcommand{\At}{\mathcal A}
+\newcommand{\sg}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings of circulants\\[3pt]
+in two reduced residue classes\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+Consider the circulant of order $n$ with steps $1,k$, where $2\le k\le n/2$.
+Write $g=\gcd(n,k)$ and suppose $g\ge2$. We prove that if
+$n/g\equiv\pm1\pmod{k/g}$, then an injective integer labeling with prime
+absolute differences on every edge exists exactly when $(n,k)\ne(6,2)$.
+We construct labelings at widths two and three, increase the order by twice
+the long step, and then enlarge the width. The main construction uses an
+admissible tuple to select two primes. Their gap need not be fixed in advance:
+finite certificates cover all the possible gaps. The unrestricted proof invokes
+a theorem of D.~H.~J. Polymath. We specify which parts have been formally
+verified in Lean, both with and without this analytic input.
+\par\endgroup
+
+\hd{Statement and reduction}
+Write $\PD(n,k)$ if there is an injection $a:\Z/n\Z\to\Z$ such that
+\[
+             |a(x+s)-a(x)|\ \text{is prime for all }x
+                       \text{ and }s\in\{1,k\}.
+\]
+The differences are ordinary integer distances. Reversing an edge has no effect;
+nonedges impose no condition. In the notation of Laison, Starr and Walker~\cite{LSW},
+these are prime distance labelings of $\Circ(n,k)$.
+
+\begin{theorem}\label{main}
+Let $2\le k$, $2k\le n$, and put $g=\gcd(n,k)$, $h=n/g$, $t=k/g$.
+Suppose $g\ge2$ and that at least one of $t\mid(h-1)$ and $t\mid(h+1)$ holds.
+Then
+\[
+          \PD(n,k)\qquad\Longleftrightarrow\qquad(n,k)\ne(6,2).
+\]
+\end{theorem}
+
+We have $t\ge1$, $h\ge2t$ and $\gcd(h,t)=1$. When $t=1$ the condition is
+just $k\mid n$. For $t\ge2$ write $h=at+\sg$ with $\sg\in\{-1,1\}$.
+For $\sg=1$ one must have $a\ge2$; for $\sg=-1$ one must have $a\ge3$.
+The lower heights are $2t+1$ and $3t-1$, respectively. Both signs are possible
+only when $t\mid2$; at $t=2$, $h$ is odd and at least five, and both apply.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Height & Construction\\
+\midrule
+$t=1$ & $h\ge2$ & Five words and one obstruction (\S2)\\
+$t\ge2$, $a=2$ & $2t+1$ & Pairs and triples (\S3)\\
+$a=2q+1$, $q\ge1$ & $(2q+1)t\pm1$ & Start at $3t\pm1$ (\S\S4--7)\\
+$a=2q$, $q\ge2$ & $2qt\pm1$ & Start at $4t\pm1$ (\S\S4--7)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two last rows apply for $t\ge2$ and, in fact, at every width $r\ge2$;
+we use $r=g$. This resolves a subfamily of Conjecture~18 in~\cite{LSW}.
+The arithmetic hypotheses are not necessary conditions on all prime distance graphs.
+
+\lead{Immediate cases}
+If $t\in\{1,2,3,4,6\}$, the congruence holds automatically, since all units
+modulo $2,3,4,6$ are represented by $1$ or $-1$. Thus, under the size and gcd
+conditions, these five reduced steps are covered without screening the height.
+Theorem~17 of~\cite{LSW} already gives several cases, including even orders
+with odd $k$, and the halfway step when $k$ is even. The constructions below
+do not need to assume those cases.
+
+\newpage
+\hd{Two extensions and the divisor case}
+A word lists the labels in vertex order, starting at index zero. The symbol
+$\cat$ joins words. We use nonnegative labels for constructions; this entails no
+loss of generality since a finite set of integer labels can be translated.
+
+\lead{Width}
+Suppose $\PD(hc,tc)$ holds with $c\ge2$, $h\ge2t$, $t\ge1$. Write the labels
+in $h$ rows of width $c$ in vertex order. For $r=c+2u$, $u\ge0$, take a prime
+$M$ above their maximum. In each row replace the first two entries $X,Y$ by
+\[
+             (X+jM)_{j=0,\ldots,u}\cat(Y+jM)_{j=u,\ldots,0}.
+\]
+Leave the other columns intact. The residue modulo $M$ recovers the old vertex
+and the quotient its copy. Within a row the new differences are $M$ or old edge
+differences, including the turn between runs. The row endpoints are unchanged,
+including at the closing edge. Step $tr$ moves $t$ rows cyclically in a fixed column;
+the two translations cancel. We have proved $\PD(hr,tr)$, increasing width
+\emph{within one parity}.
+
+\lead{Height}
+Let $W$ witness $\PD(N,m)$ with $N\ge2m$ and $m\ge2$. Let its first and
+last $m$ entries form blocks $A,D$ below a prime $p$. If
+\begin{equation}\label{joins}
+        L=|p+W_0-W_{m-1}|,\qquad R=|p+W_{N-1}-W_{N-m}|
+\end{equation}
+are prime, replace $W$ by $A\cat(p+W)\cat D$. The retained entries come
+from disjoint old positions and lie below every translated entry. At the joins the
+two new unit edges give~\eqref{joins}; every crossing step $m$ pairs an entry
+with its translate, giving $p$. The closing unit edge and the $m$ edges from
+$D_j$ to $A_j$ are unchanged. All remaining edges are internal to one block.
+This proves $\PD(N+2m,m)$. The end blocks and both tests persist.
+
+\lead{When $t=1$}
+The following words give $\PD(hc,c)$ by direct subtraction. The first four
+have end blocks below $p=19$ and the stated join values.
+\begin{center}
+\small
+\begin{tabular}{@{}cclc@{}}
+\toprule
+$h$ & $c$ & $W$ & $(L,R)$\\
+\midrule
+2&2&$0,2,7,5$&$(17,17)$\\
+5&2&$0,2,19,21,16,14,9,12,7,5$&$(17,17)$\\
+2&3&$0,3,6,13,8,11$&$(13,17)$\\
+3&3&$0,5,16,19,12,14,17,10,3$&$(3,5)$\\
+3&4&$0,2,7,14,11,4,9,16,13,15,12,19$&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Increasing height by two covers all $h\ge2$ at width three, and all except
+$h=3$ at width two. At height three use width four for even widths at least four.
+The width extension now gives all positive divisor cases.
+
+\lead{The obstruction}
+For $(6,2)$, the opposite pairs form the three parts of $K_{2,2,2}$. Equal-parity
+neighbors must differ by two. No monochromatic triangle or four-cycle is
+possible: distance-two edges on the integers form two paths. Hence some pair
+$x,y$ is mixed. The other two pairs must be monochromatic of opposite colors,
+or two same-color vertices in different parts would form a monochromatic triangle
+with $x$ or $y$. Their labels must be $\{x-2,x+2\}$ and $\{y-2,y+2\}$.
+For $z=|x-y|$ the cross-part edges force $|z+2j|$, $-2\le j\le2$, all prime
+(the value $z$ comes from $x+2,y+2$). For odd $z\le3$ one value is one;
+otherwise one of $z,z+2,z+4$ is a multiple of three greater than three.
+This excludes arbitrary integer labels.
+
+\newpage
+\hd{The first admissible height for the positive sign}
+Let $t\ge2$ and $h=2t+1$. It suffices to construct both $\PD(2h,2t)$ and
+$\PD(3h,3t)$, since the width extension of \S2 then supplies all $r\ge2$.
+
+\lead{Two columns}
+Place a pair $(u_i,v_i)$ at each $i$ modulo $h$. Assign the labels $u_i$ to
+$i$ and $v_i$ to $h+i$, using representatives $0\le i<h$. Both steps project
+to neighboring pairs, since $2t=h-1$. We ask that all four distances between
+successive pairs, including the last and first, be prime. For $h=5$ the pairs
+\[
+      (0,24),\quad(5,11),\quad(18,22),\quad(15,20),\quad(13,17)
+\]
+satisfy this test. Otherwise set $v=t-3\ge0$, so $h=2v+7$. Define
+\[
+\begin{array}{ll}
+Y=(2,17), & A_j=(7j,7j+4),\\
+B=(7v+18,7v+24), & C=(7v+21,7v+29),\\
+F=(7v+26,7v+32), & D_j=(7j+15,7j+19).
+\end{array}
+\]
+Use the cyclic order $Y,A_0,\ldots,A_{v+1},B,C,F,D_v,\ldots,D_0$.
+The residues modulo seven for $Y$, the $A_j$, and the $D_j$ lie in the
+disjoint pairs $\{2,3\},\{0,4\},\{1,5\}$, respectively. Each indexed coordinate
+increases with $j$. The six distinct entries in $B,C,F$ exceed all entries in $Y$
+and the $A_j$. Only $7v+18$ can be at most the maximum $7v+19$ among the
+$D_j$, and its residue is four. Thus labels do not repeat. For adjacent pairs
+$(a,b),(c,d)$, take distances in the order $|a-c|,|a-d|,|b-c|,|b-d|$:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\hspace{30pt}}ll@{}}
+\toprule
+Join & Differences & Join & Differences\\
+\midrule
+$Y,A_0$ & $2,2,17,13$ & $C,F$ & $5,11,3,3$\\
+$A_j,A_{j+1}$ & $7,11,3,7$ & $F,D_v$ & $11,7,17,13$\\
+$A_{v+1},B$ & $11,17,7,13$ & $D_j,D_{j-1}$ & $7,3,11,7$\\
+$B,C$ & $3,11,3,5$ & $D_0,Y$ & $13,2,17,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $v=0$ there are no consecutive $D$ pairs. The resulting labels must be
+read in vertex order before increasing width; the pairs themselves are not rows.
+For example, when $h=5$, the width-two input in original order is
+\[
+              0,5,18,15,13,24,11,22,20,17 .
+\]
+
+\lead{Three columns}
+First require cyclic steps two and three, starting from the word
+\[
+                  0,6,2,17,13,4,10,15,21,12,18,14,7,11,9 .
+\]
+These differences are prime by inspection. Retain the first and last triples
+and insert a copy of the entire word translated by $13$ between them. The
+end entries stay below $13$ and all entries are distinct. The two new joins
+have step-two differences $(7,17)$ and $(17,11)$, respectively; step three
+gives $13$. Closing edges are unchanged. After $t-2$ insertions the length
+is $6t+3=3h$. Read the result $U$ as $a(x)=U_{2x\bmod 3h}$.
+Doubling is a permutation since $3h$ is odd; it carries steps $1,3t$ to
+$2,-3$, as required.
+
+\newpage
+\hd{How to choose the translation prime}
+For the rest of the proof take $t\ge2$, $h=at+\sg$ with $a\ge3$.
+Choose $\lambda=3$ for odd $a$, $\lambda=4$ for even $a$, and set
+\[
+ b=(a-\lambda)/2,\quad H=\lambda t+\sg,\quad c\in\{2,3\},
+ \quad m=ct,\quad N=cH .
+\]
+Our goal is a word $W$ at steps $1,m$ of length $N$. After $b$ height
+extensions its length will be $N+2mb=ch$. To make the two unit edges in
+\eqref{joins} prime we arrange the \emph{signed} equalities
+\begin{equation}\label{signed}
+                  W_0-W_{m-1}=W_{N-1}-W_{N-m}=d.
+\end{equation}
+Both tests then ask for the same prime $p+d$. We allow the word to depend on $d$.
+
+\begin{lemma}\label{pair}
+Let $\gapset=\{6v:1\le v\le85,\ v\in\Z\}$. For every natural number $B_0$ there
+are primes $p,p+d$ with $p>B_0$ and $d\in\gapset$.
+\end{lemma}
+
+\begin{proof}
+An increasing tuple is admissible if its elements miss at least one residue class
+modulo each prime. Consider the following fifty offsets, read row by row:
+\[
+\begin{array}{rrrrrrrrrr}
+0&6&18&30&36&48&66&72&78&90\\
+102&120&126&132&150&156&162&168&186&192\\
+198&210&228&252&258&270&276&282&288&300\\
+312&318&330&342&360&366&378&396&402&408\\
+420&426&456&462&468&480&486&492&498&510 .
+\end{array}
+\]
+For primes $\ell\le50$ the following residues $b$ are missing:
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|rrrrrrrrrrrrrrr}
+\ell&2&3&5&7&11&13&17&19&23&29&31&37&41&43&47\\
+b&1&1&4&5&9&8&8&13&16&13&29&3&15&1&5
+\end{array}
+\]
+Larger primes have more residue classes than the tuple has entries. Thus the
+unconditional result $\mathrm{DHL}[50,2]$ of Polymath~\cite{Poly} applies to this
+particular tuple. Infinitely many translates contain at least two primes. Shifts below $-510$ give no primes, so we can take a translation $b_0>B_0$. For two successful offsets $i<j$, let $p=b_0+i$ and
+$d=j-i$. All offsets are multiples of six between zero and $510$. Hence $d\in\gapset$.
+\end{proof}
+
+
+We take $B_0=2000(t+1)$. The primes need not be consecutive. A bound on
+prime gaps alone would not specify their residues; the admissible tuple gives
+a finite list of allowed differences without a conjecture on any particular gap.
+
+\lead{The twelve direct cases}
+For $\lambda=3$ with $t=2,3$, and $\lambda=4$ with $t=2$, use the rows
+$(t,c,\sg,p,W_0,\ldots,W_{N-1})$ of the corresponding \texttt{small.dat}.
+They pass the tests of \S2 directly, without~\eqref{signed}. Each entry below lists
+$(p,L,R)$ in the indicated column:
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$\lambda$ & $t$ & $(c,\sg)=(2,-1)$ & $(3,-1)$ & $(2,+1)$ & $(3,+1)$\\
+\midrule
+3&2&$(29,41,31)$&$(29,3,37)$&$(29,53,19)$&$(59,17,43)$\\
+3&3&$(59,71,61)$&$(53,61,31)$&$(59,23,83)$&$(83,47,61)$\\
+4&2&$(17,11,23)$&$(23,19,17)$&$(19,17,23)$&$(29,23,19)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each word is injective, nonnegative, has prime cyclic differences at steps $1,m$
+and has its first and last $m$ entries below its own $p$. Only the remaining cases
+require the construction on the next two pages.
+
+\newpage
+\hd{Four auxiliary graphs and their finite certificates}\label{cert}
+For $\lambda=3$ take $t\ge4$, and for $\lambda=4$ take $t\ge3$. Choose $p,d$
+by Lemma~\ref{pair}. We first build words $U$ in a different order. Each of
+the following tests requires prime absolute differences on the indicated
+cyclic edges. In a grouping into pairs or triples write $T_j[v]=U_{cj+v}$,
+with $j$ read modulo the number of groups and $v$ modulo $c$.
+
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$\lambda$ & $c$ & From & To\\
+\midrule
+3&2&$i$ & $i+2,\ i+3$\\
+3&3&$(j,v)$ & $(j+1,v),\ (j+1,v+1)$\\
+4&2&$(j,v)$ & $(j+1,v),\ (j+2,v+1)$\\
+4&3&$i$ & $i+3,\ i+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $B$ for the length of a seed and $P$ for its auxiliary translation prime,
+distinct in role from $p$. In the two data directories \texttt{supplements/odd} and
+\texttt{supplements/even}, the rows of \texttt{seeds.dat} have the respective forms
+\[
+ \begin{array}{ll}
+ \lambda=3:&d,\ c,\ \sg,\ B/c,\ z,\ P,\ U_0,\ldots,U_{B-1}
+           \quad (z=I\text{ if }c=2;\ z=I/3\text{ if }c=3),\\
+ \lambda=4:&d,\ c,\ \sg,\ B,\ I,\ P,\ U_0,\ldots,U_{B-1}.
+ \end{array}
+\]
+For each $d\in\gapset$ there is exactly one seed for each row in this table.
+The entries marked \emph{either} apply to both parities of $t$. All indices are zero-based.
+\begin{center}
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}ccrcrrrrr@{}}
+\toprule
+$\lambda$ & $c$ & $\sg$ & $t$ & $B$ & $I$ & $J$ & $K$ & $R'$\\
+\midrule
+3&2&$-1$&either&22&12&11&9&10\\
+3&2&$+1$&either&26&14&9&11&16\\
+3&3&$-1$&even&21&9&11&8&6\\
+3&3&$-1$&odd&24&9&11&8&6\\
+3&3&$+1$&even&21&9&5&8&12\\
+3&3&$+1$&odd&24&9&5&8&12\\
+\midrule
+4&2&$-1$&either&22&12&11&9&10\\
+4&2&$+1$&either&26&14&9&11&16\\
+4&3&$-1$&even&21&12&11&8&9\\
+4&3&$-1$&odd&25&14&13&10&11\\
+4&3&$+1$&odd&23&13&6&9&16\\
+4&3&$+1$&even&27&15&8&11&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $A,D$ be the first and last $\lambda$ entries of $U$ and define
+\[
+                     G(U)=A\cat(P+U)\cat D .
+\]
+The $85\cdot12=1020$ seeds meet the following finite conditions. The prime $P$
+is at most $877$ for $\lambda=3$, at most $907$ for $\lambda=4$. The entries of
+$U$ are distinct in $[0,P)$. Both $U$ and $G(U)$ pass the appropriate auxiliary
+edge test. Finally the marked differences satisfy
+\begin{equation}\label{marks}
+                    U_I-U_J=U_K-U_{R'}=d.
+\end{equation}
+Section~\ref{verification} gives the complete test procedure. The decimal data
+are part of the proof; the method of finding them is not needed.
+
+\newpage
+\hd{Iteration and the four changes of coordinates}
+\lead{The invariant}
+The two retained blocks are disjoint and below $P$ while every middle entry is
+at least $P$. The middle is translated intact. At each cut all crossing edges
+use only the $\lambda$ positions on either side: this is immediate in the two
+ordinary step graphs and follows from whole groups in the other two graphs.
+In particular, for $(\lambda,c)=(4,2)$ the length-five edges start only at even
+indices and the cut is at an even index. Edges crossing the cyclic boundary
+keep their endpoints. The two internal joins are determined by $A,P+A$ and
+$P+D,D$ respectively. The outer blocks do not change, so the single test of
+$G(U)$ suffices at every iteration. Each marked position moves right by
+$\lambda$ and its label increases by $P$.
+
+\lead{Reaching the right length}
+Put $\ell=(N-B)/(2\lambda)$. For the indicated rows the values are
+\[
+\begin{array}{c|cc}
+ & c=2 & c=3\\ \hline
+ \lambda=3 & t-4 & (H-B/3)/2\\
+ \lambda=4 & t-3 & 3(t-2)/2\ (t\text{ even}),\quad(3t-6+\sg)/2\ (t\text{ odd}).
+\end{array}
+\]
+All are nonnegative integers. For $(3,3)$, $B/3$ has the parity of $H$.
+The word $V=G^{\ell}(U)$ thus has length $N$. Let $Z=I+\lambda\ell$,
+the new first mark. For each row use $W_x=V_{\phi(x)}$ with
+\begin{equation}\label{phi}
+\begin{array}{cc|l|r}
+\lambda&c&\phi(x)&\delta\\ \hline
+3&2&(3x+Z)\bmod 2H &3\\
+3&3&3((x+Z/3)\bmod H)+(x\bmod3)&1\\
+4&2&2((2x+Z/2)\bmod H)+(x\bmod2)&3\\
+4&3&(4x+Z)\bmod 3H&4
+\end{array}
+\end{equation}
+In the second row $3\mid Z$, and in the third $Z=H+1$ is even.
+
+\lead{Odd coefficient}
+Here $H=3t+\sg$ is coprime to three. At width two multiplication by three
+is invertible modulo $2H$; the steps map to $3,-2\sg$. At width three the
+group and layer determine $x$ by the Chinese remainder theorem. A unit step
+advances both by one; $3t=H-\sg$ moves $-\sg$ groups in the same layer.
+
+\lead{Even coefficient}
+Now $H=4t+\sg$ is odd. At width two, the group determines $x$ modulo $H$
+since two is invertible, and the layer fixes its parity. A unit step advances
+two groups and changes layer. Step $2t$ advances $4t\equiv-\sg\bmod H$
+groups and keeps the layer. At width three, $3H$ is odd, so multiplication by
+four is invertible; the steps are carried to $4,-3\sg$. This works even if $3\mid H$.
+
+\lead{The four positions}
+All four maps are permutations taking edges to tested edges, up to reversal.
+Substituting $0,m-1,N-1,N-m$ into~\eqref{phi} gives, in that order,
+\[
+          Z,\qquad Z-\delta-c\sg,\qquad Z-\delta,\qquad Z+c\sg .
+\]
+These are precisely $I,J,K,R'$ from \S\ref{cert} increased by $\lambda\ell$.
+They lie in range by construction. Equation~\eqref{marks} now proves~\eqref{signed}.
+
+\newpage
+\hd{Completing the construction}
+The two translation primes have different roles. The small prime $P$
+grows an auxiliary word and controls the largest entry. The much larger prime
+$p$ grows the graph in original vertex order. In all four cases of \S6,
+$\ell+1\le2(t+1)$. Thus each entry of $W$ is strictly below
+\[
+             (\ell+1)P\le 1814(t+1)<2000(t+1)<p .
+\]
+Since $N=cH\ge 2m$, we may use \S2 with $L=R=p+d$ by~\eqref{signed}.
+For each of the twelve direct cases we use instead the $p,L,R$ in \S4.
+The first and last $m$ entries never change. Repeating $b$ times gives length
+\[
+  N+2mb=c(\lambda t+\sg)+ct(a-\lambda)=c(at+\sg)=ch .
+\]
+For any $r\ge2$, choose $c=2$ if $r$ is even and $c=3$ otherwise. Increasing
+width by $r-c$ now gives $\PD(hr,tr)$. In particular we have proved
+\[
+\begin{array}{ll}
+       \PD(((2q+1)t+\sg)r,tr) & (q\ge1,\quad t,r\ge2),\\[2pt]
+       \PD((2qt+\sg)r,tr)     & (q\ge2,\quad t,r\ge2).
+\end{array}
+\]
+There is no coprimality requirement between $r$ and $h$ or $t$. The arithmetic
+reduction of \S1 with $r=g$, the two constructions in \S\S2--3, and the six-vertex
+obstruction complete the proof of Theorem~\ref{main}.\hfill$\square$
+
+\lead{Example: an even coefficient and three columns}
+For $(n,k)=(99,12)$ we have $g=3$, $t=4$, $h=33=8t+1$. Take $c=3$,
+$\lambda=4$, $H=17$, $N=51$, $m=12$, $b=2$. We can take
+$p=10007$, $p+d=10037$, hence $d=30$. The row with $B=27$ and $P=269$ gives
+\[
+\begin{aligned}
+ U=(&141,31,19,139,138,8,12,136,115,1,5,134,6,18,\\
+    &3,145,11,16,104,142,13,21,33,144,2,14,146).
+\end{aligned}
+\]
+The marks $15,8,11,18$ give $145-115=134-104=30$. Three auxiliary
+extensions give $Z=27$ and move the marks to $27,20,23,30$. The pullback
+$\phi(x)=(4x+27)\bmod51$ gives
+\[
+            W_0=952,\qquad W_{11}=922,\qquad W_{50}=941,\qquad W_{39}=911 .
+\]
+Two height extensions give the required $99$ entries. The $198$ directed tests
+include $48$ differences of $10007$ and four of $10037$. The file
+\texttt{examples/99-12.json} gives the complete list in original vertex order.
+
+\lead{Two other inputs}
+At $(n,k)=(63,12)$ the reduced height is $21=5t+1$ and the odd-coefficient
+construction applies instead. At $(34,10)$ one has $g=2$ but $17\equiv2\bmod5$:
+this theorem gives no answer. The sole negative instance asserted here is $(6,2)$.
+
+\lead{A check on the two-column join}
+For $(\lambda,c)=(4,2)$ every row uses $P=809$. Subtracting the same
+constant from both end blocks gives $(0,12,-2,10)$ and $(5,-7,7,-5)$.
+In local indices the crossing pairs are $(2,0),(3,1),(0,1),(1,0),(2,3),(3,2)$.
+At either internal join substitution gives only $797,811,821$, all prime.
+
+\newpage
+\hd{Finite verification and the analytic input}\label{verification}
+\lead{Reproducing the finite proof}
+The four decimal files named in \S\S4--5 contain all variable-length witnesses.
+The following procedure specifies the checks independently of the generator.
+To test primality of $v$, require $v\ge2$ and try every divisor from two through
+$\lfloor\sqrt v\rfloor$. For a cyclic word, test \emph{each} starting index modulo
+the full length.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For each $\lambda$, form the expected keys $(d,c,\sg,B)$ from the six
+applicable rows in \S5 and the $85$ choices of $d$. Convert the stored lengths
+as specified there. Delete each key exactly once, rejecting unknown keys, and
+require the remaining set to be empty.
+\item For each row, check the length, $P$, bounds and distinctness, and both
+signed differences~\eqref{marks}. Test $U$ and $G(U)$ on the indicated auxiliary
+graph. In flat indices the steps for the grouped rows are
+\[
+ \begin{array}{c|c}
+ (3,3)&3,\quad 1\text{ if }i\bmod3=2,\text{ otherwise }4\\
+ (4,2)&2,\quad 5\text{ if }i\text{ is even},\text{ otherwise }3 .
+ \end{array}
+\]
+\item For the twelve small rows use keys $(\lambda,t,c,\sg)$ and check length
+$c(\lambda t+\sg)$, injectivity, nonnegativity, the end bounds, primality of
+$p,L,R$, and all cyclic differences for $1,ct$.
+\end{enumerate}
+These tests succeed. The script \texttt{checks/decimal.py} uses no project imports.
+Separate checks unpack the Lean witnesses as base-$1024$ integers and match
+them to the decimal files. Numerical examples are not used to infer the induction.
+
+\lead{Formal scope}
+With Lean 4.36.0 the module \texttt{ResidueCheck} spells out the undirected
+edges and the full $\mathrm{DHL}[50,2]$ hypothesis in \texttt{all\_residues}.
+The sieve theorem itself is not formalized in this project. The proof above is
+unconditional by~\cite{Poly}. In Lean the hypothesis can be replaced by just one
+suitable pair for the given $t$ (\texttt{with\_pair}). In particular:
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For $t\le10^6$ use $2\,000\,002\,171$ and $2\,000\,002\,177$. Lean checks
+their primality. The first exceeds $2000(10^6+1)$. There is no cap on $n$ or $k$.
+\item For $h=2t+1,3t\pm1,4t\pm1$ no analytic input is needed even for unbounded
+$t$. At $a=3,4$ no height insertion is needed, so one may simply choose $d=6$.
+The formal proof uses the separate three-slope construction for $a=3$.
+\end{itemize}
+The bound on $t$ is sufficient, not claimed optimal. We do not assert an absolute
+bound on the edge distances.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI Codex was used to develop the construction, certificates and formal proof.
+OpenAI Dot was used for the additional checks and manuscript preparation.}\par
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=15}{arXiv:2106.02177, \S5.2}.
+\bibitem{Poly}
+D.~H.~J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing
+many primes}, Res. Math. Sci. \textbf{1} (2014), article 12.
+\href{https://doi.org/10.1186/s40687-014-0012-7}{doi:10.1186/s40687-014-0012-7}.
+Claim~15 and Theorem~16(i) in the journal; Claim~3.1 and Theorem~3.2(i) in
+\href{https://arxiv.org/pdf/1407.4897\#page=8}{arXiv:1407.4897v4, p.~8}.
+\end{thebibliography}
+\endgroup
+\end{document}

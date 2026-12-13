@@ -1,0 +1,314 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={A column transfer theorem for prime distance labelings of circulants},
+  pdfsubject={Circulant graphs; prime distances; column extension}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Column transfer}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A column transfer theorem for prime distance\\[3pt]
+labelings of circulants\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+Suppose the circulant on $hc$ vertices with steps $1$ and $tc$ admits
+a prime distance labeling, where $1\le t\le h/2$ and $c\ge2$.
+We show that $c$ can be increased by any even number, simultaneously
+in the order and the longer step. Two columns of any given labeling
+are replaced by translated copies without changing the joins between
+rows. Using explicit initial labelings of widths two and three, we
+obtain prime distance labelings for the circulants of order $(2t+1)r$
+with steps $1$ and $tr$, for all integers $r,t\ge2$. Both results have
+been formalized in Lean.
+\par\endgroup
+
+\hd{Transfer and its application}
+Write $\PD(n,k)$ if there is an injection $a:\Z/n\Z\to\Z$ such that
+$|a(x+s)-a(x)|$ is prime for every $x\in\Z/n\Z$ and $s\in\{1,k\}$.
+Thus the circulant $\Circ(n,k)$ admits a prime distance labeling.
+Nonedges impose no conditions. Laison, Starr and Walker~\cite{LSW}
+ask in Conjecture~18 which circulants have such labelings.
+
+\begin{theorem}[Column transfer]\label{transfer}
+Let $h,t,c,u$ be nonnegative integers with $1\le t$, $2t\le h$
+and $c\ge2$. Then
+\[
+ \PD(hc,tc)\quad\Longrightarrow\quad
+ \PD\bigl(h(c+2u),\,t(c+2u)\bigr).
+\]
+\end{theorem}
+For fixed $h,t$ the transfer preserves the parity of the width.
+A labeling at width two suffices for all even widths, and one at
+width three suffices for all odd widths starting at three. The
+construction uses two different source columns, so it does not
+apply at width one.
+
+\begin{corollary}\label{family}
+For every pair of integers $r,t\ge2$,
+\[
+ \PD\bigl((2t+1)r,\,tr\bigr).
+\]
+Equivalently, the family covered here consists of the parameters
+$n,k$ satisfying
+\[
+ d=n-2k\ge2,\qquad d\mid k,\qquad k/d\ge2.
+\]
+\end{corollary}
+\begin{proof}[Reduction to two initial widths]
+Take $h=2t+1$. For even $r$ apply Theorem~\ref{transfer} at $c=2$
+with $u=(r-2)/2$. For odd $r$ take $c=3$ and $u=(r-3)/2$.
+Sections~3 and~4 supply the two initial labelings independently.
+
+In this parameterization $d=r$. Conversely, the three arithmetic
+conditions give $r=d$ and $t=k/d$, so that $k=tr$ and
+$n=2k+r=(2t+1)r$.
+\end{proof}
+This equivalence describes our parameter set only. It is not a
+necessary condition for a general circulant to admit a prime distance
+labeling.
+
+\newpage
+\hd{Proof of column transfer}
+Let $a$ be any labeling witnessing $\PD(hc,tc)$. Write
+$L=\min a$ and $M=\max a-L$. Choose a prime $p>M$, possible by
+the infinitude of primes. Arrange the translated labels in $h$ rows
+of width $c$ by setting
+\[
+ b(j,i)=a(cj+i)-L,\qquad 0\le j<h,\quad 0\le i<c.
+\]
+Now $0\le b(j,i)<p$. Translation has changed none of the differences.
+This normalization permits negative labels and arbitrary gaps in
+the original labeling.
+
+\lead{The new rows}
+Put $C=c+2u$, $X_j=b(j,0)$ and $Y_j=b(j,1)$. In row $j$, replace
+the first two entries by
+\[
+ \underbrace{X_j,\ X_j+p,\ldots,\ X_j+up}_{u+1\text{ entries}},
+ \qquad
+ \underbrace{Y_j+up,\ldots,\ Y_j+p,\ Y_j}_{u+1\text{ entries}},
+\]
+then append $b(j,2),\ldots,b(j,c-1)$, an empty list when $c=2$.
+Precisely, define the source column $\sigma(i)$ and level $\ell(i)$ by
+\[
+ (\sigma(i),\ell(i))=
+ \begin{cases}
+ (0,i),&0\le i\le u,\\
+ (1,2u+1-i),&u<i\le2u+1,\\
+ (i-2u,0),&2u+1<i<C .
+ \end{cases}
+\]
+The new labeling in the original cyclic order is
+\[
+ \boxed{\quad A(Cj+i)=b(j,\sigma(i))+\ell(i)p .\quad}
+\]
+When $u=0$ this recovers the translated input.
+
+\lead{Injectivity}
+Every vertex has unique row and column indices by integer division
+by $C$. Division of its label by $p$ yields remainder $b(j,\sigma(i))$
+and quotient $\ell(i)$. The remainder determines the row and the
+source column by injectivity of $b$. Within that source column,
+the level determines $i$. Hence $A$ is injective.
+
+\lead{Step one}
+Within each translated run the difference is $p$. Where the runs
+meet, the common shift cancels, leaving $|X_j-Y_j|$. The remaining
+edges inside a row are old adjacent pairs. The first entry of a row
+is still $X_j$ and the last is $b(j,c-1)$, which is $Y_j$ when
+$c=2$. Thus every join to the next row, including the last-to-first
+join, is preserved.
+
+\lead{Step $tC$}
+This step takes $Cj+i$ to $C((j+t)\bmod h)+i$ modulo $hC$.
+At its two endpoints both $\sigma(i)$ and $\ell(i)$ agree. The
+shifts cancel, and the difference is an old step-$tc$ difference.
+This includes row wraparound and the case $2t=h$, where the two
+directions of that step coincide. This proves Theorem~\ref{transfer}.
+\hfill$\square$
+
+\lead{Example with negative input}
+For $h=2$, $t=1$, $c=2$ the labels $(-31,-29,-26,-24)$ have
+prime edge differences. Taking $p=11$ and $u=1$ gives the rows
+$(0,11,13,2)$ and $(5,16,18,7)$. In particular the old closing
+difference $7$ is unchanged.
+
+\newpage
+\hd{The two-column labeling}
+Let $m=h=2t+1$, $t\ge2$. We need $\PD(2m,m-1)$.
+Pair vertex $i$ with $i+m$ for $0\le i<m$. Steps $1$ and $m-1$
+move forward and backward one pair modulo $m$. From any vertex $z$,
+the two vertices of the next pair are $z+1$ and $z-(m-1)$.
+Thus consecutive pairs, including the last and first, have all four
+cross edges, and there are no other edges. Write $\Delta(P,Q)$ for
+the four absolute differences between two pairs in matrix row order.
+
+\lead{Odd $m\ge7$}
+Put $v=(m-7)/2$. Define
+\[
+\begin{aligned}
+ Y&=(2,17), & A_j&=(7j,\,7j+4),\\
+ B&=(7v+18,\,7v+24), & C&=(7v+21,\,7v+29),\\
+ F&=(7v+26,\,7v+32), & D_j&=(7j+15,\,7j+19).
+\end{aligned}
+\]
+Read these $1+(v+2)+3+(v+1)=m$ pairs cyclically in the order
+\[
+  Y,\ A_0,\ldots,A_{v+1},\ B,\ C,\ F,\ D_v,\ldots,D_0 .
+\]
+Modulo seven, the $A$ pairs use residues $\{0,4\}$, the $D$ pairs
+use $\{1,5\}$, and $Y$ uses $\{2,3\}$. Each indexed coordinate
+increases strictly with $j$. The six labels in $B,C,F$ are distinct,
+all above both $7v+11$ and $17$, the maxima in the $A$ pairs and
+in $Y$. Only $7v+18$ does not exceed the maximum $7v+19$ in the
+$D$ pairs, and its residue is $4$. This proves distinctness.
+Substitution gives the full list of joins:
+\begin{center}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Join & Range & $\Delta$ in row order\\
+\midrule
+$Y\to A_0$ && $(2,2,17,13)$\\
+$A_j\to A_{j+1}$ & $0\le j\le v$ & $(7,11,3,7)$\\
+$A_{v+1}\to B$ && $(11,17,7,13)$\\
+$B\to C$ && $(3,11,3,5)$\\
+$C\to F$ && $(5,11,3,3)$\\
+$F\to D_v$ && $(11,7,17,13)$\\
+$D_j\to D_{j-1}$ & $1\le j\le v$ & $(7,3,11,7)$\\
+$D_0\to Y$ && $(13,2,17,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $v=0$ the descending part contains only $D_0$ and the
+penultimate row has no instances.
+
+\lead{Five pairs}
+At $m=5$ use the pair sequence
+\[
+ (0,24),\quad (5,11),\quad (18,22),\quad (15,20),\quad (13,17).
+\]
+The ten labels are distinct and the five lists of differences are
+\[
+ (5,11,19,13),\quad(13,17,7,11),\quad(3,2,7,2),\quad
+ (2,2,7,3),\quad(13,11,17,7).
+\]
+
+\lead{Returning to vertex order}
+The pairs are \emph{not} the rows of Section~2. For pairs
+$P_i=(u_i,v_i)$, set $a(i)=u_i$ and $a(i+m)=v_i$. Only then
+read consecutive entries two at a time. For $m=5$ the input to
+the transfer is $(0,5,18,15,13,24,11,22,20,17)$.
+
+\newpage
+\hd{The three-column labeling}
+Set $N=3h=6t+3$. To obtain $\PD(N,3t)$, first construct a word
+of length $N$ with distinct nonnegative entries and prime cyclic
+differences at steps two and three. The following word $W_0$ and
+its differences $d_s(i)=|W_0[(i+s)\bmod15]-W_0[i]|$, indexed
+from zero, give the starting case:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$W_0$ & $0,6,2,17,13,4,10,15,21,12,18,14,7,11,9$\\
+$d_2$ & $2,11,11,13,3,11,11,3,3,2,11,3,2,11,3$\\
+$d_3$ & $17,7,2,7,2,17,2,3,7,5,7,5,7,5,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $A=(0,6,2)$ and $D=(7,11,9)$ be its first and last triples.
+Starting with $W_0$, repeat $t-2$ times the operation
+\[
+ W\longmapsto A\cat(W+13)\cat D ,
+\]
+where $\cat$ joins words and $W+13$ translates each entry by $13$.
+The end triples remain fixed. Their six entries are distinct and
+below $13$; the translated middle has distinct entries at least $13$.
+All differences internal to the middle are preserved. Each end triple
+has one internal step-two edge of difference $2$. Since each block
+has length at least three, any other edge crosses exactly one join.
+In order of starting position, the differences at the joins are
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Join & Step two & Step three\\
+\midrule
+$A$ to $A+13$ & $7,17$ & $13,13,13$\\
+$D+13$ to $D$ & $17,11$ & $13,13,13$\\
+$D$ to $A$ (cyclic) & $11,3$ & $7,5,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The resulting word $W$ has length $15+6(t-2)=N$.
+Put $a(z)=W[(2z)\bmod N]$. As $N$ is odd, doubling is a permutation.
+It takes step one to two and step $3t$ to $6t\equiv-3\bmod N$.
+Reversing an edge preserves its absolute difference. Hence the
+consecutive triples of $a$ supply the required three-column input,
+completing Corollary~\ref{family}.\hfill$\square$
+
+\lead{Scope and verification}
+The prime $p$ may depend on the span of the initial labeling. We do
+not assert an absolute bound on the edge differences, nor a resolution
+of the entire conjecture. The Lean proof of the transfer is independent
+of the two examples of initial widths. An additional module checks the
+original cyclic statements and the parameter equivalence. The Python
+tests compare the formula with repeated insertion and verify the
+original edge conditions. They are not premises of the proof.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, verification,
+formalization and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

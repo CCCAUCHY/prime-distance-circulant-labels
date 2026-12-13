@@ -1,0 +1,461 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[12pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=25pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Prime distance labelings of two-step circulants},
+  pdfsubject={Circulant graphs; prime distances; systems of linear forms}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Two-step circulants}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\newcommand{\NT}{\mathbb{N}}
+\newcommand{\gapset}{\mathcal D}
+\newcommand{\At}{\mathcal A}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\cp}[1]{\left(#1\right)}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\pp}[1]{\newpage\hd{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Prime distance labelings of\\[3pt]two-step circulants\par}
+\medskip
+{\large\color{teal}A classification for the steps $1$ and $k$}
+\byline
+\end{center}
+
+\begingroup\small
+\noindent\textbf{Abstract.}
+We derive the classification proposed by Laison, Starr and Walker for
+circulants with steps $1$ and $k$. Two reductions complete the constructive
+part. A unit step can be exchanged with a normalized inverse; a nonunit
+step of even size in odd order leads to a three-column problem. We give
+the complete case division and the converse for arbitrary integer labels.
+The accompanying construction papers and source files supply the component
+lemmas. The argument uses two published unconditional theorems on primes.
+The Lean proof takes their required specializations as explicit premises;
+the obstruction proofs have neither premise.
+\endgroup
+
+\hd{Statement}
+Write $\Circ(n,k)$ for the graph on $\Z/n\Z$ with undirected edges
+of differences $\pm1,\pm k$. Denote by $\PD(n,k)$ the existence of
+\emph{one} injection $F:\Z/n\Z\to\Z$ such that
+\[
+ |F(x+s)-F(x)|\text{ is prime}\quad
+ (x\in\Z/n\Z,\;s\in\{1,-1,k,-k\}).
+\]
+Nonedges impose no condition. Negative labels and gaps are allowed.
+Checking $+1,+k$ suffices: apply the positive condition at $x-s$ and
+reverse the difference. This also covers $2k=n$.
+
+\begin{theorem}\label{class}
+Let $n,k$ be integers with $2\le k$ and $2k\le n$. Then $\PD(n,k)$
+holds if and only if none of the following applies:
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $n$ is odd and $k=2$;
+\item $n$ is odd and $k=(n-1)/2$;
+\item $(n,k)=(6,2)$.
+\end{enumerate}
+\end{theorem}
+
+This is Conjecture~18 of \cite{LSW} in the stated range. The exclusions
+are already in Theorem~17 there. Our formulation separates the two
+logical directions, including their analytic dependencies.
+
+\pp{The obstruction at six vertices}
+At $(n,k)=(6,2)$ the graph has parts $\{0,3\},\{1,4\},\{2,5\}$.
+Two vertices are adjacent exactly when they lie in different parts.
+Color each vertex by the parity of its integer label. An edge joining
+equal colors must have distance two.
+
+\lead{Forced colors}
+Three mutually adjacent vertices cannot all have the same color:
+three distinct integers cannot be pairwise at distance two.
+Nor can the four vertices in two parts all have one color. In fact,
+for distinct integers $v,w$ the two sets $\{v-2,v+2\}$ and
+$\{w-2,w+2\}$ share at most one element, whereas the opposite part
+would require two. Thus a mixed part must exist: if all three parts
+were monochromatic, two would have the same color.
+
+Let $x,y$ be the two labels in a mixed part. No vertex in a second
+part can have the same color as a vertex in the third, as then one
+of $x,y$ completes a monochromatic triangle. Each of those two parts
+is therefore monochromatic, and their colors are opposite. Relabeling
+the parts if needed, the edges to the mixed part force the two pairs
+of labels to be exactly
+\[
+                   \{x-2,x+2\},\qquad\{y-2,y+2\}.
+\]
+
+\lead{Forced differences}
+Write $d=x-y$, an odd integer. Edges between parts require the five
+numbers
+\[
+            |d-4|,\quad |d-2|,\quad |d|,\quad |d+2|,\quad |d+4|
+\]
+all to be prime. In particular, $|d|$ occurs between $x+2$ and
+$y+2$, not by imposing anything on the nonedge with labels $x,y$.
+For $|d|\le3$ one of the numbers is $1$. For $|d|\ge5$ they include
+$|d|,|d|+2,|d|+4$; one is divisible by three and greater than three.
+Both alternatives contradict primality.
+
+The lemma \texttt{DivisiblePD.NoSix.no\_six} in the divisibility supplement
+uses this unrestricted argument, not a bounded search.
+
+\pp{The odd cycle obstruction}
+Suppose $n\ge5$ is odd and $\PD(n,2)$ holds. Write $f_i=F(i\bmod n)$
+for all integers $i$. Let $R_i$ mean that $f_i$ and $f_{i+1}$ have the
+same parity. Each such pair differs by $\pm2$, and no consecutive
+triple can have the same parity. Some $R_j$ must hold since parity
+cannot alternate around an odd cycle.
+
+\lead{A local test}
+If an integer $y$ is at prime distances from $x-2,x,x+2$, then
+$|y-x|=5$. Indeed one of the three differences is divisible by three,
+so its absolute value is three. This leaves $1,3,5$ for $|y-x|$;
+the first two alternatives create a distance of one.
+
+Set
+\[
+ M_i=R_{i+1}\ \lor\
+ \big( |f_i-f_{i+1}|=5 \ \land\ f_i\equiv f_{i+2}\pmod2 \big).
+\]
+We show $M_i\Rightarrow \neg R_{i+2}\land M_{i+2}$. Write $u,v,w,z,r$
+for the five successive labels starting at index $i$; all are distinct.
+
+\lead{First alternative}
+If $v,w$ agree in parity then $w,z$ differ in parity.
+If $z,r$ agree we are done. Otherwise $v,w,r$ have the same parity
+and the first and last are at distance two from $w$. They must be
+$w-2,w+2$ in some order. The local test applied to $z$ gives
+$|z-w|=5$, as required.
+
+\lead{Second alternative}
+Now $|u-v|=5$ and $w=u+d$ with $d=\pm2$. If $w,z$ agreed in parity,
+then $z=u+2d$ since $z\ne u$. This gives $|z-v|\in\{1,9\}$.
+So $w,z$ differ in parity and $z=v\pm d$. The choice $v-d$ gives
+$|z-w|\in\{1,9\}$. Hence $z=v+d$ and $|z-w|=5$. Either $z,r$ agree
+or $w,r$ agree in parity, proving the claim.
+
+Starting with $M_{j-1}$ and applying the claim $(n-1)/2$ times gives
+$M_{j+n-2}$, hence $\neg R_{j+n}$, contrary to $R_j$.
+Finally, if $n=2k+1$ then $2k\equiv-1\pmod n$. The map $x\mapsto F(kx)$
+would label the graph with steps $1,2$, since multiplication by $k$
+has inverse $-2$. This proves necessity.
+
+\pp{The positive inputs}
+We specify the precise components of the proof. These are auxiliary
+results of the accompanying papers, not conjectural intermediate
+properties. The source names below identify the corresponding proofs
+in the joint project. The letters G and D refer to the prime-forms
+and sieve inputs justified in Sections~7--9.
+
+\lead{Order and parity}
+For even $n$ the only exclusion is $(6,2)$
+(\texttt{EvenOrder.classification}, G). For odd $n,k$ with
+$k\ge3$ and $2k+3\le n$, a labeling exists with no coprimality
+restriction (\texttt{OddOdd.raw}, G).
+
+\lead{Coprime steps}
+For even $8\le a\le b$ in odd order $n$, with $2b+5\le n$
+and $ab\equiv\pm1\pmod n$, there is a labeling for the step $a$
+(\texttt{DoubleEven.double\_even}, G). Three elementary constructions
+supply the boundary: step four for $n\ge10$, step six for $n\ge14$,
+and step $d\ge4$ for $n=2d+3$. Their source names are
+\texttt{DistanceFour.prime\_distance\_four},
+\texttt{Six.prime\_distance\_six} and \texttt{TwoThree.upper}.
+
+\lead{Noncoprime steps}
+Let $g=\gcd(n,k)\ge2$, $h=n/g$, $t=k/g$. If $t$ divides $h-1$
+or $h+1$, only $(6,2)$ is excluded
+(\texttt{ReducedResidues.classification}, D).
+For odd $h$, even $t\ge8$, $2t+5\le h$, $\gcd(h,t)=1$, and
+$t$ dividing neither $h-1$ nor $h+1$, the construction
+\texttt{WidthThree.pd} gives $\PD(3h,3t)$ (G).
+
+\lead{Changing width}
+For $1\le t$, $2t\le h$, $c\ge2$ and $u\ge0$, a labeling
+for $(hc,tc)$ yields one for $(h(c+2u),t(c+2u))$
+(\texttt{ColumnTransfer.transfer}). At $h=2t+3$ with $t\ge2$,
+\texttt{ThreeNine.odd\_columns} supplies all odd widths $g\ge3$.
+Neither of these two lemmas requires G or D.
+
+\pp{Units and normalized inverses}
+Assume none of the three exceptions in Theorem~\ref{class}. Even $n$
+is covered, so take $n$ odd. Excluding $n=2k+1$ forces $2k+3\le n$.
+For odd $k$ we have $k\ge3$ and the odd-step result applies.
+We may now take $k$ even with $k\ge4$.
+
+Suppose first that $\gcd(n,k)=1$. If $bk\equiv\pm1\pmod n$, then
+$\PD(n,b)$ implies $\PD(n,k)$: replace a labeling $F$ by
+$x\mapsto F(bx)$. Multiplication by $b$ is invertible and the steps
+map to $b,\pm1$. Interchanging $k,b$ gives the reverse implication.
+
+\lead{Range of the inverse}
+Let $v\in\{1,\ldots,n-1\}$ represent the inverse of $k$ and put
+$b=\min(v,n-v)$. Then $1\le b\le n/2$ and $bk\equiv\pm1\pmod n$.
+The following checks are needed before applying an odd-step result
+or the even-pair construction.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $b=1$ would give $k=1$ or $k=n-1$.
+\item $b=2$ would give $2k=1$ or $2k=n-1$.
+\item If $n=2b+1$, then $2bk\equiv-k\equiv\pm2\pmod n$,
+so $k=2$ or $k=n-2$.
+\end{itemize}
+All are impossible. Thus $b\ge3$ and $2b+3\le n$. If $b$ is odd
+apply the odd-step construction at $b$ and pull back.
+
+\lead{Two even steps}
+Otherwise let $a=\min(k,b)$ and $d=\max(k,b)$. We have
+$4\le a\le d$, $ad\equiv\pm1$ and $2d+3\le n$.
+For $a=4$ or $6$, $n$ is at least $11$ or $15$ respectively, so
+the fixed-step lemmas apply. For $a\ge8$ and $n=2d+3$ use the
+boundary construction at $d$. Otherwise $2d+5\le n$ by parity,
+so the double-even result applies at $a$. Each route gives a labeling
+at $k$ or its normalized inverse; in the latter case pull back as above.
+
+\pp{Nonunits and the three-column entrance}
+Retain odd $n$, even $k\ge4$, but take $g=\gcd(n,k)>1$. Write
+\[
+               n=hg,\qquad k=tg,\qquad \gcd(h,t)=1.
+\]
+Here $g\ge3$ and $h$ are odd, $t$ is positive and even, and $2t\le h$.
+We do not invert $k$ modulo $n$.
+
+\lead{The reduced residue test}
+Whenever $t\mid h-1$ or $t\mid h+1$, apply the reduced-residue
+classification directly at $(n,k)$. The exception at six cannot occur.
+This test includes $h=2t+1$ and all $t=2,4,6$ because every unit
+modulo any of $2,4,6$ is represented by $1$ or $-1$.
+
+In the remaining cases, $t\ge8$ and $h\ge2t+3$. The equality
+$h=2t+3$ is exactly the three-nine boundary result at odd width $g$.
+Otherwise $h\ge2t+5$. All the hypotheses of the width-three lemma
+are now satisfied, giving $\PD(3h,3t)$.
+
+\lead{Restoring the original order}
+Take $u=(g-3)/2\in\NT$. Column transfer applies with initial width
+$c=3$ and gives
+\[
+    \PD\big(h(3+2u),t(3+2u)\big)=\PD(hg,tg)=\PD(n,k),
+\]
+where equality denotes rewriting the arguments. Thus one obtains
+a labeling on the required cyclic group, not just on the reduced
+height. The operation stays within odd widths; there is no passage
+from width one to three. With the component lemmas of Section~4
+this completes the affirmative implication.\hfill$\square$
+
+\lead{Why the input split matters}
+The sieve result enters through the reduced residue test. The coprime
+even-step case uses only G. Both analytic results are unconditional
+in the literature, but neither proof is implemented in this project.
+In particular no assertion about infinitely many prime pairs at a
+prescribed separation is required.
+
+\newpage
+\hd{The exact prime-forms input}
+We justify the implication used as \texttt{OddHeight.WideForms}. Its
+formulation does not presuppose a circulant, a large prime pair or
+any labeling theorem. In this section $L$ denotes the number of block variables. Let $E$ be a set of integer tuples $e=(a,b,u,v,z)$ with
+\[
+ 0\le a,b<L,\quad a\ne b,\quad 0\le u,v\le16,\quad z\in\{0,1\}.
+\]
+Use each unordered pair $\{a,b\}$ at most once. Among tuples with $z=1$
+the pairs must be pairwise disjoint. In addition to $p$, take the forms
+\[
+                 D_e=zp+X_a-X_b+u-v \qquad(e\in E).
+\]
+Assume that for each prime $\ell$ some assignment makes $p$ and all
+$D_e$ nonzero modulo $\ell$. Then we claim there exist a prime $p$
+and natural numbers $X_i$ such that $X_i+16<X_j$ whenever $i<j<L$,
+$X_i+16<p$ for $i<L$, and every $|D_e|$ is prime. The values outside
+the range of indices may be set to zero. If $E$ is empty, choose
+$X_i=17i$ and a sufficiently large prime.
+
+\lead{A growing convex box}
+For each fixed nonempty system and each integer $R\ge16$, impose
+\begin{equation}\label{ourbox}
+  (4i+1)R\le X_i\le(4i+2)R,\qquad
+  (4L+1)R\le p\le(4L+2)R.
+\end{equation}
+This gives the strict separations just stated. Replace $D_e$ by $-D_e$
+when $z=0$ and $a<b$, leaving other forms alone. Differences between
+variables with unequal indices have absolute value at least $3R$.
+For $z=1$ even $p-X_b$ is at least $3R$. The constants cost at most
+sixteen. Thus all oriented forms and $p$ lie between $R$ and
+$N=(8L+6)R$. The box has volume $R^{L+1}$ and lies in $[-N,N]^{L+1}$.
+Orientation does not affect the local tests.
+
+\lead{Complexity at most one}
+Use Green and Tao's Definition~1.5 \cite{GT}. Fix one edge form with
+endpoints $a,b$. Every other form omits $X_a$ or omits $X_b$;
+this gives a cover by two classes. The affine-linear span of each class
+lacks one nonzero coefficient of the chosen form. For $p$ itself,
+use the $z=0$ and $z=1$ classes. The former misses $p$. A linear
+combination of the latter with zero $X$ coefficients must have every
+coefficient zero, by disjointness of their supports in the $X$ variables.
+Adding constants cannot change either conclusion.
+
+\newpage
+\hd{From local tests to primes}
+Fix $L$ and $E$ before taking $R$ to infinity. Write $d=L+1$ and
+$w=1+|E|$. The oriented affine-linear forms have fixed coefficients;
+their number is finite since the endpoints and offsets range over finite
+sets. For each prime $\ell$, let $\rho_\ell$ be the proportion of points
+modulo $\ell$ at which all forms are nonzero. The local factor is
+\[
+                  \beta_\ell=(1-1/\ell)^{-w}\rho_\ell .
+\]
+Local solvability gives $\beta_\ell>0$. Every form has a unit coefficient,
+and every two distinct homogeneous parts are independent modulo all
+sufficiently large primes: their $X$ supports differ or one is $p$.
+Each zero set therefore has density $1/\ell$, and each pairwise
+intersection has density $1/\ell^2$. The first two inclusion-exclusion
+bounds give $\rho_\ell=1-w/\ell+O_E(\ell^{-2})$. Consequently
+$\beta_\ell=1+O_E(\ell^{-2})$ and $\prod_\ell\beta_\ell$ converges to a
+strictly positive number.
+
+\lead{The published theorem}
+Corollary~1.7 of Green and Tao \cite{GT} is unconditional for systems
+of complexity at most two. Our complexity is at most one, not a bound
+on codimension. Equation (1.8) there, with the box \eqref{ourbox}, gives
+\[
+ \#\{\text{integer points with all oriented forms prime}\}
+       = \left(\prod_\ell\beta_\ell+o_{L,E}(1)\right)
+           \frac{R^{d}}{(\log N)^{w}}.
+\]
+Indeed the archimedean factor is the entire volume and $N/R$ is fixed.
+Equivalently, in the weighted statement each form has a coefficient
+$\pm1$, so the proper prime powers contribute at most
+$O_{L,E}(R^{d-1/2}(\log R)^{w+1})$ in total. The asymptotic is positive
+for all sufficiently large $R$, with no uniformity in the graph parameters needed.
+
+
+
+
+\pp{The admissible-tuple input}
+For a strictly increasing list of fifty natural numbers
+$a_1,\ldots,a_{50}$, suppose that for each prime $\ell$ the residues
+of the entries miss at least one class modulo $\ell$. The required
+conclusion is that the following set is infinite:
+\[
+ \big\{m\in\NT:\ \exists i<j,\quad
+                 m+a_i\text{ and }m+a_j\text{ are prime}\big\}.
+\]
+This is the instance $\mathrm{DHL}[50,2]$ of Polymath's
+Theorem~3.2(i) \cite{DHL}. The list is an admissible tuple by exactly
+the missing-residue condition. Strict increase identifies the two
+different indices with different offsets in increasing order. This
+matches the list formulation \texttt{ReducedResidues.DHL50}.
+
+\lead{Quantifier order}
+The result applies to each fixed admissible tuple, and gives translates
+past any specified finite lower bound. It does not prescribe $i,j$
+before choosing the translate. The associated reduced-residue
+construction checks the finite list of possible differences rather
+than assuming a prescribed separation recurs. Its data and proof are
+in the reduced-residue supplement and in the dependency closure of
+\texttt{LSWReduced}. In particular this passage is not an appeal to a
+twin-prime hypothesis.
+
+\lead{The formal boundary}
+Let G denote the proposition of Section~7 and D the statement above.
+The actual positive proof is of the form
+\[
+   \mathrm{G}\ \longrightarrow\ \mathrm{D}\ \longrightarrow\
+   \forall n,k,\quad
+      2\le k\ \longrightarrow\ 2k\le n\ \longrightarrow\
+      \neg E(n,k)\ \longrightarrow\ \PD(n,k),
+\]
+where $E$ is the union of the three obstructions. The reverse direction,
+$\PD(n,k)\Rightarrow\neg E(n,k)$ in the same domain, is a separate
+statement with no G or D argument. The mathematical conclusion follows
+using the two cited theorems. The verification does not add them as
+new axioms to the Lean environment.
+
+\pp{Verification and reading guide}
+Under the namespace \texttt{LSW18}, \texttt{raw} uses the two positive
+steps, \texttt{signed} quantifies over the four residues, and
+\texttt{author} writes the second odd-order exclusion as
+$k=(n-1)/2$. The full type ascriptions are in \texttt{checks/RawTypes.lean}.
+The independent source replay covers 152 reused modules and six
+assembly modules. It checks each in its own official
+\texttt{leanchecker} process and runs three additional audit files.
+The 258 axiom reports cover 249 distinct declarations and use at most
+propositional extensionality, classical choice and quotient soundness.
+A check of explicit premises is separate from this axiom report.
+
+\lead{Companion proofs}
+Read the even-order and odd-step papers for the first parity split.
+The double-even and width-three papers supply the two large residual
+constructions. For the small and boundary cases use the fixed-step
+four and six papers, the $2k+3$ paper and the three-nine paper.
+The transfer and reduced-residue supplements supply the two
+nonunit operations. The complete component proofs and exact version
+locks accompany this synthesis; the present text does not replace
+those proofs or their finite certificates.
+
+\lead{Provenance}
+This private research draft was prepared with OpenAI Codex and Dot
+for the constructions, proofs, code, exposition and computational
+checks. The checks do not constitute human peer review or a priority
+claim. A responsible human author must review the manuscript,
+dependencies and disclosure before any distribution.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Preprint \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177}: Theorem~17 (p.~14), Conjecture~18 (p.~15) and Theorem~21 (p.~17).
+\bibitem{GT}
+B. Green and T. Tao, \emph{Linear equations in primes}, Ann. of Math.
+\textbf{171} (2010), 1753--1850.
+\href{https://doi.org/10.4007/annals.2010.171.1753}{doi:10.4007/annals.2010.171.1753}.
+Equation (1.8), p.~1758; Definition 1.5, pp.~1759--1760;
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n3-p08-p.pdf\#page=13}{Corollary 1.7, p.~1763}.
+\bibitem{DHL} D.~H.~J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes}, Res. Math. Sci. \textbf{1} (2014), 12.
+\href{https://doi.org/10.1186/s40687-014-0012-7}{doi:10.1186/s40687-014-0012-7}.
+\href{https://arxiv.org/pdf/1407.4897\#page=8}{arXiv:1407.4897, Theorem~3.2(i), p.~8}.
+\end{thebibliography}
+\endgroup
+\end{document}

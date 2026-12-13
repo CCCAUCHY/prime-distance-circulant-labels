@@ -1,0 +1,243 @@
+% Compile this file twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,a4paper]{article}
+% Change only these two entries for a byline. Leave them empty for an anonymous copy.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=24mm,
+            headheight=22pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173B4F}
+\definecolor{teal}{HTML}{00655E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={\AuthorName},pdftitle={Twisted layers in prime distance labelings of circulants},
+  pdfsubject={Circulant graphs; prime distances; twisted layers}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime distance labelings}}
+\fancyhead[R]{\small\color{ink}\textsc{Twisted layers}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule
+  height \headrulewidth\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Circ}{\operatorname{Circ}}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcommand{\hd}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\byline}{%
+  \ifx\AuthorName\empty\else\par\medskip{\large\AuthorName\par}\fi
+  \ifx\AuthorAffiliation\empty\else\par\smallskip{\small\AuthorAffiliation\par}\fi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Twisted layers in prime distance\\[3pt]
+labelings of circulants\par}
+\byline
+\end{center}
+\smallskip
+\begingroup\small
+\noindent\textbf{Abstract.}
+For every odd integer $t\ge3$, we construct an injective integer
+labeling of the circulant on $4t+4$ vertices with steps $1$ and $2t$
+whose absolute edge differences are primes at most $17$. A single
+sixteen-vertex example suffices. We split the cyclic order into two
+layers and exchange their interiors during each extension. Widening
+the resulting labeling gives prime distance labelings on $(2t+2)r$
+vertices with steps $1$ and $tr$ for every even $r\ge2$. We explain
+separately how earlier results supply the other parity cases.
+\par\endgroup
+
+\hd{The theorem and the change of coordinates}
+Write $\PD(n,k)$ if there is an injection $a:\Z/n\Z\to\Z$ such that
+$|a(x+s)-a(x)|$ is prime for every $x\in\Z/n\Z$ and $s\in\{1,k\}$.
+This is a prime distance labeling of $\Circ(n,k)$; nonedges impose no
+conditions. We study a family from Conjecture~18 of Laison, Starr
+and Walker~\cite{LSW}.
+
+\begin{theorem}\label{main}
+For every odd integer $t\ge3$, there is a labeling witnessing
+$\PD(4t+4,2t)$ with absolute edge differences at most $17$.
+For every such $t$ and every even integer $r\ge2$,
+\[
+                   \PD((2t+2)r,tr).
+\]
+\end{theorem}
+The bound $17$ is asserted for $r=2$ only and is not claimed to be optimal.
+
+\lead{Two layers}
+Set $m=2t+2$. A vertex has a unique representative
+$x=bm+z$ with $b\in\{0,1\}$ and $0\le z<m$.
+This is ordinary division with remainder; in fact $m$ is even.
+Let $\bar b=1-b$. Reverse the long step $m-2$ to obtain
+$m+2$ modulo $2m$. This preserves the absolute difference.
+The two steps have the following destinations:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Step & Without a wrap in $z$ & With a wrap in $z$\\
+\midrule
+$1$   & $(b,z+1)$ if $z+1<m$ & $(\bar b,0)$ otherwise\\
+$m+2$ & $(\bar b,z+2)$ if $z+2<m$ & $(b,z+2-m)$ otherwise\\
+\bottomrule
+\end{tabular}
+\end{center}
+A long step switches layers once because it adds $m$; when $z+2$
+crosses the end of a layer, the carry undoes that switch.
+Thus the problem reduces to two words $W_0,W_1$ of length $m$,
+with $a(bm+z)=W_b[z]$. We require all $2m$ entries to be distinct
+and nonnegative and all differences in the table to be primes at
+most $17$.
+
+\newpage
+\hd{One initial pair and the extension}
+At $m=8$ take
+\[
+ W_0=(1,14,7,0,13,10,12,9),\qquad
+ W_1=(4,11,6,3,5,2,15,8).
+\]
+Their concatenation is a permutation of $0,\ldots,15$. Writing
+$D_s(i)=|a((i+s)\bmod16)-a(i)|$, we get the following cyclic
+differences in vertex order. Rows $6$ and $10$ illustrate the two
+orientations of the long step.
+\begin{center}
+\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+$s$ & $D_s(0),\ldots,D_s(15)$\\
+\midrule
+$1$  & $13,7,7,13,3,2,3,5,7,5,3,2,3,13,7,7$\\
+$6$  & $11,5,3,11,7,7,7,7,11,3,5,11,2,2,2,2$\\
+$10$ & $5,11,2,2,2,2,11,5,3,11,7,7,7,7,11,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Extension}
+Keep the first and last two entries of each layer fixed throughout.
+Using the two old words simultaneously, set
+\[
+ \boxed{V_b=(W_b[0],W_b[1])\cat(17+W_{\bar b})\cat
+                 (W_b[m-2],W_b[m-1]).}
+\]
+Here $\cat$ denotes concatenation and the addition is entrywise.
+The two middle blocks together contain every old entry exactly once,
+increased by $17$. All eight outer entries are distinct and below
+$17$. Thus the new pair of length $M=m+4$ is injective across both
+layers and has the prescribed ends.
+
+\lead{Step one}
+Differences inside blocks are inherited. The new joins and closing
+edges depend only on the fixed ends. Their endpoints and differences
+are as follows:
+\begin{center}
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$b$ & Left join & Right join & Closing edge\\
+\midrule
+$0$ & $14\to21\ (7)$ & $25\to12\ (13)$ & $9\to4\ (5)$\\
+$1$ & $11\to18\ (7)$ & $26\to15\ (11)$ & $8\to1\ (7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Reversed long step}
+For the new step $M+2$, the two-position move switches layers
+unless it wraps. If both ends are in middle blocks, their old
+positions are both smaller by two and their old layers are both
+switched. The absolute difference is inherited. For $j=0,1$, the
+only other starting positions $z$ are
+\[
+\begin{array}{rll}
+ z=j:     & W_b[j] &\longrightarrow 17+W_b[j],\\
+ z=m+j:   & 17+W_{\bar b}[m-2+j] &\longrightarrow W_{\bar b}[m-2+j],\\
+ z=m+2+j: & W_b[m-2+j] &\longrightarrow W_b[j].
+\end{array}
+\]
+In the first two lines the middle-block exchange cancels the layer
+switch, giving eight differences of $17$. The last line gives the
+four old closing differences $11,5,11,3$.
+
+Every odd $t\ge3$ gives $m=8+4((t-3)/2)$, so this proves the
+two-column assertion by induction. Reversing the long edges back
+recovers the original step $2t$.
+
+\newpage
+\hd{Widening the labeling and completing the family}
+Group the labels in the original cyclic order into the $m$ consecutive
+pairs $a(2j),a(2j+1)$, $0\le j<m$. These rows are not the two
+layers of Section~1. Subtract the least label and call the entries
+of the resulting row $X_j,Y_j$. Choose a prime $p$ greater than the
+largest translated entry.
+
+For $r=2+2u$ with $u\ge0$, assign to vertices $rj$ through
+$rj+r-1$, in this order, the row
+\[
+            (X_j+dp)_{d=0,\ldots,u}\cat(Y_j+dp)_{d=u,\ldots,0}.
+\]
+The remainder modulo $p$ identifies the old vertex. Its half-row
+is therefore known, and the quotient determines the position.
+This proves injectivity. Within either run each step-one difference
+is $p$; the join has difference $|X_j-Y_j|$. Row transitions preserve
+the old step-one differences, including the last-to-first edge.
+
+Step $tr$ takes row $j$ to $(j+t)\bmod m$ in the same column.
+The translations cancel and leave a difference at the original
+step $2t$. This proves Theorem~\ref{main}. The prime $p$ may depend
+on the initial labels.\hfill$\square$
+
+\begin{corollary}\label{combined}
+For all integers $t,r\ge2$, one has $\PD((2t+2)r,tr)$.
+\end{corollary}
+\noindent\emph{Deduction using earlier results.}
+Two earlier construction notes are included as supplements:
+(D) gives $\PD(hk,k)$ for $h,k\ge2$ except $(h,k)=(3,2)$;
+(C) gives $\PD((2s+1)R,sR)$ for $s,R\ge2$.
+The four cases are as follows.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item If $t=2$, take $h=3$, $k=2r\ge4$ in (D).
+\item If $t\ge4$ is even, take $s=t/2$ and $R=2r$ in (C).
+Then $(2s+1)R=(2t+2)r$ and $sR=tr$.
+\item If $t,r$ are both odd, the order is even and the long step
+odd. Apply Proposition~26 of~\cite{LSW}.
+\item For odd $t$ and even $r$ use Theorem~\ref{main}.\hfill$\square$
+\end{itemize}
+
+\lead{Scope of formalization}
+The accompanying Lean project proves Theorem~\ref{main}.
+The earlier constructions (D) and (C) were formalized separately;
+their Lean projects and the literature result are not imported here.
+Corollary~\ref{combined} is the mathematical deduction above, not a
+single theorem replayed in this package.
+
+\par\medskip\noindent{\small\textbf{AI assistance.}
+OpenAI systems were used in the mathematical construction, formalization,
+verification and preparation of this manuscript.}\par
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{LSW}
+J.~D. Laison, C.~Starr and A.~Walker,
+\emph{Finite prime distance graphs and 2-odd graphs},
+Discrete Math. \textbf{313} (2013), 2281--2291.
+\href{https://doi.org/10.1016/j.disc.2013.06.005}{doi:10.1016/j.disc.2013.06.005}.
+Numbering as in \href{https://arxiv.org/pdf/2106.02177\#page=14}{arXiv:2106.02177, \S5.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+
